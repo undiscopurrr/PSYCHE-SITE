@@ -1,0 +1,96 @@
+Model text · v0.1 · 2026-11-22 · CC0 1.0
+SQCD-1 Delivery Record Schedule
+
+Dedicated to the public domain under CC0 1.0 Universal. Copy it, change it and attach it to any agreement, without asking. Round brackets cite clauses of SQCD-1, Version 1.2; this Schedule cites them by number and reproduces none of their text.
+Model text for counsel to adapt to each transaction. It is a drafting form and not legal advice. Square brackets mark what the parties fill in or choose.
+
+1 · The standard
+1.1  “SQCD-1” means SQCD-1 · Settlement Quality Compute Data, Version 1.2, issued by PSYCHE on 2026-11-15, in the file SQCD-1-settlement-quality-compute-data.pdf whose SHA-256 digest is 6e3a25e0c0bb292c2ec76acca3279cfce9472764bde5a278ab648f0617e14de4, with the errata record published against that digest, and no later version (0.1, L5, L6).
+1.2  Capitalised terms that SQCD-1 defines carry its meanings (Section 3). The Agreement states what each Party owes; SQCD-1 and this Schedule state the form of the record (Section 0).
+
+2 · The record
+2.1  “Delivered GPU Hour” means one hour of one accelerator of the Grade Class in [the Order] (A8), in an interval in which every covered Layer conformed at once (B7.2), counted under the period function the Profile names (A2, Annex 2.1).
+2.2  “Delivery Record” means, for one obligation and one Window, the conforming record (Section 4): each Filing Party’s measurements and declared gaps (B, C), signed (D4) and included in a published log head (E2); the Delivery Claim (F1); each Counterparty Decision (F2) with its grant (F3); and any Divergence Event (H4).
+2.3  Each Party files for every Window, whether or not it disputes anything (H1), under a Filing Plan filed before its first Window (G).
+2.4  The Profile fixes every term Annex 8.1 lists and is committed under one digest before the Window opens (A10). The Parties’ selections are in the Election Sheet.
+2.5  Records are objects under the schemas Annex 5 names, as deposited with Version 1.2 (L8) and identified by their $id; each Delivery Claim names its registry snapshot by digest (Annex 5).
+2.6  “Acceptance Record” means the record of the acceptance of one [rack / delivery group] under [Agreement clause]: the Delivery Claim (the ready-for-test notice with its evidence), the Customer’s readings, and each Decision with its grant (F1, B8.5, F2, F3). It has no Window and no Period Figure, and each Party declares it under G8; each further ready-for-test notice opens its own Case. Sections 3, 5 and 6 of this Schedule apply to it as to a Delivery Record.
+
+3 · Acceptance and the Objection Window
+3.1  “Acceptance” means a Counterparty Decision to accept (F2), signed within a grant filed before it (F3), once the accepts filed reach the quorum of the settlement policy (F2; Annex 8.1 row 25).
+3.2  “Verification” means what the filed evidence supports: a test result, a validation report, a third party’s report, an evaluation output. Verification is evidence in the Delivery Record (B, D2, 4.3). Acceptance is the act of the Party holding the grant (F3).
+3.3  “Objection Window” means the period from the filing of a Delivery Claim to its review deadline (I.1; Annex 8.1 row 23): [W+7 to W+12] for a monthly Window; for a credit Claim, one review span after its filing (I.1.4); for an Acceptance Record, the period in [Agreement clause]. In it the counterparty to the Claim may accept, reject, dispute or abstain (F2). A reject or a dispute takes effect when filed; an accept takes effect at quorum (F2, I.1.1).
+3.4  Where the Objection Window closes with no terminal Decision, the SQCD-1 State of the Case is expired (I.1.1), its consequence is the Annex 2.4 form in the Election Sheet, and Section 5 of this Schedule applies.
+3.5  A Divergence above the materiality threshold is carried to one quantity by the Annex 2.7 form in the Election Sheet (H4).
+
+4 · Finality
+4.1  “Correction Window” means the period from the review deadline, or from an earlier Decision to dispute (I.1.2), to W+30, in which either Party may file corrected measurements (I.1, J2). A difference a correction establishes is claimed as a credit Claim (I.1.4).
+4.2  “Quantity Finality” is W+45. After that day no measurement is filed or amended for the Window (I.1, J3).
+4.3  “Money Finality” is W+90. From that day the Period Figure and the amount owed for the Window are final between the Parties (I.1).
+4.4  Days are business days after the close of the Window, on the calendar in the Election Sheet, which states the hour and time zone at which each day ends (I.1; Annex 8.1 row 26).
+4.5  Each Party retains its filed record and the samples under it for [thirty-six or more] months after Money Finality (K1).
+
+5 · Two statuses
+5.1  A Delivery Record or an Acceptance Record that has reached a terminal state carries two status fields, shown side by side wherever the record is shown: (a) the SQCD-1 State, one of accepted, rejected, disputed, expired or withdrawn (F2, I.1.1, Annex 5); and (b) the Contract Status, one of [accepted in writing / deemed accepted / not accepted / contested].
+5.2  Accepted, rejected and disputed come from a Decision (F2). Expired comes from the close of the Objection Window with no terminal Decision (I.1.1): a Case that ends in silence is expired. Withdrawn is a credit Claim its claimant withdrew (I.1.4).
+5.3  The Contract Status states the effect of the Agreement: that written acceptance was given, or that [Agreement clause on deemed acceptance] has been triggered. The Party asserting it files a Status Statement, signed (D4) and included in a log head (E2), naming (i) the clause of the Agreement relied on, (ii) each fact relied on, with the evidence receipt or log head that shows it, and (iii) each fact the record leaves undetermined.
+5.4  The other Party may file its own Status Statement within [five] business days. Where the two differ, the Contract Status reads contested, both statements stand in the record, and [dispute clause] applies.
+5.5  A person shown expired is shown the Contract Status with it. The Agreement’s terms on deemed acceptance, waiver and payment apply as written.
+
+6 · Reliance and disputes
+6.1  In a dispute about the quantity delivered in a Window, the Delivery Record [prevails over any other record of that quantity / is prima facie evidence of that quantity]. What is owed on that quantity is the remedy schedule’s quote (A7) as the Decision settles it or, where none is filed, as the Annex 2.4 form in the Election Sheet states (F2, I.1.1).
+6.2  A Party may give a Financing Party access to Delivery Records under an access grant naming the grantee, the Windows, the duration and whether later filings reach the grantee (K3); the same grant may name Acceptance Records. The grantee relies on a signed and included filing as K5 provides.
+6.3  [A named officer of each Party delivers the Period Attestation at Q+10 for each quarter (I.2).]
+
+7 · Application
+7.1  This Schedule applies to Windows opening on or after [date] under [Orders] signed on or after [Effective Date]. Earlier Orders continue on their own terms.
+7.2  A later version of SQCD-1 applies between the Parties only by their joint adoption, and only to Windows that have not opened (L3, L4, L7).
+
+Part A · Rack acceptance record
+Subject: [rack / delivery group]. Delivery Claim: [the ready-for-test notice], with [the validation report] as its evidence (F1, D2). Customer readings: each V1 field of the Grade Class, at commencement (B8.4, B8.5). Objection Window: [n] business days from [event] under [Agreement clause], as an Acceptance Record (G8). Named and unnamed: the record lists every non-conforming reading filed in the Objection Window and marks each as named or unnamed in the Customer’s notice. Outcome: the two statuses under Section 5 of this Schedule, and the date fees start under [Agreement clause].
+
+Part B · Monthly service and credit record
+Window: [calendar month] (A3). Timetable: I.1, with the review deadline in the Election Sheet. Outcome for each Window: each Party’s Period Figure, the Divergence, the credit each figure quotes under the remedy schedule (A7, 4.6), each Decision, and the Quantity Finality and Money Finality dates.
+
+Part C · Financing evidence snapshot
+As of [date], under an access grant (K3): for each rack, the two statuses, the time and the signer or the event the state derives from; for each Window, the fee, both Period Figures, the credit, each Decision, the SQCD-1 State and the three dates in Section 4 of this Schedule. [It may accompany an acknowledgement under [Agreement clause].]
+
+Election Sheet · Annex 8.1, rows 1 to 37, each fixed before the first Window (Annex 8.1)
+  1 · Obligation reference (A1): [clause]
+  2 · Period function (A2): [F-01 to F-07]
+  3 · Window, offset, edges (A3): [ ]
+  4 · Exclusions and their evidence (A4): [ ]
+  5 · Tolerance and threshold (A5): [ ]
+  6 · Materiality (A6): [MT-01 to MT-05; parameter]
+  7 · Unresolved ceiling (A6): [UC-01 to UC-04; parameter]
+  8 · Remedy schedule (A7): [held by; digest]
+  9 · Grade Class (A8): [Annex 4 or declared]
+  10 · Evidence class per V4 field (A8.11): [ ]
+  11 · Substitution (A9.2): [SB-01 to SB-05]
+  12 · Standard digest (A10): [sha256: ]
+  13 · Measured Subject (B3): [ ]
+  14 · Covered Layers (B7.1): [L1 to L7]
+  15 · Customer-side minimum (B8.2): [ ]
+  16 · V1 cadence (B8.5): [ ]
+  17 · Expiry pricing (I.1.1): [EX-01 to EX-04]
+  18 · Evidence-fault allocation (J1): [EF-02 to EF-07]
+  19 · Divergence resolution (H4): [DR-01 to DR-06; parameters]
+  20 · Conformity near a limit (7.0.2.1): [Annex 2.8 form]
+  21 · Fields a departure adds (A8.10): [ ] or none
+  22 · Attestation topology per V2 field (6.0.2): [ ]
+  23 · Review deadline (I.1): [ ]
+  24 · Recomputation passes (I.1.3): [ ] or one
+  25 · Quorum (F2): [ ]
+  26 · Calendar, hour, time zone (I.1): [ ]
+  27 · Grants and their limits (F3): [ ]
+  28 · Log operator, head frequency, gossip (E2): [ ]
+  29 · Value at risk; claimant (F1): [ ]
+  30 · Measurement window counts (7.0.4): [ ]
+  31 · Retention (K1): [36 months or more]
+  32 · Declared departures (G8): [ ] or none
+  33 · Materiality with period function (2.2.1): [ ]
+  34 · One evidence-fault form (J1): [ ]
+  35 · Credit Claim review span (I.1.4): [ ]
+  36 · Materiality reference Party (A6): [provider / customer]
+  37 · Withheld values (K4): [digest; holder] or none
+SQCD-1, Version 1.2, is published at psyche-0.com/sqcd-1.html.

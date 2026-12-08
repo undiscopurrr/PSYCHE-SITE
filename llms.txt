@@ -14,6 +14,7 @@ Under SQCD-1, each party files its own signed measurements for every window, and
 - [SQCD-1 Recompute](https://psyche-0.com/recompute.html): SQCD-1's worked month recomputed in the browser: each Filing Party's Period Figure under the declared function, the Divergence and the credit quoted on each filing
 - [SQCD-1 full standard, PDF](https://psyche-0.com/assets/sqcd-1-settlement-quality-compute-data.pdf)
 - [SQCD-1 brief, PDF](https://psyche-0.com/assets/sqcd-1-in-brief.pdf)
+- [SQCD-1 Delivery Record Schedule](https://psyche-0.com/sqcd-1-schedule.html): model text under CC0 1.0, a drawing condition for a loan agreement and a two-page schedule that sets out the form of the delivery record under SQCD-1, Version 1.2 ([PDF](https://psyche-0.com/assets/sqcd-1-delivery-record-schedule-v0.1.pdf), [plain text](https://psyche-0.com/assets/sqcd-1-delivery-record-schedule-v0.1.txt))
 - [SQCD-1 schemas, conformance vectors and registry](https://github.com/undiscopurrr/PSYCHE-FOUNDATIONS)
 
 ## Delivery settlement
