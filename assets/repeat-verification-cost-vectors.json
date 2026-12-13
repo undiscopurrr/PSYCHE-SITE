@@ -1,0 +1,4816 @@
+{
+ "title": "Repeat verification cost template: test vectors",
+ "license": "MIT",
+ "license_text": "MIT License\n\nCopyright (c) 2026 PSYCHE\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",
+ "note": [
+  "Test vectors for the repeat verification cost template on psyche-0.com.",
+  "Each set gives the figures as typed, the cell of the spreadsheet's Template sheet each one goes into, the ledger the page and the Python script compute, and what the spreadsheet shows in each cell that holds a formula.",
+  "Ledger: amounts in whole cents as decimal strings, the rate in ten-thousandths of a percent, null for blank.",
+  "Spreadsheet: numbers in US dollars to the cent; a cell listed as empty shows nothing.",
+  "The figures are the page's example assumptions or made up. Where the page's example opens on the margin quoted from a filed agreement, these sets use 2.5% a year.",
+  "Python: python3 repeat-verification-cost.py --vectors repeat-verification-cost-vectors.json",
+  "Spreadsheet: in a copy of the workbook, type each set's figures into column C of the Template sheet, clear the cells whose figure is blank, and compare the cells listed for the set."
+ ],
+ "sets": [
+  {
+   "name": "example",
+   "what": "the example on the page, row 4 After blank",
+   "figures": [
+    {
+     "key": "n_draw",
+     "cell": "C8",
+     "label": "Draw verifications",
+     "typed": "3"
+    },
+    {
+     "key": "n_assign",
+     "cell": "C9",
+     "label": "Assignment or syndication reviews",
+     "typed": "1"
+    },
+    {
+     "key": "n_post",
+     "cell": "C10",
+     "label": "Post-closing reviews",
+     "typed": "4"
+    },
+    {
+     "key": "b_days",
+     "cell": "C11",
+     "label": "Before: person-days per verification",
+     "typed": "12"
+    },
+    {
+     "key": "b_rate",
+     "cell": "C12",
+     "label": "Before: cost per person-day",
+     "typed": "800"
+    },
+    {
+     "key": "b_ext_first",
+     "cell": "C13",
+     "label": "Before: outside check at the first verification",
+     "typed": "15000"
+    },
+    {
+     "key": "b_post_fee",
+     "cell": "C14",
+     "label": "Before: outside adviser fee per post-closing review",
+     "typed": "0"
+    },
+    {
+     "key": "b_ext_n",
+     "cell": "C15",
+     "label": "Before: later major events with an outside review",
+     "typed": "3"
+    },
+    {
+     "key": "b_ext_fee",
+     "cell": "C16",
+     "label": "Before: outside review fee per later major event",
+     "typed": "15000"
+    },
+    {
+     "key": "a_prep",
+     "cell": "C17",
+     "label": "After: outside fee to prepare the first schedule",
+     "typed": "18000"
+    },
+    {
+     "key": "a_export",
+     "cell": "C18",
+     "label": "After: internal export for the first schedule",
+     "typed": "4000"
+    },
+    {
+     "key": "a_negot",
+     "cell": "C19",
+     "label": "After: first negotiation of the format",
+     "typed": "15000"
+    },
+    {
+     "key": "a_unit",
+     "cell": "C20",
+     "label": "After: internal recomputation per later verification",
+     "typed": "1500"
+    },
+    {
+     "key": "a_post_fee",
+     "cell": "C21",
+     "label": "After: outside adviser fee per post-closing review",
+     "typed": "0"
+    },
+    {
+     "key": "a_ext_total",
+     "cell": "C22",
+     "label": "After: outside review fees at later major events, total",
+     "typed": ""
+    },
+    {
+     "key": "d_days",
+     "cell": "C23",
+     "label": "Optional: days of delay caused by document round trips",
+     "typed": "0"
+    },
+    {
+     "key": "d_batch",
+     "cell": "C24",
+     "label": "Optional: amount of the delayed batch",
+     "typed": "300000000"
+    },
+    {
+     "key": "d_ref",
+     "cell": "C25",
+     "label": "Optional: reference rate, percent a year",
+     "typed": "4.3"
+    },
+    {
+     "key": "d_margin",
+     "cell": "C26",
+     "label": "Optional: margin, percent a year",
+     "typed": "2.5"
+    }
+   ],
+   "unreadable": [],
+   "ledger": {
+    "no_checks": false,
+    "N": "8",
+    "later": "7",
+    "unit_b": "960000",
+    "r1_b": "2460000",
+    "r1_a": "3700000",
+    "r2_b": "6720000",
+    "r2_a": "1050000",
+    "r3_b": "0",
+    "r3_a": "0",
+    "r1_d": "1240000",
+    "r2_d": "-5670000",
+    "r3_d": "0",
+    "A_b": "9180000",
+    "A_a": "4750000",
+    "r4_b": "4500000",
+    "r4_a": null,
+    "r4_d": null,
+    "r4_zero": false,
+    "C_b": null,
+    "C_a": null,
+    "C_d": null,
+    "rate": "68000",
+    "per_day": "5666667",
+    "int_b": "0",
+    "T_b": null,
+    "T_a": null,
+    "T_d": null,
+    "waiting": [
+     "a_ext_total"
+    ],
+    "warn_ext_n": false
+   },
+   "spreadsheet": {
+    "numbers": {
+     "B30": "24600.00",
+     "C30": "37000.00",
+     "D30": "12400.00",
+     "B31": "67200.00",
+     "C31": "10500.00",
+     "D31": "-56700.00",
+     "B32": "0.00",
+     "C32": "0.00",
+     "D32": "0.00",
+     "B33": "91800.00",
+     "C33": "47500.00",
+     "B35": "45000.00",
+     "B37": "0.00",
+     "C37": "0.00",
+     "B38": "56666.67"
+    },
+    "texts": {
+     "E8": "example",
+     "E9": "example",
+     "E10": "example",
+     "E11": "example",
+     "E12": "example",
+     "E13": "example",
+     "E14": "example",
+     "E15": "example",
+     "E16": "example",
+     "E17": "example",
+     "E18": "example",
+     "E19": "example",
+     "E20": "example",
+     "E21": "example",
+     "E22": "blank: the total waits for this",
+     "E23": "example",
+     "E24": "example",
+     "E25": "example",
+     "E26": "yours",
+     "C35": "Blank. Type the figure in column C of the figures above.",
+     "D35": "Not compared until the After cell is filled.",
+     "B36": "No figure until every figure it needs is filled. See Status.",
+     "C36": "No figure until every figure it needs is filled. See Status.",
+     "D36": "No figure until every figure it needs is filled. See Status.",
+     "D37": "Exists only when the delay is above 0 days.",
+     "A42": "No total yet. The Status column marks each blank figure the total waits for."
+    },
+    "empty": [
+     "E35",
+     "B39",
+     "C39",
+     "D39",
+     "B42"
+    ]
+   }
+  },
+  {
+   "name": "all_blank",
+   "what": "every field blank",
+   "figures": [
+    {
+     "key": "n_draw",
+     "cell": "C8",
+     "label": "Draw verifications",
+     "typed": ""
+    },
+    {
+     "key": "n_assign",
+     "cell": "C9",
+     "label": "Assignment or syndication reviews",
+     "typed": ""
+    },
+    {
+     "key": "n_post",
+     "cell": "C10",
+     "label": "Post-closing reviews",
+     "typed": ""
+    },
+    {
+     "key": "b_days",
+     "cell": "C11",
+     "label": "Before: person-days per verification",
+     "typed": ""
+    },
+    {
+     "key": "b_rate",
+     "cell": "C12",
+     "label": "Before: cost per person-day",
+     "typed": ""
+    },
+    {
+     "key": "b_ext_first",
+     "cell": "C13",
+     "label": "Before: outside check at the first verification",
+     "typed": ""
+    },
+    {
+     "key": "b_post_fee",
+     "cell": "C14",
+     "label": "Before: outside adviser fee per post-closing review",
+     "typed": ""
+    },
+    {
+     "key": "b_ext_n",
+     "cell": "C15",
+     "label": "Before: later major events with an outside review",
+     "typed": ""
+    },
+    {
+     "key": "b_ext_fee",
+     "cell": "C16",
+     "label": "Before: outside review fee per later major event",
+     "typed": ""
+    },
+    {
+     "key": "a_prep",
+     "cell": "C17",
+     "label": "After: outside fee to prepare the first schedule",
+     "typed": ""
+    },
+    {
+     "key": "a_export",
+     "cell": "C18",
+     "label": "After: internal export for the first schedule",
+     "typed": ""
+    },
+    {
+     "key": "a_negot",
+     "cell": "C19",
+     "label": "After: first negotiation of the format",
+     "typed": ""
+    },
+    {
+     "key": "a_unit",
+     "cell": "C20",
+     "label": "After: internal recomputation per later verification",
+     "typed": ""
+    },
+    {
+     "key": "a_post_fee",
+     "cell": "C21",
+     "label": "After: outside adviser fee per post-closing review",
+     "typed": ""
+    },
+    {
+     "key": "a_ext_total",
+     "cell": "C22",
+     "label": "After: outside review fees at later major events, total",
+     "typed": ""
+    },
+    {
+     "key": "d_days",
+     "cell": "C23",
+     "label": "Optional: days of delay caused by document round trips",
+     "typed": ""
+    },
+    {
+     "key": "d_batch",
+     "cell": "C24",
+     "label": "Optional: amount of the delayed batch",
+     "typed": ""
+    },
+    {
+     "key": "d_ref",
+     "cell": "C25",
+     "label": "Optional: reference rate, percent a year",
+     "typed": ""
+    },
+    {
+     "key": "d_margin",
+     "cell": "C26",
+     "label": "Optional: margin, percent a year",
+     "typed": ""
+    }
+   ],
+   "unreadable": [],
+   "ledger": {
+    "no_checks": false,
+    "N": null,
+    "later": null,
+    "unit_b": null,
+    "r1_b": null,
+    "r1_a": null,
+    "r2_b": null,
+    "r2_a": null,
+    "r3_b": null,
+    "r3_a": null,
+    "r1_d": null,
+    "r2_d": null,
+    "r3_d": null,
+    "A_b": null,
+    "A_a": null,
+    "r4_b": null,
+    "r4_a": null,
+    "r4_d": null,
+    "r4_zero": false,
+    "C_b": null,
+    "C_a": null,
+    "C_d": null,
+    "rate": null,
+    "per_day": null,
+    "int_b": null,
+    "T_b": null,
+    "T_a": null,
+    "T_d": null,
+    "waiting": [
+     "n_draw",
+     "n_assign",
+     "n_post",
+     "b_days",
+     "b_rate",
+     "b_ext_first",
+     "b_post_fee",
+     "b_ext_n",
+     "b_ext_fee",
+     "a_prep",
+     "a_export",
+     "a_negot",
+     "a_unit",
+     "a_post_fee",
+     "a_ext_total"
+    ],
+    "warn_ext_n": false
+   },
+   "spreadsheet": {
+    "numbers": {},
+    "texts": {
+     "E8": "blank: the total waits for this",
+     "E9": "blank: the total waits for this",
+     "E10": "blank: the total waits for this",
+     "E11": "blank: the total waits for this",
+     "E12": "blank: the total waits for this",
+     "E13": "blank: the total waits for this",
+     "E14": "blank: the total waits for this",
+     "E15": "blank: the total waits for this",
+     "E16": "blank: the total waits for this",
+     "E17": "blank: the total waits for this",
+     "E18": "blank: the total waits for this",
+     "E19": "blank: the total waits for this",
+     "E20": "blank: the total waits for this",
+     "E21": "blank: the total waits for this",
+     "E22": "blank: the total waits for this",
+     "E23": "blank",
+     "E24": "blank",
+     "E25": "blank",
+     "E26": "blank",
+     "C35": "Blank. Type the figure in column C of the figures above.",
+     "D35": "Not compared until the After cell is filled.",
+     "B36": "No figure until every figure it needs is filled. See Status.",
+     "C36": "No figure until every figure it needs is filled. See Status.",
+     "D36": "No figure until every figure it needs is filled. See Status.",
+     "A42": "No total yet. The Status column marks each blank figure the total waits for."
+    },
+    "empty": [
+     "B30",
+     "C30",
+     "D30",
+     "B31",
+     "C31",
+     "D31",
+     "B32",
+     "C32",
+     "D32",
+     "B33",
+     "C33",
+     "B35",
+     "E35",
+     "B37",
+     "C37",
+     "D37",
+     "B38",
+     "B39",
+     "C39",
+     "D39",
+     "B42"
+    ]
+   }
+  },
+  {
+   "name": "row4_missing",
+   "what": "made-up figures of a reader, row 4 After still blank",
+   "figures": [
+    {
+     "key": "n_draw",
+     "cell": "C8",
+     "label": "Draw verifications",
+     "typed": "2"
+    },
+    {
+     "key": "n_assign",
+     "cell": "C9",
+     "label": "Assignment or syndication reviews",
+     "typed": "2"
+    },
+    {
+     "key": "n_post",
+     "cell": "C10",
+     "label": "Post-closing reviews",
+     "typed": "6"
+    },
+    {
+     "key": "b_days",
+     "cell": "C11",
+     "label": "Before: person-days per verification",
+     "typed": "9.5"
+    },
+    {
+     "key": "b_rate",
+     "cell": "C12",
+     "label": "Before: cost per person-day",
+     "typed": "1150"
+    },
+    {
+     "key": "b_ext_first",
+     "cell": "C13",
+     "label": "Before: outside check at the first verification",
+     "typed": "42000"
+    },
+    {
+     "key": "b_post_fee",
+     "cell": "C14",
+     "label": "Before: outside adviser fee per post-closing review",
+     "typed": "2500"
+    },
+    {
+     "key": "b_ext_n",
+     "cell": "C15",
+     "label": "Before: later major events with an outside review",
+     "typed": "3"
+    },
+    {
+     "key": "b_ext_fee",
+     "cell": "C16",
+     "label": "Before: outside review fee per later major event",
+     "typed": "18500"
+    },
+    {
+     "key": "a_prep",
+     "cell": "C17",
+     "label": "After: outside fee to prepare the first schedule",
+     "typed": "25000"
+    },
+    {
+     "key": "a_export",
+     "cell": "C18",
+     "label": "After: internal export for the first schedule",
+     "typed": "6500"
+    },
+    {
+     "key": "a_negot",
+     "cell": "C19",
+     "label": "After: first negotiation of the format",
+     "typed": "30000"
+    },
+    {
+     "key": "a_unit",
+     "cell": "C20",
+     "label": "After: internal recomputation per later verification",
+     "typed": "2200"
+    },
+    {
+     "key": "a_post_fee",
+     "cell": "C21",
+     "label": "After: outside adviser fee per post-closing review",
+     "typed": "1000"
+    },
+    {
+     "key": "a_ext_total",
+     "cell": "C22",
+     "label": "After: outside review fees at later major events, total",
+     "typed": ""
+    },
+    {
+     "key": "d_days",
+     "cell": "C23",
+     "label": "Optional: days of delay caused by document round trips",
+     "typed": "0"
+    },
+    {
+     "key": "d_batch",
+     "cell": "C24",
+     "label": "Optional: amount of the delayed batch",
+     "typed": "250000000"
+    },
+    {
+     "key": "d_ref",
+     "cell": "C25",
+     "label": "Optional: reference rate, percent a year",
+     "typed": "4.31"
+    },
+    {
+     "key": "d_margin",
+     "cell": "C26",
+     "label": "Optional: margin, percent a year",
+     "typed": "2.5"
+    }
+   ],
+   "unreadable": [],
+   "ledger": {
+    "no_checks": false,
+    "N": "10",
+    "later": "9",
+    "unit_b": "1092500",
+    "r1_b": "5292500",
+    "r1_a": "6150000",
+    "r2_b": "9832500",
+    "r2_a": "1980000",
+    "r3_b": "1500000",
+    "r3_a": "600000",
+    "r1_d": "857500",
+    "r2_d": "-7852500",
+    "r3_d": "-900000",
+    "A_b": "16625000",
+    "A_a": "8730000",
+    "r4_b": "5550000",
+    "r4_a": null,
+    "r4_d": null,
+    "r4_zero": false,
+    "C_b": null,
+    "C_a": null,
+    "C_d": null,
+    "rate": "68100",
+    "per_day": "4729167",
+    "int_b": "0",
+    "T_b": null,
+    "T_a": null,
+    "T_d": null,
+    "waiting": [
+     "a_ext_total"
+    ],
+    "warn_ext_n": false
+   },
+   "spreadsheet": {
+    "numbers": {
+     "B30": "52925.00",
+     "C30": "61500.00",
+     "D30": "8575.00",
+     "B31": "98325.00",
+     "C31": "19800.00",
+     "D31": "-78525.00",
+     "B32": "15000.00",
+     "C32": "6000.00",
+     "D32": "-9000.00",
+     "B33": "166250.00",
+     "C33": "87300.00",
+     "B35": "55500.00",
+     "B37": "0.00",
+     "C37": "0.00",
+     "B38": "47291.67"
+    },
+    "texts": {
+     "E8": "yours",
+     "E9": "yours",
+     "E10": "yours",
+     "E11": "yours",
+     "E12": "yours",
+     "E13": "yours",
+     "E14": "yours",
+     "E15": "example",
+     "E16": "yours",
+     "E17": "yours",
+     "E18": "yours",
+     "E19": "yours",
+     "E20": "yours",
+     "E21": "yours",
+     "E22": "blank: the total waits for this",
+     "E23": "example",
+     "E24": "yours",
+     "E25": "yours",
+     "E26": "yours",
+     "C35": "Blank. Type the figure in column C of the figures above.",
+     "D35": "Not compared until the After cell is filled.",
+     "B36": "No figure until every figure it needs is filled. See Status.",
+     "C36": "No figure until every figure it needs is filled. See Status.",
+     "D36": "No figure until every figure it needs is filled. See Status.",
+     "D37": "Exists only when the delay is above 0 days.",
+     "A42": "No total yet. The Status column marks each blank figure the total waits for."
+    },
+    "empty": [
+     "E35",
+     "B39",
+     "C39",
+     "D39",
+     "B42"
+    ]
+   }
+  },
+  {
+   "name": "own_complete",
+   "what": "made-up figures of a reader, complete",
+   "figures": [
+    {
+     "key": "n_draw",
+     "cell": "C8",
+     "label": "Draw verifications",
+     "typed": "2"
+    },
+    {
+     "key": "n_assign",
+     "cell": "C9",
+     "label": "Assignment or syndication reviews",
+     "typed": "2"
+    },
+    {
+     "key": "n_post",
+     "cell": "C10",
+     "label": "Post-closing reviews",
+     "typed": "6"
+    },
+    {
+     "key": "b_days",
+     "cell": "C11",
+     "label": "Before: person-days per verification",
+     "typed": "9.5"
+    },
+    {
+     "key": "b_rate",
+     "cell": "C12",
+     "label": "Before: cost per person-day",
+     "typed": "1150"
+    },
+    {
+     "key": "b_ext_first",
+     "cell": "C13",
+     "label": "Before: outside check at the first verification",
+     "typed": "42000"
+    },
+    {
+     "key": "b_post_fee",
+     "cell": "C14",
+     "label": "Before: outside adviser fee per post-closing review",
+     "typed": "2500"
+    },
+    {
+     "key": "b_ext_n",
+     "cell": "C15",
+     "label": "Before: later major events with an outside review",
+     "typed": "3"
+    },
+    {
+     "key": "b_ext_fee",
+     "cell": "C16",
+     "label": "Before: outside review fee per later major event",
+     "typed": "18500"
+    },
+    {
+     "key": "a_prep",
+     "cell": "C17",
+     "label": "After: outside fee to prepare the first schedule",
+     "typed": "25000"
+    },
+    {
+     "key": "a_export",
+     "cell": "C18",
+     "label": "After: internal export for the first schedule",
+     "typed": "6500"
+    },
+    {
+     "key": "a_negot",
+     "cell": "C19",
+     "label": "After: first negotiation of the format",
+     "typed": "30000"
+    },
+    {
+     "key": "a_unit",
+     "cell": "C20",
+     "label": "After: internal recomputation per later verification",
+     "typed": "2200"
+    },
+    {
+     "key": "a_post_fee",
+     "cell": "C21",
+     "label": "After: outside adviser fee per post-closing review",
+     "typed": "1000"
+    },
+    {
+     "key": "a_ext_total",
+     "cell": "C22",
+     "label": "After: outside review fees at later major events, total",
+     "typed": "12000"
+    },
+    {
+     "key": "d_days",
+     "cell": "C23",
+     "label": "Optional: days of delay caused by document round trips",
+     "typed": "0"
+    },
+    {
+     "key": "d_batch",
+     "cell": "C24",
+     "label": "Optional: amount of the delayed batch",
+     "typed": "250000000"
+    },
+    {
+     "key": "d_ref",
+     "cell": "C25",
+     "label": "Optional: reference rate, percent a year",
+     "typed": "4.31"
+    },
+    {
+     "key": "d_margin",
+     "cell": "C26",
+     "label": "Optional: margin, percent a year",
+     "typed": "2.5"
+    }
+   ],
+   "unreadable": [],
+   "ledger": {
+    "no_checks": false,
+    "N": "10",
+    "later": "9",
+    "unit_b": "1092500",
+    "r1_b": "5292500",
+    "r1_a": "6150000",
+    "r2_b": "9832500",
+    "r2_a": "1980000",
+    "r3_b": "1500000",
+    "r3_a": "600000",
+    "r1_d": "857500",
+    "r2_d": "-7852500",
+    "r3_d": "-900000",
+    "A_b": "16625000",
+    "A_a": "8730000",
+    "r4_b": "5550000",
+    "r4_a": "1200000",
+    "r4_d": "-4350000",
+    "r4_zero": false,
+    "C_b": "22175000",
+    "C_a": "9930000",
+    "C_d": "-12245000",
+    "rate": "68100",
+    "per_day": "4729167",
+    "int_b": "0",
+    "T_b": null,
+    "T_a": null,
+    "T_d": null,
+    "waiting": [],
+    "warn_ext_n": false
+   },
+   "spreadsheet": {
+    "numbers": {
+     "B30": "52925.00",
+     "C30": "61500.00",
+     "D30": "8575.00",
+     "B31": "98325.00",
+     "C31": "19800.00",
+     "D31": "-78525.00",
+     "B32": "15000.00",
+     "C32": "6000.00",
+     "D32": "-9000.00",
+     "B33": "166250.00",
+     "C33": "87300.00",
+     "B35": "55500.00",
+     "C35": "12000.00",
+     "D35": "-43500.00",
+     "B36": "221750.00",
+     "C36": "99300.00",
+     "D36": "-122450.00",
+     "B37": "0.00",
+     "C37": "0.00",
+     "B38": "47291.67",
+     "B42": "122450.00"
+    },
+    "texts": {
+     "E8": "yours",
+     "E9": "yours",
+     "E10": "yours",
+     "E11": "yours",
+     "E12": "yours",
+     "E13": "yours",
+     "E14": "yours",
+     "E15": "example",
+     "E16": "yours",
+     "E17": "yours",
+     "E18": "yours",
+     "E19": "yours",
+     "E20": "yours",
+     "E21": "yours",
+     "E22": "yours",
+     "E23": "example",
+     "E24": "yours",
+     "E25": "yours",
+     "E26": "yours",
+     "D37": "Exists only when the delay is above 0 days.",
+     "A42": "The recomputable schedule totals less than manual spreadsheets by the amount in column B."
+    },
+    "empty": [
+     "E35",
+     "B39",
+     "C39",
+     "D39"
+    ]
+   }
+  },
+  {
+   "name": "after_lower",
+   "what": "the example with row 4 After = 15,000",
+   "figures": [
+    {
+     "key": "n_draw",
+     "cell": "C8",
+     "label": "Draw verifications",
+     "typed": "3"
+    },
+    {
+     "key": "n_assign",
+     "cell": "C9",
+     "label": "Assignment or syndication reviews",
+     "typed": "1"
+    },
+    {
+     "key": "n_post",
+     "cell": "C10",
+     "label": "Post-closing reviews",
+     "typed": "4"
+    },
+    {
+     "key": "b_days",
+     "cell": "C11",
+     "label": "Before: person-days per verification",
+     "typed": "12"
+    },
+    {
+     "key": "b_rate",
+     "cell": "C12",
+     "label": "Before: cost per person-day",
+     "typed": "800"
+    },
+    {
+     "key": "b_ext_first",
+     "cell": "C13",
+     "label": "Before: outside check at the first verification",
+     "typed": "15000"
+    },
+    {
+     "key": "b_post_fee",
+     "cell": "C14",
+     "label": "Before: outside adviser fee per post-closing review",
+     "typed": "0"
+    },
+    {
+     "key": "b_ext_n",
+     "cell": "C15",
+     "label": "Before: later major events with an outside review",
+     "typed": "3"
+    },
+    {
+     "key": "b_ext_fee",
+     "cell": "C16",
+     "label": "Before: outside review fee per later major event",
+     "typed": "15000"
+    },
+    {
+     "key": "a_prep",
+     "cell": "C17",
+     "label": "After: outside fee to prepare the first schedule",
+     "typed": "18000"
+    },
+    {
+     "key": "a_export",
+     "cell": "C18",
+     "label": "After: internal export for the first schedule",
+     "typed": "4000"
+    },
+    {
+     "key": "a_negot",
+     "cell": "C19",
+     "label": "After: first negotiation of the format",
+     "typed": "15000"
+    },
+    {
+     "key": "a_unit",
+     "cell": "C20",
+     "label": "After: internal recomputation per later verification",
+     "typed": "1500"
+    },
+    {
+     "key": "a_post_fee",
+     "cell": "C21",
+     "label": "After: outside adviser fee per post-closing review",
+     "typed": "0"
+    },
+    {
+     "key": "a_ext_total",
+     "cell": "C22",
+     "label": "After: outside review fees at later major events, total",
+     "typed": "15000"
+    },
+    {
+     "key": "d_days",
+     "cell": "C23",
+     "label": "Optional: days of delay caused by document round trips",
+     "typed": "0"
+    },
+    {
+     "key": "d_batch",
+     "cell": "C24",
+     "label": "Optional: amount of the delayed batch",
+     "typed": "300000000"
+    },
+    {
+     "key": "d_ref",
+     "cell": "C25",
+     "label": "Optional: reference rate, percent a year",
+     "typed": "4.3"
+    },
+    {
+     "key": "d_margin",
+     "cell": "C26",
+     "label": "Optional: margin, percent a year",
+     "typed": "2.5"
+    }
+   ],
+   "unreadable": [],
+   "ledger": {
+    "no_checks": false,
+    "N": "8",
+    "later": "7",
+    "unit_b": "960000",
+    "r1_b": "2460000",
+    "r1_a": "3700000",
+    "r2_b": "6720000",
+    "r2_a": "1050000",
+    "r3_b": "0",
+    "r3_a": "0",
+    "r1_d": "1240000",
+    "r2_d": "-5670000",
+    "r3_d": "0",
+    "A_b": "9180000",
+    "A_a": "4750000",
+    "r4_b": "4500000",
+    "r4_a": "1500000",
+    "r4_d": "-3000000",
+    "r4_zero": false,
+    "C_b": "13680000",
+    "C_a": "6250000",
+    "C_d": "-7430000",
+    "rate": "68000",
+    "per_day": "5666667",
+    "int_b": "0",
+    "T_b": null,
+    "T_a": null,
+    "T_d": null,
+    "waiting": [],
+    "warn_ext_n": false
+   },
+   "spreadsheet": {
+    "numbers": {
+     "B30": "24600.00",
+     "C30": "37000.00",
+     "D30": "12400.00",
+     "B31": "67200.00",
+     "C31": "10500.00",
+     "D31": "-56700.00",
+     "B32": "0.00",
+     "C32": "0.00",
+     "D32": "0.00",
+     "B33": "91800.00",
+     "C33": "47500.00",
+     "B35": "45000.00",
+     "C35": "15000.00",
+     "D35": "-30000.00",
+     "B36": "136800.00",
+     "C36": "62500.00",
+     "D36": "-74300.00",
+     "B37": "0.00",
+     "C37": "0.00",
+     "B38": "56666.67",
+     "B42": "74300.00"
+    },
+    "texts": {
+     "E8": "example",
+     "E9": "example",
+     "E10": "example",
+     "E11": "example",
+     "E12": "example",
+     "E13": "example",
+     "E14": "example",
+     "E15": "example",
+     "E16": "example",
+     "E17": "example",
+     "E18": "example",
+     "E19": "example",
+     "E20": "example",
+     "E21": "example",
+     "E22": "yours",
+     "E23": "example",
+     "E24": "example",
+     "E25": "example",
+     "E26": "yours",
+     "D37": "Exists only when the delay is above 0 days.",
+     "A42": "The recomputable schedule totals less than manual spreadsheets by the amount in column B."
+    },
+    "empty": [
+     "E35",
+     "B39",
+     "C39",
+     "D39"
+    ]
+   }
+  },
+  {
+   "name": "before_row4_zero",
+   "what": "Before row 4 = 0 (no later outside review), After = 0",
+   "figures": [
+    {
+     "key": "n_draw",
+     "cell": "C8",
+     "label": "Draw verifications",
+     "typed": "3"
+    },
+    {
+     "key": "n_assign",
+     "cell": "C9",
+     "label": "Assignment or syndication reviews",
+     "typed": "1"
+    },
+    {
+     "key": "n_post",
+     "cell": "C10",
+     "label": "Post-closing reviews",
+     "typed": "4"
+    },
+    {
+     "key": "b_days",
+     "cell": "C11",
+     "label": "Before: person-days per verification",
+     "typed": "12"
+    },
+    {
+     "key": "b_rate",
+     "cell": "C12",
+     "label": "Before: cost per person-day",
+     "typed": "800"
+    },
+    {
+     "key": "b_ext_first",
+     "cell": "C13",
+     "label": "Before: outside check at the first verification",
+     "typed": "15000"
+    },
+    {
+     "key": "b_post_fee",
+     "cell": "C14",
+     "label": "Before: outside adviser fee per post-closing review",
+     "typed": "0"
+    },
+    {
+     "key": "b_ext_n",
+     "cell": "C15",
+     "label": "Before: later major events with an outside review",
+     "typed": "0"
+    },
+    {
+     "key": "b_ext_fee",
+     "cell": "C16",
+     "label": "Before: outside review fee per later major event",
+     "typed": "15000"
+    },
+    {
+     "key": "a_prep",
+     "cell": "C17",
+     "label": "After: outside fee to prepare the first schedule",
+     "typed": "18000"
+    },
+    {
+     "key": "a_export",
+     "cell": "C18",
+     "label": "After: internal export for the first schedule",
+     "typed": "4000"
+    },
+    {
+     "key": "a_negot",
+     "cell": "C19",
+     "label": "After: first negotiation of the format",
+     "typed": "15000"
+    },
+    {
+     "key": "a_unit",
+     "cell": "C20",
+     "label": "After: internal recomputation per later verification",
+     "typed": "1500"
+    },
+    {
+     "key": "a_post_fee",
+     "cell": "C21",
+     "label": "After: outside adviser fee per post-closing review",
+     "typed": "0"
+    },
+    {
+     "key": "a_ext_total",
+     "cell": "C22",
+     "label": "After: outside review fees at later major events, total",
+     "typed": "0"
+    },
+    {
+     "key": "d_days",
+     "cell": "C23",
+     "label": "Optional: days of delay caused by document round trips",
+     "typed": "0"
+    },
+    {
+     "key": "d_batch",
+     "cell": "C24",
+     "label": "Optional: amount of the delayed batch",
+     "typed": "300000000"
+    },
+    {
+     "key": "d_ref",
+     "cell": "C25",
+     "label": "Optional: reference rate, percent a year",
+     "typed": "4.3"
+    },
+    {
+     "key": "d_margin",
+     "cell": "C26",
+     "label": "Optional: margin, percent a year",
+     "typed": "2.5"
+    }
+   ],
+   "unreadable": [],
+   "ledger": {
+    "no_checks": false,
+    "N": "8",
+    "later": "7",
+    "unit_b": "960000",
+    "r1_b": "2460000",
+    "r1_a": "3700000",
+    "r2_b": "6720000",
+    "r2_a": "1050000",
+    "r3_b": "0",
+    "r3_a": "0",
+    "r1_d": "1240000",
+    "r2_d": "-5670000",
+    "r3_d": "0",
+    "A_b": "9180000",
+    "A_a": "4750000",
+    "r4_b": "0",
+    "r4_a": "0",
+    "r4_d": "0",
+    "r4_zero": true,
+    "C_b": "9180000",
+    "C_a": "4750000",
+    "C_d": "-4430000",
+    "rate": "68000",
+    "per_day": "5666667",
+    "int_b": "0",
+    "T_b": null,
+    "T_a": null,
+    "T_d": null,
+    "waiting": [],
+    "warn_ext_n": false
+   },
+   "spreadsheet": {
+    "numbers": {
+     "B30": "24600.00",
+     "C30": "37000.00",
+     "D30": "12400.00",
+     "B31": "67200.00",
+     "C31": "10500.00",
+     "D31": "-56700.00",
+     "B32": "0.00",
+     "C32": "0.00",
+     "D32": "0.00",
+     "B33": "91800.00",
+     "C33": "47500.00",
+     "B35": "0.00",
+     "C35": "0.00",
+     "D35": "0.00",
+     "B36": "91800.00",
+     "C36": "47500.00",
+     "D36": "-44300.00",
+     "B37": "0.00",
+     "C37": "0.00",
+     "B38": "56666.67",
+     "B42": "44300.00"
+    },
+    "texts": {
+     "E8": "example",
+     "E9": "example",
+     "E10": "example",
+     "E11": "example",
+     "E12": "example",
+     "E13": "example",
+     "E14": "example",
+     "E15": "yours",
+     "E16": "example",
+     "E17": "example",
+     "E18": "example",
+     "E19": "example",
+     "E20": "example",
+     "E21": "example",
+     "E22": "yours",
+     "E23": "example",
+     "E24": "example",
+     "E25": "example",
+     "E26": "yours",
+     "E35": "Before is $0 on this row, so this row saves nothing.",
+     "D37": "Exists only when the delay is above 0 days.",
+     "A42": "The recomputable schedule totals less than manual spreadsheets by the amount in column B."
+    },
+    "empty": [
+     "B39",
+     "C39",
+     "D39"
+    ]
+   }
+  },
+  {
+   "name": "before_row4_zero_after_paid",
+   "what": "Before row 4 = 0, After = 5,000",
+   "figures": [
+    {
+     "key": "n_draw",
+     "cell": "C8",
+     "label": "Draw verifications",
+     "typed": "3"
+    },
+    {
+     "key": "n_assign",
+     "cell": "C9",
+     "label": "Assignment or syndication reviews",
+     "typed": "1"
+    },
+    {
+     "key": "n_post",
+     "cell": "C10",
+     "label": "Post-closing reviews",
+     "typed": "4"
+    },
+    {
+     "key": "b_days",
+     "cell": "C11",
+     "label": "Before: person-days per verification",
+     "typed": "12"
+    },
+    {
+     "key": "b_rate",
+     "cell": "C12",
+     "label": "Before: cost per person-day",
+     "typed": "800"
+    },
+    {
+     "key": "b_ext_first",
+     "cell": "C13",
+     "label": "Before: outside check at the first verification",
+     "typed": "15000"
+    },
+    {
+     "key": "b_post_fee",
+     "cell": "C14",
+     "label": "Before: outside adviser fee per post-closing review",
+     "typed": "0"
+    },
+    {
+     "key": "b_ext_n",
+     "cell": "C15",
+     "label": "Before: later major events with an outside review",
+     "typed": "0"
+    },
+    {
+     "key": "b_ext_fee",
+     "cell": "C16",
+     "label": "Before: outside review fee per later major event",
+     "typed": "15000"
+    },
+    {
+     "key": "a_prep",
+     "cell": "C17",
+     "label": "After: outside fee to prepare the first schedule",
+     "typed": "18000"
+    },
+    {
+     "key": "a_export",
+     "cell": "C18",
+     "label": "After: internal export for the first schedule",
+     "typed": "4000"
+    },
+    {
+     "key": "a_negot",
+     "cell": "C19",
+     "label": "After: first negotiation of the format",
+     "typed": "15000"
+    },
+    {
+     "key": "a_unit",
+     "cell": "C20",
+     "label": "After: internal recomputation per later verification",
+     "typed": "1500"
+    },
+    {
+     "key": "a_post_fee",
+     "cell": "C21",
+     "label": "After: outside adviser fee per post-closing review",
+     "typed": "0"
+    },
+    {
+     "key": "a_ext_total",
+     "cell": "C22",
+     "label": "After: outside review fees at later major events, total",
+     "typed": "5000"
+    },
+    {
+     "key": "d_days",
+     "cell": "C23",
+     "label": "Optional: days of delay caused by document round trips",
+     "typed": "0"
+    },
+    {
+     "key": "d_batch",
+     "cell": "C24",
+     "label": "Optional: amount of the delayed batch",
+     "typed": "300000000"
+    },
+    {
+     "key": "d_ref",
+     "cell": "C25",
+     "label": "Optional: reference rate, percent a year",
+     "typed": "4.3"
+    },
+    {
+     "key": "d_margin",
+     "cell": "C26",
+     "label": "Optional: margin, percent a year",
+     "typed": "2.5"
+    }
+   ],
+   "unreadable": [],
+   "ledger": {
+    "no_checks": false,
+    "N": "8",
+    "later": "7",
+    "unit_b": "960000",
+    "r1_b": "2460000",
+    "r1_a": "3700000",
+    "r2_b": "6720000",
+    "r2_a": "1050000",
+    "r3_b": "0",
+    "r3_a": "0",
+    "r1_d": "1240000",
+    "r2_d": "-5670000",
+    "r3_d": "0",
+    "A_b": "9180000",
+    "A_a": "4750000",
+    "r4_b": "0",
+    "r4_a": "500000",
+    "r4_d": "500000",
+    "r4_zero": true,
+    "C_b": "9180000",
+    "C_a": "5250000",
+    "C_d": "-3930000",
+    "rate": "68000",
+    "per_day": "5666667",
+    "int_b": "0",
+    "T_b": null,
+    "T_a": null,
+    "T_d": null,
+    "waiting": [],
+    "warn_ext_n": false
+   },
+   "spreadsheet": {
+    "numbers": {
+     "B30": "24600.00",
+     "C30": "37000.00",
+     "D30": "12400.00",
+     "B31": "67200.00",
+     "C31": "10500.00",
+     "D31": "-56700.00",
+     "B32": "0.00",
+     "C32": "0.00",
+     "D32": "0.00",
+     "B33": "91800.00",
+     "C33": "47500.00",
+     "B35": "0.00",
+     "C35": "5000.00",
+     "D35": "5000.00",
+     "B36": "91800.00",
+     "C36": "52500.00",
+     "D36": "-39300.00",
+     "B37": "0.00",
+     "C37": "0.00",
+     "B38": "56666.67",
+     "B42": "39300.00"
+    },
+    "texts": {
+     "E8": "example",
+     "E9": "example",
+     "E10": "example",
+     "E11": "example",
+     "E12": "example",
+     "E13": "example",
+     "E14": "example",
+     "E15": "yours",
+     "E16": "example",
+     "E17": "example",
+     "E18": "example",
+     "E19": "example",
+     "E20": "example",
+     "E21": "example",
+     "E22": "yours",
+     "E23": "example",
+     "E24": "example",
+     "E25": "example",
+     "E26": "yours",
+     "E35": "Before is $0 on this row, so this row saves nothing.",
+     "D37": "Exists only when the delay is above 0 days.",
+     "A42": "The recomputable schedule totals less than manual spreadsheets by the amount in column B."
+    },
+    "empty": [
+     "B39",
+     "C39",
+     "D39"
+    ]
+   }
+  },
+  {
+   "name": "manual_lower",
+   "what": "a set where manual spreadsheets total less",
+   "figures": [
+    {
+     "key": "n_draw",
+     "cell": "C8",
+     "label": "Draw verifications",
+     "typed": "1"
+    },
+    {
+     "key": "n_assign",
+     "cell": "C9",
+     "label": "Assignment or syndication reviews",
+     "typed": "0"
+    },
+    {
+     "key": "n_post",
+     "cell": "C10",
+     "label": "Post-closing reviews",
+     "typed": "1"
+    },
+    {
+     "key": "b_days",
+     "cell": "C11",
+     "label": "Before: person-days per verification",
+     "typed": "2"
+    },
+    {
+     "key": "b_rate",
+     "cell": "C12",
+     "label": "Before: cost per person-day",
+     "typed": "600"
+    },
+    {
+     "key": "b_ext_first",
+     "cell": "C13",
+     "label": "Before: outside check at the first verification",
+     "typed": "0"
+    },
+    {
+     "key": "b_post_fee",
+     "cell": "C14",
+     "label": "Before: outside adviser fee per post-closing review",
+     "typed": "0"
+    },
+    {
+     "key": "b_ext_n",
+     "cell": "C15",
+     "label": "Before: later major events with an outside review",
+     "typed": "0"
+    },
+    {
+     "key": "b_ext_fee",
+     "cell": "C16",
+     "label": "Before: outside review fee per later major event",
+     "typed": ""
+    },
+    {
+     "key": "a_prep",
+     "cell": "C17",
+     "label": "After: outside fee to prepare the first schedule",
+     "typed": "18000"
+    },
+    {
+     "key": "a_export",
+     "cell": "C18",
+     "label": "After: internal export for the first schedule",
+     "typed": "4000"
+    },
+    {
+     "key": "a_negot",
+     "cell": "C19",
+     "label": "After: first negotiation of the format",
+     "typed": "15000"
+    },
+    {
+     "key": "a_unit",
+     "cell": "C20",
+     "label": "After: internal recomputation per later verification",
+     "typed": "1500"
+    },
+    {
+     "key": "a_post_fee",
+     "cell": "C21",
+     "label": "After: outside adviser fee per post-closing review",
+     "typed": "0"
+    },
+    {
+     "key": "a_ext_total",
+     "cell": "C22",
+     "label": "After: outside review fees at later major events, total",
+     "typed": "0"
+    },
+    {
+     "key": "d_days",
+     "cell": "C23",
+     "label": "Optional: days of delay caused by document round trips",
+     "typed": "0"
+    },
+    {
+     "key": "d_batch",
+     "cell": "C24",
+     "label": "Optional: amount of the delayed batch",
+     "typed": ""
+    },
+    {
+     "key": "d_ref",
+     "cell": "C25",
+     "label": "Optional: reference rate, percent a year",
+     "typed": ""
+    },
+    {
+     "key": "d_margin",
+     "cell": "C26",
+     "label": "Optional: margin, percent a year",
+     "typed": "2.5"
+    }
+   ],
+   "unreadable": [],
+   "ledger": {
+    "no_checks": false,
+    "N": "2",
+    "later": "1",
+    "unit_b": "120000",
+    "r1_b": "120000",
+    "r1_a": "3700000",
+    "r2_b": "120000",
+    "r2_a": "150000",
+    "r3_b": "0",
+    "r3_a": "0",
+    "r1_d": "3580000",
+    "r2_d": "30000",
+    "r3_d": "0",
+    "A_b": "240000",
+    "A_a": "3850000",
+    "r4_b": "0",
+    "r4_a": "0",
+    "r4_d": "0",
+    "r4_zero": true,
+    "C_b": "240000",
+    "C_a": "3850000",
+    "C_d": "3610000",
+    "rate": null,
+    "per_day": null,
+    "int_b": "0",
+    "T_b": null,
+    "T_a": null,
+    "T_d": null,
+    "waiting": [],
+    "warn_ext_n": false
+   },
+   "spreadsheet": {
+    "numbers": {
+     "B30": "1200.00",
+     "C30": "37000.00",
+     "D30": "35800.00",
+     "B31": "1200.00",
+     "C31": "1500.00",
+     "D31": "300.00",
+     "B32": "0.00",
+     "C32": "0.00",
+     "D32": "0.00",
+     "B33": "2400.00",
+     "C33": "38500.00",
+     "B35": "0.00",
+     "C35": "0.00",
+     "D35": "0.00",
+     "B36": "2400.00",
+     "C36": "38500.00",
+     "D36": "36100.00",
+     "B37": "0.00",
+     "C37": "0.00",
+     "B42": "36100.00"
+    },
+    "texts": {
+     "E8": "yours",
+     "E9": "yours",
+     "E10": "yours",
+     "E11": "yours",
+     "E12": "yours",
+     "E13": "yours",
+     "E14": "example",
+     "E15": "yours",
+     "E16": "blank",
+     "E17": "example",
+     "E18": "example",
+     "E19": "example",
+     "E20": "example",
+     "E21": "example",
+     "E22": "yours",
+     "E23": "example",
+     "E24": "blank",
+     "E25": "blank",
+     "E26": "yours",
+     "E35": "Before is $0 on this row, so this row saves nothing.",
+     "D37": "Exists only when the delay is above 0 days.",
+     "A42": "Manual spreadsheets total less than the recomputable schedule by the amount in column B."
+    },
+    "empty": [
+     "B38",
+     "B39",
+     "C39",
+     "D39"
+    ]
+   }
+  },
+  {
+   "name": "delay",
+   "what": "delay of 5 days, row 4 After = 15,000",
+   "figures": [
+    {
+     "key": "n_draw",
+     "cell": "C8",
+     "label": "Draw verifications",
+     "typed": "3"
+    },
+    {
+     "key": "n_assign",
+     "cell": "C9",
+     "label": "Assignment or syndication reviews",
+     "typed": "1"
+    },
+    {
+     "key": "n_post",
+     "cell": "C10",
+     "label": "Post-closing reviews",
+     "typed": "4"
+    },
+    {
+     "key": "b_days",
+     "cell": "C11",
+     "label": "Before: person-days per verification",
+     "typed": "12"
+    },
+    {
+     "key": "b_rate",
+     "cell": "C12",
+     "label": "Before: cost per person-day",
+     "typed": "800"
+    },
+    {
+     "key": "b_ext_first",
+     "cell": "C13",
+     "label": "Before: outside check at the first verification",
+     "typed": "15000"
+    },
+    {
+     "key": "b_post_fee",
+     "cell": "C14",
+     "label": "Before: outside adviser fee per post-closing review",
+     "typed": "0"
+    },
+    {
+     "key": "b_ext_n",
+     "cell": "C15",
+     "label": "Before: later major events with an outside review",
+     "typed": "3"
+    },
+    {
+     "key": "b_ext_fee",
+     "cell": "C16",
+     "label": "Before: outside review fee per later major event",
+     "typed": "15000"
+    },
+    {
+     "key": "a_prep",
+     "cell": "C17",
+     "label": "After: outside fee to prepare the first schedule",
+     "typed": "18000"
+    },
+    {
+     "key": "a_export",
+     "cell": "C18",
+     "label": "After: internal export for the first schedule",
+     "typed": "4000"
+    },
+    {
+     "key": "a_negot",
+     "cell": "C19",
+     "label": "After: first negotiation of the format",
+     "typed": "15000"
+    },
+    {
+     "key": "a_unit",
+     "cell": "C20",
+     "label": "After: internal recomputation per later verification",
+     "typed": "1500"
+    },
+    {
+     "key": "a_post_fee",
+     "cell": "C21",
+     "label": "After: outside adviser fee per post-closing review",
+     "typed": "0"
+    },
+    {
+     "key": "a_ext_total",
+     "cell": "C22",
+     "label": "After: outside review fees at later major events, total",
+     "typed": "15000"
+    },
+    {
+     "key": "d_days",
+     "cell": "C23",
+     "label": "Optional: days of delay caused by document round trips",
+     "typed": "5"
+    },
+    {
+     "key": "d_batch",
+     "cell": "C24",
+     "label": "Optional: amount of the delayed batch",
+     "typed": "300000000"
+    },
+    {
+     "key": "d_ref",
+     "cell": "C25",
+     "label": "Optional: reference rate, percent a year",
+     "typed": "4.3"
+    },
+    {
+     "key": "d_margin",
+     "cell": "C26",
+     "label": "Optional: margin, percent a year",
+     "typed": "2.5"
+    }
+   ],
+   "unreadable": [],
+   "ledger": {
+    "no_checks": false,
+    "N": "8",
+    "later": "7",
+    "unit_b": "960000",
+    "r1_b": "2460000",
+    "r1_a": "3700000",
+    "r2_b": "6720000",
+    "r2_a": "1050000",
+    "r3_b": "0",
+    "r3_a": "0",
+    "r1_d": "1240000",
+    "r2_d": "-5670000",
+    "r3_d": "0",
+    "A_b": "9180000",
+    "A_a": "4750000",
+    "r4_b": "4500000",
+    "r4_a": "1500000",
+    "r4_d": "-3000000",
+    "r4_zero": false,
+    "C_b": "13680000",
+    "C_a": "6250000",
+    "C_d": "-7430000",
+    "rate": "68000",
+    "per_day": "5666667",
+    "int_b": "28333333",
+    "T_b": "42013333",
+    "T_a": "6250000",
+    "T_d": "-35763333",
+    "waiting": [],
+    "warn_ext_n": false
+   },
+   "spreadsheet": {
+    "numbers": {
+     "B30": "24600.00",
+     "C30": "37000.00",
+     "D30": "12400.00",
+     "B31": "67200.00",
+     "C31": "10500.00",
+     "D31": "-56700.00",
+     "B32": "0.00",
+     "C32": "0.00",
+     "D32": "0.00",
+     "B33": "91800.00",
+     "C33": "47500.00",
+     "B35": "45000.00",
+     "C35": "15000.00",
+     "D35": "-30000.00",
+     "B36": "136800.00",
+     "C36": "62500.00",
+     "D36": "-74300.00",
+     "B37": "283333.33",
+     "C37": "0.00",
+     "D37": "-283333.33",
+     "B38": "56666.67",
+     "B39": "420133.33",
+     "C39": "62500.00",
+     "D39": "-357633.33",
+     "B42": "74300.00"
+    },
+    "texts": {
+     "E8": "example",
+     "E9": "example",
+     "E10": "example",
+     "E11": "example",
+     "E12": "example",
+     "E13": "example",
+     "E14": "example",
+     "E15": "example",
+     "E16": "example",
+     "E17": "example",
+     "E18": "example",
+     "E19": "example",
+     "E20": "example",
+     "E21": "example",
+     "E22": "yours",
+     "E23": "yours",
+     "E24": "example",
+     "E25": "example",
+     "E26": "yours",
+     "A42": "The recomputable schedule totals less than manual spreadsheets by the amount in column B."
+    },
+    "empty": [
+     "E35"
+    ]
+   }
+  },
+  {
+   "name": "delay_row4_blank",
+   "what": "delay of 5 days, row 4 After blank",
+   "figures": [
+    {
+     "key": "n_draw",
+     "cell": "C8",
+     "label": "Draw verifications",
+     "typed": "3"
+    },
+    {
+     "key": "n_assign",
+     "cell": "C9",
+     "label": "Assignment or syndication reviews",
+     "typed": "1"
+    },
+    {
+     "key": "n_post",
+     "cell": "C10",
+     "label": "Post-closing reviews",
+     "typed": "4"
+    },
+    {
+     "key": "b_days",
+     "cell": "C11",
+     "label": "Before: person-days per verification",
+     "typed": "12"
+    },
+    {
+     "key": "b_rate",
+     "cell": "C12",
+     "label": "Before: cost per person-day",
+     "typed": "800"
+    },
+    {
+     "key": "b_ext_first",
+     "cell": "C13",
+     "label": "Before: outside check at the first verification",
+     "typed": "15000"
+    },
+    {
+     "key": "b_post_fee",
+     "cell": "C14",
+     "label": "Before: outside adviser fee per post-closing review",
+     "typed": "0"
+    },
+    {
+     "key": "b_ext_n",
+     "cell": "C15",
+     "label": "Before: later major events with an outside review",
+     "typed": "3"
+    },
+    {
+     "key": "b_ext_fee",
+     "cell": "C16",
+     "label": "Before: outside review fee per later major event",
+     "typed": "15000"
+    },
+    {
+     "key": "a_prep",
+     "cell": "C17",
+     "label": "After: outside fee to prepare the first schedule",
+     "typed": "18000"
+    },
+    {
+     "key": "a_export",
+     "cell": "C18",
+     "label": "After: internal export for the first schedule",
+     "typed": "4000"
+    },
+    {
+     "key": "a_negot",
+     "cell": "C19",
+     "label": "After: first negotiation of the format",
+     "typed": "15000"
+    },
+    {
+     "key": "a_unit",
+     "cell": "C20",
+     "label": "After: internal recomputation per later verification",
+     "typed": "1500"
+    },
+    {
+     "key": "a_post_fee",
+     "cell": "C21",
+     "label": "After: outside adviser fee per post-closing review",
+     "typed": "0"
+    },
+    {
+     "key": "a_ext_total",
+     "cell": "C22",
+     "label": "After: outside review fees at later major events, total",
+     "typed": ""
+    },
+    {
+     "key": "d_days",
+     "cell": "C23",
+     "label": "Optional: days of delay caused by document round trips",
+     "typed": "5"
+    },
+    {
+     "key": "d_batch",
+     "cell": "C24",
+     "label": "Optional: amount of the delayed batch",
+     "typed": "300000000"
+    },
+    {
+     "key": "d_ref",
+     "cell": "C25",
+     "label": "Optional: reference rate, percent a year",
+     "typed": "4.3"
+    },
+    {
+     "key": "d_margin",
+     "cell": "C26",
+     "label": "Optional: margin, percent a year",
+     "typed": "2.5"
+    }
+   ],
+   "unreadable": [],
+   "ledger": {
+    "no_checks": false,
+    "N": "8",
+    "later": "7",
+    "unit_b": "960000",
+    "r1_b": "2460000",
+    "r1_a": "3700000",
+    "r2_b": "6720000",
+    "r2_a": "1050000",
+    "r3_b": "0",
+    "r3_a": "0",
+    "r1_d": "1240000",
+    "r2_d": "-5670000",
+    "r3_d": "0",
+    "A_b": "9180000",
+    "A_a": "4750000",
+    "r4_b": "4500000",
+    "r4_a": null,
+    "r4_d": null,
+    "r4_zero": false,
+    "C_b": null,
+    "C_a": null,
+    "C_d": null,
+    "rate": "68000",
+    "per_day": "5666667",
+    "int_b": "28333333",
+    "T_b": null,
+    "T_a": null,
+    "T_d": null,
+    "waiting": [
+     "a_ext_total"
+    ],
+    "warn_ext_n": false
+   },
+   "spreadsheet": {
+    "numbers": {
+     "B30": "24600.00",
+     "C30": "37000.00",
+     "D30": "12400.00",
+     "B31": "67200.00",
+     "C31": "10500.00",
+     "D31": "-56700.00",
+     "B32": "0.00",
+     "C32": "0.00",
+     "D32": "0.00",
+     "B33": "91800.00",
+     "C33": "47500.00",
+     "B35": "45000.00",
+     "B37": "283333.33",
+     "C37": "0.00",
+     "D37": "-283333.33",
+     "B38": "56666.67"
+    },
+    "texts": {
+     "E8": "example",
+     "E9": "example",
+     "E10": "example",
+     "E11": "example",
+     "E12": "example",
+     "E13": "example",
+     "E14": "example",
+     "E15": "example",
+     "E16": "example",
+     "E17": "example",
+     "E18": "example",
+     "E19": "example",
+     "E20": "example",
+     "E21": "example",
+     "E22": "blank: the total waits for this",
+     "E23": "yours",
+     "E24": "example",
+     "E25": "example",
+     "E26": "yours",
+     "C35": "Blank. Type the figure in column C of the figures above.",
+     "D35": "Not compared until the After cell is filled.",
+     "B36": "No figure until every figure it needs is filled. See Status.",
+     "C36": "No figure until every figure it needs is filled. See Status.",
+     "D36": "No figure until every figure it needs is filled. See Status.",
+     "A42": "No total yet. The Status column marks each blank figure the total waits for."
+    },
+    "empty": [
+     "E35",
+     "B39",
+     "C39",
+     "D39",
+     "B42"
+    ]
+   }
+  },
+  {
+   "name": "single_check",
+   "what": "one verification in all (N = 1)",
+   "figures": [
+    {
+     "key": "n_draw",
+     "cell": "C8",
+     "label": "Draw verifications",
+     "typed": "1"
+    },
+    {
+     "key": "n_assign",
+     "cell": "C9",
+     "label": "Assignment or syndication reviews",
+     "typed": "0"
+    },
+    {
+     "key": "n_post",
+     "cell": "C10",
+     "label": "Post-closing reviews",
+     "typed": "0"
+    },
+    {
+     "key": "b_days",
+     "cell": "C11",
+     "label": "Before: person-days per verification",
+     "typed": "12"
+    },
+    {
+     "key": "b_rate",
+     "cell": "C12",
+     "label": "Before: cost per person-day",
+     "typed": "800"
+    },
+    {
+     "key": "b_ext_first",
+     "cell": "C13",
+     "label": "Before: outside check at the first verification",
+     "typed": "15000"
+    },
+    {
+     "key": "b_post_fee",
+     "cell": "C14",
+     "label": "Before: outside adviser fee per post-closing review",
+     "typed": ""
+    },
+    {
+     "key": "b_ext_n",
+     "cell": "C15",
+     "label": "Before: later major events with an outside review",
+     "typed": "0"
+    },
+    {
+     "key": "b_ext_fee",
+     "cell": "C16",
+     "label": "Before: outside review fee per later major event",
+     "typed": ""
+    },
+    {
+     "key": "a_prep",
+     "cell": "C17",
+     "label": "After: outside fee to prepare the first schedule",
+     "typed": "18000"
+    },
+    {
+     "key": "a_export",
+     "cell": "C18",
+     "label": "After: internal export for the first schedule",
+     "typed": "4000"
+    },
+    {
+     "key": "a_negot",
+     "cell": "C19",
+     "label": "After: first negotiation of the format",
+     "typed": "15000"
+    },
+    {
+     "key": "a_unit",
+     "cell": "C20",
+     "label": "After: internal recomputation per later verification",
+     "typed": ""
+    },
+    {
+     "key": "a_post_fee",
+     "cell": "C21",
+     "label": "After: outside adviser fee per post-closing review",
+     "typed": ""
+    },
+    {
+     "key": "a_ext_total",
+     "cell": "C22",
+     "label": "After: outside review fees at later major events, total",
+     "typed": "0"
+    },
+    {
+     "key": "d_days",
+     "cell": "C23",
+     "label": "Optional: days of delay caused by document round trips",
+     "typed": "0"
+    },
+    {
+     "key": "d_batch",
+     "cell": "C24",
+     "label": "Optional: amount of the delayed batch",
+     "typed": "300000000"
+    },
+    {
+     "key": "d_ref",
+     "cell": "C25",
+     "label": "Optional: reference rate, percent a year",
+     "typed": "4.3"
+    },
+    {
+     "key": "d_margin",
+     "cell": "C26",
+     "label": "Optional: margin, percent a year",
+     "typed": "2.5"
+    }
+   ],
+   "unreadable": [],
+   "ledger": {
+    "no_checks": false,
+    "N": "1",
+    "later": "0",
+    "unit_b": "960000",
+    "r1_b": "2460000",
+    "r1_a": "3700000",
+    "r2_b": "0",
+    "r2_a": "0",
+    "r3_b": "0",
+    "r3_a": "0",
+    "r1_d": "1240000",
+    "r2_d": "0",
+    "r3_d": "0",
+    "A_b": "2460000",
+    "A_a": "3700000",
+    "r4_b": "0",
+    "r4_a": "0",
+    "r4_d": "0",
+    "r4_zero": true,
+    "C_b": "2460000",
+    "C_a": "3700000",
+    "C_d": "1240000",
+    "rate": "68000",
+    "per_day": "5666667",
+    "int_b": "0",
+    "T_b": null,
+    "T_a": null,
+    "T_d": null,
+    "waiting": [],
+    "warn_ext_n": false
+   },
+   "spreadsheet": {
+    "numbers": {
+     "B30": "24600.00",
+     "C30": "37000.00",
+     "D30": "12400.00",
+     "B31": "0.00",
+     "C31": "0.00",
+     "D31": "0.00",
+     "B32": "0.00",
+     "C32": "0.00",
+     "D32": "0.00",
+     "B33": "24600.00",
+     "C33": "37000.00",
+     "B35": "0.00",
+     "C35": "0.00",
+     "D35": "0.00",
+     "B36": "24600.00",
+     "C36": "37000.00",
+     "D36": "12400.00",
+     "B37": "0.00",
+     "C37": "0.00",
+     "B38": "56666.67",
+     "B42": "12400.00"
+    },
+    "texts": {
+     "E8": "yours",
+     "E9": "yours",
+     "E10": "yours",
+     "E11": "example",
+     "E12": "example",
+     "E13": "example",
+     "E14": "blank",
+     "E15": "yours",
+     "E16": "blank",
+     "E17": "example",
+     "E18": "example",
+     "E19": "example",
+     "E20": "blank",
+     "E21": "blank",
+     "E22": "yours",
+     "E23": "example",
+     "E24": "example",
+     "E25": "example",
+     "E26": "yours",
+     "E35": "Before is $0 on this row, so this row saves nothing.",
+     "D37": "Exists only when the delay is above 0 days.",
+     "A42": "Manual spreadsheets total less than the recomputable schedule by the amount in column B."
+    },
+    "empty": [
+     "B39",
+     "C39",
+     "D39"
+    ]
+   }
+  },
+  {
+   "name": "equal",
+   "what": "both columns total the same",
+   "figures": [
+    {
+     "key": "n_draw",
+     "cell": "C8",
+     "label": "Draw verifications",
+     "typed": "1"
+    },
+    {
+     "key": "n_assign",
+     "cell": "C9",
+     "label": "Assignment or syndication reviews",
+     "typed": "0"
+    },
+    {
+     "key": "n_post",
+     "cell": "C10",
+     "label": "Post-closing reviews",
+     "typed": "0"
+    },
+    {
+     "key": "b_days",
+     "cell": "C11",
+     "label": "Before: person-days per verification",
+     "typed": "10"
+    },
+    {
+     "key": "b_rate",
+     "cell": "C12",
+     "label": "Before: cost per person-day",
+     "typed": "1000"
+    },
+    {
+     "key": "b_ext_first",
+     "cell": "C13",
+     "label": "Before: outside check at the first verification",
+     "typed": "0"
+    },
+    {
+     "key": "b_post_fee",
+     "cell": "C14",
+     "label": "Before: outside adviser fee per post-closing review",
+     "typed": ""
+    },
+    {
+     "key": "b_ext_n",
+     "cell": "C15",
+     "label": "Before: later major events with an outside review",
+     "typed": "0"
+    },
+    {
+     "key": "b_ext_fee",
+     "cell": "C16",
+     "label": "Before: outside review fee per later major event",
+     "typed": ""
+    },
+    {
+     "key": "a_prep",
+     "cell": "C17",
+     "label": "After: outside fee to prepare the first schedule",
+     "typed": "6000"
+    },
+    {
+     "key": "a_export",
+     "cell": "C18",
+     "label": "After: internal export for the first schedule",
+     "typed": "2000"
+    },
+    {
+     "key": "a_negot",
+     "cell": "C19",
+     "label": "After: first negotiation of the format",
+     "typed": "2000"
+    },
+    {
+     "key": "a_unit",
+     "cell": "C20",
+     "label": "After: internal recomputation per later verification",
+     "typed": ""
+    },
+    {
+     "key": "a_post_fee",
+     "cell": "C21",
+     "label": "After: outside adviser fee per post-closing review",
+     "typed": ""
+    },
+    {
+     "key": "a_ext_total",
+     "cell": "C22",
+     "label": "After: outside review fees at later major events, total",
+     "typed": "0"
+    },
+    {
+     "key": "d_days",
+     "cell": "C23",
+     "label": "Optional: days of delay caused by document round trips",
+     "typed": "0"
+    },
+    {
+     "key": "d_batch",
+     "cell": "C24",
+     "label": "Optional: amount of the delayed batch",
+     "typed": ""
+    },
+    {
+     "key": "d_ref",
+     "cell": "C25",
+     "label": "Optional: reference rate, percent a year",
+     "typed": ""
+    },
+    {
+     "key": "d_margin",
+     "cell": "C26",
+     "label": "Optional: margin, percent a year",
+     "typed": ""
+    }
+   ],
+   "unreadable": [],
+   "ledger": {
+    "no_checks": false,
+    "N": "1",
+    "later": "0",
+    "unit_b": "1000000",
+    "r1_b": "1000000",
+    "r1_a": "1000000",
+    "r2_b": "0",
+    "r2_a": "0",
+    "r3_b": "0",
+    "r3_a": "0",
+    "r1_d": "0",
+    "r2_d": "0",
+    "r3_d": "0",
+    "A_b": "1000000",
+    "A_a": "1000000",
+    "r4_b": "0",
+    "r4_a": "0",
+    "r4_d": "0",
+    "r4_zero": true,
+    "C_b": "1000000",
+    "C_a": "1000000",
+    "C_d": "0",
+    "rate": null,
+    "per_day": null,
+    "int_b": "0",
+    "T_b": null,
+    "T_a": null,
+    "T_d": null,
+    "waiting": [],
+    "warn_ext_n": false
+   },
+   "spreadsheet": {
+    "numbers": {
+     "B30": "10000.00",
+     "C30": "10000.00",
+     "D30": "0.00",
+     "B31": "0.00",
+     "C31": "0.00",
+     "D31": "0.00",
+     "B32": "0.00",
+     "C32": "0.00",
+     "D32": "0.00",
+     "B33": "10000.00",
+     "C33": "10000.00",
+     "B35": "0.00",
+     "C35": "0.00",
+     "D35": "0.00",
+     "B36": "10000.00",
+     "C36": "10000.00",
+     "D36": "0.00",
+     "B37": "0.00",
+     "C37": "0.00",
+     "B42": "0.00"
+    },
+    "texts": {
+     "E8": "yours",
+     "E9": "yours",
+     "E10": "yours",
+     "E11": "yours",
+     "E12": "yours",
+     "E13": "yours",
+     "E14": "blank",
+     "E15": "yours",
+     "E16": "blank",
+     "E17": "yours",
+     "E18": "yours",
+     "E19": "yours",
+     "E20": "blank",
+     "E21": "blank",
+     "E22": "yours",
+     "E23": "example",
+     "E24": "blank",
+     "E25": "blank",
+     "E26": "blank",
+     "E35": "Before is $0 on this row, so this row saves nothing.",
+     "D37": "Exists only when the delay is above 0 days.",
+     "A42": "The two columns total the same."
+    },
+    "empty": [
+     "B38",
+     "B39",
+     "C39",
+     "D39"
+    ]
+   }
+  },
+  {
+   "name": "cents",
+   "what": "fractions of a day and of a dollar",
+   "figures": [
+    {
+     "key": "n_draw",
+     "cell": "C8",
+     "label": "Draw verifications",
+     "typed": "3"
+    },
+    {
+     "key": "n_assign",
+     "cell": "C9",
+     "label": "Assignment or syndication reviews",
+     "typed": "1"
+    },
+    {
+     "key": "n_post",
+     "cell": "C10",
+     "label": "Post-closing reviews",
+     "typed": "4"
+    },
+    {
+     "key": "b_days",
+     "cell": "C11",
+     "label": "Before: person-days per verification",
+     "typed": "7.25"
+    },
+    {
+     "key": "b_rate",
+     "cell": "C12",
+     "label": "Before: cost per person-day",
+     "typed": "813.33"
+    },
+    {
+     "key": "b_ext_first",
+     "cell": "C13",
+     "label": "Before: outside check at the first verification",
+     "typed": "15000"
+    },
+    {
+     "key": "b_post_fee",
+     "cell": "C14",
+     "label": "Before: outside adviser fee per post-closing review",
+     "typed": "0"
+    },
+    {
+     "key": "b_ext_n",
+     "cell": "C15",
+     "label": "Before: later major events with an outside review",
+     "typed": "3"
+    },
+    {
+     "key": "b_ext_fee",
+     "cell": "C16",
+     "label": "Before: outside review fee per later major event",
+     "typed": "15000"
+    },
+    {
+     "key": "a_prep",
+     "cell": "C17",
+     "label": "After: outside fee to prepare the first schedule",
+     "typed": "18000"
+    },
+    {
+     "key": "a_export",
+     "cell": "C18",
+     "label": "After: internal export for the first schedule",
+     "typed": "4000"
+    },
+    {
+     "key": "a_negot",
+     "cell": "C19",
+     "label": "After: first negotiation of the format",
+     "typed": "15000"
+    },
+    {
+     "key": "a_unit",
+     "cell": "C20",
+     "label": "After: internal recomputation per later verification",
+     "typed": "1499.99"
+    },
+    {
+     "key": "a_post_fee",
+     "cell": "C21",
+     "label": "After: outside adviser fee per post-closing review",
+     "typed": "0"
+    },
+    {
+     "key": "a_ext_total",
+     "cell": "C22",
+     "label": "After: outside review fees at later major events, total",
+     "typed": "0.01"
+    },
+    {
+     "key": "d_days",
+     "cell": "C23",
+     "label": "Optional: days of delay caused by document round trips",
+     "typed": "17"
+    },
+    {
+     "key": "d_batch",
+     "cell": "C24",
+     "label": "Optional: amount of the delayed batch",
+     "typed": "123456789.01"
+    },
+    {
+     "key": "d_ref",
+     "cell": "C25",
+     "label": "Optional: reference rate, percent a year",
+     "typed": "5.3333"
+    },
+    {
+     "key": "d_margin",
+     "cell": "C26",
+     "label": "Optional: margin, percent a year",
+     "typed": "2.5"
+    }
+   ],
+   "unreadable": [],
+   "ledger": {
+    "no_checks": false,
+    "N": "8",
+    "later": "7",
+    "unit_b": "589664",
+    "r1_b": "2089664",
+    "r1_a": "3700000",
+    "r2_b": "4127648",
+    "r2_a": "1049993",
+    "r3_b": "0",
+    "r3_a": "0",
+    "r1_d": "1610336",
+    "r2_d": "-3077655",
+    "r3_d": "0",
+    "A_b": "6217312",
+    "A_a": "4749993",
+    "r4_b": "4500000",
+    "r4_a": "1",
+    "r4_d": "-4499999",
+    "r4_zero": false,
+    "C_b": "10717312",
+    "C_a": "4749994",
+    "C_d": "-5967318",
+    "rate": "78333",
+    "per_day": "2686317",
+    "int_b": "45667386",
+    "T_b": "56384698",
+    "T_a": "4749994",
+    "T_d": "-51634704",
+    "waiting": [],
+    "warn_ext_n": false
+   },
+   "spreadsheet": {
+    "numbers": {
+     "B30": "20896.64",
+     "C30": "37000.00",
+     "D30": "16103.36",
+     "B31": "41276.48",
+     "C31": "10499.93",
+     "D31": "-30776.55",
+     "B32": "0.00",
+     "C32": "0.00",
+     "D32": "0.00",
+     "B33": "62173.12",
+     "C33": "47499.93",
+     "B35": "45000.00",
+     "C35": "0.01",
+     "D35": "-44999.99",
+     "B36": "107173.12",
+     "C36": "47499.94",
+     "D36": "-59673.18",
+     "B37": "456673.86",
+     "C37": "0.00",
+     "D37": "-456673.86",
+     "B38": "26863.17",
+     "B39": "563846.98",
+     "C39": "47499.94",
+     "D39": "-516347.04",
+     "B42": "59673.18"
+    },
+    "texts": {
+     "E8": "example",
+     "E9": "example",
+     "E10": "example",
+     "E11": "yours",
+     "E12": "yours",
+     "E13": "example",
+     "E14": "example",
+     "E15": "example",
+     "E16": "example",
+     "E17": "example",
+     "E18": "example",
+     "E19": "example",
+     "E20": "yours",
+     "E21": "example",
+     "E22": "yours",
+     "E23": "yours",
+     "E24": "yours",
+     "E25": "yours",
+     "E26": "yours",
+     "A42": "The recomputable schedule totals less than manual spreadsheets by the amount in column B."
+    },
+    "empty": [
+     "E35"
+    ]
+   }
+  },
+  {
+   "name": "half_cent",
+   "what": "half a cent, rounded up, in the cost of one verification and in interest",
+   "figures": [
+    {
+     "key": "n_draw",
+     "cell": "C8",
+     "label": "Draw verifications",
+     "typed": "3"
+    },
+    {
+     "key": "n_assign",
+     "cell": "C9",
+     "label": "Assignment or syndication reviews",
+     "typed": "1"
+    },
+    {
+     "key": "n_post",
+     "cell": "C10",
+     "label": "Post-closing reviews",
+     "typed": "4"
+    },
+    {
+     "key": "b_days",
+     "cell": "C11",
+     "label": "Before: person-days per verification",
+     "typed": "0.5"
+    },
+    {
+     "key": "b_rate",
+     "cell": "C12",
+     "label": "Before: cost per person-day",
+     "typed": "0.01"
+    },
+    {
+     "key": "b_ext_first",
+     "cell": "C13",
+     "label": "Before: outside check at the first verification",
+     "typed": "15000"
+    },
+    {
+     "key": "b_post_fee",
+     "cell": "C14",
+     "label": "Before: outside adviser fee per post-closing review",
+     "typed": "0"
+    },
+    {
+     "key": "b_ext_n",
+     "cell": "C15",
+     "label": "Before: later major events with an outside review",
+     "typed": "3"
+    },
+    {
+     "key": "b_ext_fee",
+     "cell": "C16",
+     "label": "Before: outside review fee per later major event",
+     "typed": "15000"
+    },
+    {
+     "key": "a_prep",
+     "cell": "C17",
+     "label": "After: outside fee to prepare the first schedule",
+     "typed": "18000"
+    },
+    {
+     "key": "a_export",
+     "cell": "C18",
+     "label": "After: internal export for the first schedule",
+     "typed": "4000"
+    },
+    {
+     "key": "a_negot",
+     "cell": "C19",
+     "label": "After: first negotiation of the format",
+     "typed": "15000"
+    },
+    {
+     "key": "a_unit",
+     "cell": "C20",
+     "label": "After: internal recomputation per later verification",
+     "typed": "1500"
+    },
+    {
+     "key": "a_post_fee",
+     "cell": "C21",
+     "label": "After: outside adviser fee per post-closing review",
+     "typed": "0"
+    },
+    {
+     "key": "a_ext_total",
+     "cell": "C22",
+     "label": "After: outside review fees at later major events, total",
+     "typed": "0"
+    },
+    {
+     "key": "d_days",
+     "cell": "C23",
+     "label": "Optional: days of delay caused by document round trips",
+     "typed": "1"
+    },
+    {
+     "key": "d_batch",
+     "cell": "C24",
+     "label": "Optional: amount of the delayed batch",
+     "typed": "1800000"
+    },
+    {
+     "key": "d_ref",
+     "cell": "C25",
+     "label": "Optional: reference rate, percent a year",
+     "typed": "0.0001"
+    },
+    {
+     "key": "d_margin",
+     "cell": "C26",
+     "label": "Optional: margin, percent a year",
+     "typed": "0"
+    }
+   ],
+   "unreadable": [],
+   "ledger": {
+    "no_checks": false,
+    "N": "8",
+    "later": "7",
+    "unit_b": "1",
+    "r1_b": "1500001",
+    "r1_a": "3700000",
+    "r2_b": "7",
+    "r2_a": "1050000",
+    "r3_b": "0",
+    "r3_a": "0",
+    "r1_d": "2199999",
+    "r2_d": "1049993",
+    "r3_d": "0",
+    "A_b": "1500008",
+    "A_a": "4750000",
+    "r4_b": "4500000",
+    "r4_a": "0",
+    "r4_d": "-4500000",
+    "r4_zero": false,
+    "C_b": "6000008",
+    "C_a": "4750000",
+    "C_d": "-1250008",
+    "rate": "1",
+    "per_day": "1",
+    "int_b": "1",
+    "T_b": "6000009",
+    "T_a": "4750000",
+    "T_d": "-1250009",
+    "waiting": [],
+    "warn_ext_n": false
+   },
+   "spreadsheet": {
+    "numbers": {
+     "B30": "15000.01",
+     "C30": "37000.00",
+     "D30": "21999.99",
+     "B31": "0.07",
+     "C31": "10500.00",
+     "D31": "10499.93",
+     "B32": "0.00",
+     "C32": "0.00",
+     "D32": "0.00",
+     "B33": "15000.08",
+     "C33": "47500.00",
+     "B35": "45000.00",
+     "C35": "0.00",
+     "D35": "-45000.00",
+     "B36": "60000.08",
+     "C36": "47500.00",
+     "D36": "-12500.08",
+     "B37": "0.01",
+     "C37": "0.00",
+     "D37": "-0.01",
+     "B38": "0.01",
+     "B39": "60000.09",
+     "C39": "47500.00",
+     "D39": "-12500.09",
+     "B42": "12500.08"
+    },
+    "texts": {
+     "E8": "example",
+     "E9": "example",
+     "E10": "example",
+     "E11": "yours",
+     "E12": "yours",
+     "E13": "example",
+     "E14": "example",
+     "E15": "example",
+     "E16": "example",
+     "E17": "example",
+     "E18": "example",
+     "E19": "example",
+     "E20": "example",
+     "E21": "example",
+     "E22": "yours",
+     "E23": "yours",
+     "E24": "yours",
+     "E25": "check: this reads as under 0.1% a year",
+     "E26": "yours",
+     "A42": "The recomputable schedule totals less than manual spreadsheets by the amount in column B."
+    },
+    "empty": [
+     "E35"
+    ]
+   }
+  },
+  {
+   "name": "limits",
+   "what": "every field at the top of its range",
+   "figures": [
+    {
+     "key": "n_draw",
+     "cell": "C8",
+     "label": "Draw verifications",
+     "typed": "999"
+    },
+    {
+     "key": "n_assign",
+     "cell": "C9",
+     "label": "Assignment or syndication reviews",
+     "typed": "999"
+    },
+    {
+     "key": "n_post",
+     "cell": "C10",
+     "label": "Post-closing reviews",
+     "typed": "999"
+    },
+    {
+     "key": "b_days",
+     "cell": "C11",
+     "label": "Before: person-days per verification",
+     "typed": "999.99"
+    },
+    {
+     "key": "b_rate",
+     "cell": "C12",
+     "label": "Before: cost per person-day",
+     "typed": "99999.99"
+    },
+    {
+     "key": "b_ext_first",
+     "cell": "C13",
+     "label": "Before: outside check at the first verification",
+     "typed": "999999999.99"
+    },
+    {
+     "key": "b_post_fee",
+     "cell": "C14",
+     "label": "Before: outside adviser fee per post-closing review",
+     "typed": "999999999.99"
+    },
+    {
+     "key": "b_ext_n",
+     "cell": "C15",
+     "label": "Before: later major events with an outside review",
+     "typed": "999"
+    },
+    {
+     "key": "b_ext_fee",
+     "cell": "C16",
+     "label": "Before: outside review fee per later major event",
+     "typed": "999999999.99"
+    },
+    {
+     "key": "a_prep",
+     "cell": "C17",
+     "label": "After: outside fee to prepare the first schedule",
+     "typed": "999999999.99"
+    },
+    {
+     "key": "a_export",
+     "cell": "C18",
+     "label": "After: internal export for the first schedule",
+     "typed": "999999999.99"
+    },
+    {
+     "key": "a_negot",
+     "cell": "C19",
+     "label": "After: first negotiation of the format",
+     "typed": "999999999.99"
+    },
+    {
+     "key": "a_unit",
+     "cell": "C20",
+     "label": "After: internal recomputation per later verification",
+     "typed": "999999999.99"
+    },
+    {
+     "key": "a_post_fee",
+     "cell": "C21",
+     "label": "After: outside adviser fee per post-closing review",
+     "typed": "999999999.99"
+    },
+    {
+     "key": "a_ext_total",
+     "cell": "C22",
+     "label": "After: outside review fees at later major events, total",
+     "typed": "999999999.99"
+    },
+    {
+     "key": "d_days",
+     "cell": "C23",
+     "label": "Optional: days of delay caused by document round trips",
+     "typed": "3660"
+    },
+    {
+     "key": "d_batch",
+     "cell": "C24",
+     "label": "Optional: amount of the delayed batch",
+     "typed": "99999999999.99"
+    },
+    {
+     "key": "d_ref",
+     "cell": "C25",
+     "label": "Optional: reference rate, percent a year",
+     "typed": "99.9999"
+    },
+    {
+     "key": "d_margin",
+     "cell": "C26",
+     "label": "Optional: margin, percent a year",
+     "typed": "99.9999"
+    }
+   ],
+   "unreadable": [],
+   "ledger": {
+    "no_checks": false,
+    "N": "2997",
+    "later": "2996",
+    "unit_b": "9999899000",
+    "r1_b": "109999898999",
+    "r1_a": "299999999997",
+    "r2_b": "29959697404000",
+    "r2_a": "299599999997004",
+    "r3_b": "99899999999001",
+    "r3_a": "99899999999001",
+    "r1_d": "190000100998",
+    "r2_d": "269640302593004",
+    "r3_d": "0",
+    "A_b": "129969697302000",
+    "A_a": "399799999996002",
+    "r4_b": "99899999999001",
+    "r4_a": "99999999999",
+    "r4_d": "-99799999999002",
+    "r4_zero": false,
+    "C_b": "229869697301001",
+    "C_a": "399899999996001",
+    "C_d": "170030302695000",
+    "rate": "1999998",
+    "per_day": "55555500000",
+    "int_b": "203333129999980",
+    "T_b": "433202827300981",
+    "T_a": "399899999996001",
+    "T_d": "-33302827304980",
+    "waiting": [],
+    "warn_ext_n": false
+   },
+   "spreadsheet": {
+    "numbers": {
+     "B30": "1099998989.99",
+     "C30": "2999999999.97",
+     "D30": "1900001009.98",
+     "B31": "299596974040.00",
+     "C31": "2995999999970.04",
+     "D31": "2696403025930.04",
+     "B32": "998999999990.01",
+     "C32": "998999999990.01",
+     "D32": "0.00",
+     "B33": "1299696973020.00",
+     "C33": "3997999999960.02",
+     "B35": "998999999990.01",
+     "C35": "999999999.99",
+     "D35": "-997999999990.02",
+     "B36": "2298696973010.01",
+     "C36": "3998999999960.01",
+     "D36": "1700303026950.00",
+     "B37": "2033331299999.80",
+     "C37": "0.00",
+     "D37": "-2033331299999.80",
+     "B38": "555555000.00",
+     "B39": "4332028273009.81",
+     "C39": "3998999999960.01",
+     "D39": "-333028273049.80",
+     "B42": "1700303026950.00"
+    },
+    "texts": {
+     "E8": "yours",
+     "E9": "yours",
+     "E10": "yours",
+     "E11": "yours",
+     "E12": "yours",
+     "E13": "yours",
+     "E14": "yours",
+     "E15": "yours",
+     "E16": "yours",
+     "E17": "yours",
+     "E18": "yours",
+     "E19": "yours",
+     "E20": "yours",
+     "E21": "yours",
+     "E22": "yours",
+     "E23": "yours",
+     "E24": "yours",
+     "E25": "yours",
+     "E26": "yours",
+     "A42": "Manual spreadsheets total less than the recomputable schedule by the amount in column B."
+    },
+    "empty": [
+     "E35"
+    ]
+   }
+  },
+  {
+   "name": "unreadable",
+   "what": "text, a negative and a third decimal",
+   "figures": [
+    {
+     "key": "n_draw",
+     "cell": "C8",
+     "label": "Draw verifications",
+     "typed": "3"
+    },
+    {
+     "key": "n_assign",
+     "cell": "C9",
+     "label": "Assignment or syndication reviews",
+     "typed": "1"
+    },
+    {
+     "key": "n_post",
+     "cell": "C10",
+     "label": "Post-closing reviews",
+     "typed": "4"
+    },
+    {
+     "key": "b_days",
+     "cell": "C11",
+     "label": "Before: person-days per verification",
+     "typed": "12"
+    },
+    {
+     "key": "b_rate",
+     "cell": "C12",
+     "label": "Before: cost per person-day",
+     "typed": "abc"
+    },
+    {
+     "key": "b_ext_first",
+     "cell": "C13",
+     "label": "Before: outside check at the first verification",
+     "typed": "15000"
+    },
+    {
+     "key": "b_post_fee",
+     "cell": "C14",
+     "label": "Before: outside adviser fee per post-closing review",
+     "typed": "0"
+    },
+    {
+     "key": "b_ext_n",
+     "cell": "C15",
+     "label": "Before: later major events with an outside review",
+     "typed": "3"
+    },
+    {
+     "key": "b_ext_fee",
+     "cell": "C16",
+     "label": "Before: outside review fee per later major event",
+     "typed": "15000"
+    },
+    {
+     "key": "a_prep",
+     "cell": "C17",
+     "label": "After: outside fee to prepare the first schedule",
+     "typed": "18000"
+    },
+    {
+     "key": "a_export",
+     "cell": "C18",
+     "label": "After: internal export for the first schedule",
+     "typed": "4000"
+    },
+    {
+     "key": "a_negot",
+     "cell": "C19",
+     "label": "After: first negotiation of the format",
+     "typed": "-5"
+    },
+    {
+     "key": "a_unit",
+     "cell": "C20",
+     "label": "After: internal recomputation per later verification",
+     "typed": "12.345"
+    },
+    {
+     "key": "a_post_fee",
+     "cell": "C21",
+     "label": "After: outside adviser fee per post-closing review",
+     "typed": "0"
+    },
+    {
+     "key": "a_ext_total",
+     "cell": "C22",
+     "label": "After: outside review fees at later major events, total",
+     "typed": "0"
+    },
+    {
+     "key": "d_days",
+     "cell": "C23",
+     "label": "Optional: days of delay caused by document round trips",
+     "typed": "0"
+    },
+    {
+     "key": "d_batch",
+     "cell": "C24",
+     "label": "Optional: amount of the delayed batch",
+     "typed": "300000000"
+    },
+    {
+     "key": "d_ref",
+     "cell": "C25",
+     "label": "Optional: reference rate, percent a year",
+     "typed": "4.3"
+    },
+    {
+     "key": "d_margin",
+     "cell": "C26",
+     "label": "Optional: margin, percent a year",
+     "typed": "2.5"
+    }
+   ],
+   "unreadable": [
+    "b_rate",
+    "a_negot",
+    "a_unit"
+   ],
+   "ledger": {
+    "no_checks": false,
+    "N": "8",
+    "later": "7",
+    "unit_b": null,
+    "r1_b": null,
+    "r1_a": null,
+    "r2_b": null,
+    "r2_a": null,
+    "r3_b": "0",
+    "r3_a": "0",
+    "r1_d": null,
+    "r2_d": null,
+    "r3_d": "0",
+    "A_b": null,
+    "A_a": null,
+    "r4_b": "4500000",
+    "r4_a": "0",
+    "r4_d": "-4500000",
+    "r4_zero": false,
+    "C_b": null,
+    "C_a": null,
+    "C_d": null,
+    "rate": "68000",
+    "per_day": "5666667",
+    "int_b": "0",
+    "T_b": null,
+    "T_a": null,
+    "T_d": null,
+    "waiting": [
+     "b_rate",
+     "a_negot",
+     "a_unit"
+    ],
+    "warn_ext_n": false
+   },
+   "spreadsheet": {
+    "numbers": {
+     "B32": "0.00",
+     "C32": "0.00",
+     "D32": "0.00",
+     "B35": "45000.00",
+     "C35": "0.00",
+     "D35": "-45000.00",
+     "B37": "0.00",
+     "C37": "0.00",
+     "B38": "56666.67"
+    },
+    "texts": {
+     "E8": "example",
+     "E9": "example",
+     "E10": "example",
+     "E11": "example",
+     "E12": "not readable",
+     "E13": "example",
+     "E14": "example",
+     "E15": "example",
+     "E16": "example",
+     "E17": "example",
+     "E18": "example",
+     "E19": "not readable",
+     "E20": "not readable",
+     "E21": "example",
+     "E22": "yours",
+     "E23": "example",
+     "E24": "example",
+     "E25": "example",
+     "E26": "yours",
+     "B36": "No figure until every figure it needs is filled. See Status.",
+     "C36": "No figure until every figure it needs is filled. See Status.",
+     "D36": "No figure until every figure it needs is filled. See Status.",
+     "D37": "Exists only when the delay is above 0 days.",
+     "A42": "No total yet. The Status column marks each blank figure the total waits for."
+    },
+    "empty": [
+     "B30",
+     "C30",
+     "D30",
+     "B31",
+     "C31",
+     "D31",
+     "B33",
+     "C33",
+     "E35",
+     "B39",
+     "C39",
+     "D39",
+     "B42"
+    ]
+   }
+  },
+  {
+   "name": "zero_counts",
+   "what": "the three counts add up to zero",
+   "figures": [
+    {
+     "key": "n_draw",
+     "cell": "C8",
+     "label": "Draw verifications",
+     "typed": "0"
+    },
+    {
+     "key": "n_assign",
+     "cell": "C9",
+     "label": "Assignment or syndication reviews",
+     "typed": "0"
+    },
+    {
+     "key": "n_post",
+     "cell": "C10",
+     "label": "Post-closing reviews",
+     "typed": "0"
+    },
+    {
+     "key": "b_days",
+     "cell": "C11",
+     "label": "Before: person-days per verification",
+     "typed": "12"
+    },
+    {
+     "key": "b_rate",
+     "cell": "C12",
+     "label": "Before: cost per person-day",
+     "typed": "800"
+    },
+    {
+     "key": "b_ext_first",
+     "cell": "C13",
+     "label": "Before: outside check at the first verification",
+     "typed": "15000"
+    },
+    {
+     "key": "b_post_fee",
+     "cell": "C14",
+     "label": "Before: outside adviser fee per post-closing review",
+     "typed": "0"
+    },
+    {
+     "key": "b_ext_n",
+     "cell": "C15",
+     "label": "Before: later major events with an outside review",
+     "typed": "3"
+    },
+    {
+     "key": "b_ext_fee",
+     "cell": "C16",
+     "label": "Before: outside review fee per later major event",
+     "typed": "15000"
+    },
+    {
+     "key": "a_prep",
+     "cell": "C17",
+     "label": "After: outside fee to prepare the first schedule",
+     "typed": "18000"
+    },
+    {
+     "key": "a_export",
+     "cell": "C18",
+     "label": "After: internal export for the first schedule",
+     "typed": "4000"
+    },
+    {
+     "key": "a_negot",
+     "cell": "C19",
+     "label": "After: first negotiation of the format",
+     "typed": "15000"
+    },
+    {
+     "key": "a_unit",
+     "cell": "C20",
+     "label": "After: internal recomputation per later verification",
+     "typed": "1500"
+    },
+    {
+     "key": "a_post_fee",
+     "cell": "C21",
+     "label": "After: outside adviser fee per post-closing review",
+     "typed": "0"
+    },
+    {
+     "key": "a_ext_total",
+     "cell": "C22",
+     "label": "After: outside review fees at later major events, total",
+     "typed": "0"
+    },
+    {
+     "key": "d_days",
+     "cell": "C23",
+     "label": "Optional: days of delay caused by document round trips",
+     "typed": "0"
+    },
+    {
+     "key": "d_batch",
+     "cell": "C24",
+     "label": "Optional: amount of the delayed batch",
+     "typed": "300000000"
+    },
+    {
+     "key": "d_ref",
+     "cell": "C25",
+     "label": "Optional: reference rate, percent a year",
+     "typed": "4.3"
+    },
+    {
+     "key": "d_margin",
+     "cell": "C26",
+     "label": "Optional: margin, percent a year",
+     "typed": "2.5"
+    }
+   ],
+   "unreadable": [],
+   "ledger": {
+    "no_checks": true,
+    "N": null,
+    "later": null,
+    "unit_b": "960000",
+    "r1_b": null,
+    "r1_a": null,
+    "r2_b": null,
+    "r2_a": null,
+    "r3_b": null,
+    "r3_a": null,
+    "r1_d": null,
+    "r2_d": null,
+    "r3_d": null,
+    "A_b": null,
+    "A_a": null,
+    "r4_b": null,
+    "r4_a": null,
+    "r4_d": null,
+    "r4_zero": false,
+    "C_b": null,
+    "C_a": null,
+    "C_d": null,
+    "rate": "68000",
+    "per_day": "5666667",
+    "int_b": null,
+    "T_b": null,
+    "T_a": null,
+    "T_d": null,
+    "waiting": [],
+    "warn_ext_n": false
+   },
+   "spreadsheet": {
+    "numbers": {},
+    "texts": {
+     "E8": "yours",
+     "E9": "yours",
+     "E10": "yours",
+     "E11": "example",
+     "E12": "example",
+     "E13": "example",
+     "E14": "example",
+     "E15": "example",
+     "E16": "example",
+     "E17": "example",
+     "E18": "example",
+     "E19": "example",
+     "E20": "example",
+     "E21": "example",
+     "E22": "yours",
+     "E23": "example",
+     "E24": "example",
+     "E25": "example",
+     "E26": "yours",
+     "A42": "The three counts add up to zero, so there is nothing to verify."
+    },
+    "empty": [
+     "B30",
+     "C30",
+     "D30",
+     "B31",
+     "C31",
+     "D31",
+     "B32",
+     "C32",
+     "D32",
+     "B33",
+     "C33",
+     "B35",
+     "C35",
+     "D35",
+     "E35",
+     "B36",
+     "C36",
+     "D36",
+     "B37",
+     "C37",
+     "D37",
+     "B38",
+     "B39",
+     "C39",
+     "D39",
+     "B42"
+    ]
+   }
+  },
+  {
+   "name": "zero_counts_row4_blank",
+   "what": "the counts add up to zero, row 4 After blank",
+   "figures": [
+    {
+     "key": "n_draw",
+     "cell": "C8",
+     "label": "Draw verifications",
+     "typed": "0"
+    },
+    {
+     "key": "n_assign",
+     "cell": "C9",
+     "label": "Assignment or syndication reviews",
+     "typed": "0"
+    },
+    {
+     "key": "n_post",
+     "cell": "C10",
+     "label": "Post-closing reviews",
+     "typed": "0"
+    },
+    {
+     "key": "b_days",
+     "cell": "C11",
+     "label": "Before: person-days per verification",
+     "typed": "12"
+    },
+    {
+     "key": "b_rate",
+     "cell": "C12",
+     "label": "Before: cost per person-day",
+     "typed": "800"
+    },
+    {
+     "key": "b_ext_first",
+     "cell": "C13",
+     "label": "Before: outside check at the first verification",
+     "typed": "15000"
+    },
+    {
+     "key": "b_post_fee",
+     "cell": "C14",
+     "label": "Before: outside adviser fee per post-closing review",
+     "typed": "0"
+    },
+    {
+     "key": "b_ext_n",
+     "cell": "C15",
+     "label": "Before: later major events with an outside review",
+     "typed": "3"
+    },
+    {
+     "key": "b_ext_fee",
+     "cell": "C16",
+     "label": "Before: outside review fee per later major event",
+     "typed": "15000"
+    },
+    {
+     "key": "a_prep",
+     "cell": "C17",
+     "label": "After: outside fee to prepare the first schedule",
+     "typed": "18000"
+    },
+    {
+     "key": "a_export",
+     "cell": "C18",
+     "label": "After: internal export for the first schedule",
+     "typed": "4000"
+    },
+    {
+     "key": "a_negot",
+     "cell": "C19",
+     "label": "After: first negotiation of the format",
+     "typed": "15000"
+    },
+    {
+     "key": "a_unit",
+     "cell": "C20",
+     "label": "After: internal recomputation per later verification",
+     "typed": "1500"
+    },
+    {
+     "key": "a_post_fee",
+     "cell": "C21",
+     "label": "After: outside adviser fee per post-closing review",
+     "typed": "0"
+    },
+    {
+     "key": "a_ext_total",
+     "cell": "C22",
+     "label": "After: outside review fees at later major events, total",
+     "typed": ""
+    },
+    {
+     "key": "d_days",
+     "cell": "C23",
+     "label": "Optional: days of delay caused by document round trips",
+     "typed": "0"
+    },
+    {
+     "key": "d_batch",
+     "cell": "C24",
+     "label": "Optional: amount of the delayed batch",
+     "typed": "300000000"
+    },
+    {
+     "key": "d_ref",
+     "cell": "C25",
+     "label": "Optional: reference rate, percent a year",
+     "typed": "4.3"
+    },
+    {
+     "key": "d_margin",
+     "cell": "C26",
+     "label": "Optional: margin, percent a year",
+     "typed": "2.5"
+    }
+   ],
+   "unreadable": [],
+   "ledger": {
+    "no_checks": true,
+    "N": null,
+    "later": null,
+    "unit_b": "960000",
+    "r1_b": null,
+    "r1_a": null,
+    "r2_b": null,
+    "r2_a": null,
+    "r3_b": null,
+    "r3_a": null,
+    "r1_d": null,
+    "r2_d": null,
+    "r3_d": null,
+    "A_b": null,
+    "A_a": null,
+    "r4_b": null,
+    "r4_a": null,
+    "r4_d": null,
+    "r4_zero": false,
+    "C_b": null,
+    "C_a": null,
+    "C_d": null,
+    "rate": "68000",
+    "per_day": "5666667",
+    "int_b": null,
+    "T_b": null,
+    "T_a": null,
+    "T_d": null,
+    "waiting": [],
+    "warn_ext_n": false
+   },
+   "spreadsheet": {
+    "numbers": {},
+    "texts": {
+     "E8": "yours",
+     "E9": "yours",
+     "E10": "yours",
+     "E11": "example",
+     "E12": "example",
+     "E13": "example",
+     "E14": "example",
+     "E15": "example",
+     "E16": "example",
+     "E17": "example",
+     "E18": "example",
+     "E19": "example",
+     "E20": "example",
+     "E21": "example",
+     "E22": "blank",
+     "E23": "example",
+     "E24": "example",
+     "E25": "example",
+     "E26": "yours",
+     "A42": "The three counts add up to zero, so there is nothing to verify."
+    },
+    "empty": [
+     "B30",
+     "C30",
+     "D30",
+     "B31",
+     "C31",
+     "D31",
+     "B32",
+     "C32",
+     "D32",
+     "B33",
+     "C33",
+     "B35",
+     "C35",
+     "D35",
+     "E35",
+     "B36",
+     "C36",
+     "D36",
+     "B37",
+     "C37",
+     "D37",
+     "B38",
+     "B39",
+     "C39",
+     "D39",
+     "B42"
+    ]
+   }
+  },
+  {
+   "name": "row4_unreadable",
+   "what": "row 4 After typed as text",
+   "figures": [
+    {
+     "key": "n_draw",
+     "cell": "C8",
+     "label": "Draw verifications",
+     "typed": "3"
+    },
+    {
+     "key": "n_assign",
+     "cell": "C9",
+     "label": "Assignment or syndication reviews",
+     "typed": "1"
+    },
+    {
+     "key": "n_post",
+     "cell": "C10",
+     "label": "Post-closing reviews",
+     "typed": "4"
+    },
+    {
+     "key": "b_days",
+     "cell": "C11",
+     "label": "Before: person-days per verification",
+     "typed": "12"
+    },
+    {
+     "key": "b_rate",
+     "cell": "C12",
+     "label": "Before: cost per person-day",
+     "typed": "800"
+    },
+    {
+     "key": "b_ext_first",
+     "cell": "C13",
+     "label": "Before: outside check at the first verification",
+     "typed": "15000"
+    },
+    {
+     "key": "b_post_fee",
+     "cell": "C14",
+     "label": "Before: outside adviser fee per post-closing review",
+     "typed": "0"
+    },
+    {
+     "key": "b_ext_n",
+     "cell": "C15",
+     "label": "Before: later major events with an outside review",
+     "typed": "3"
+    },
+    {
+     "key": "b_ext_fee",
+     "cell": "C16",
+     "label": "Before: outside review fee per later major event",
+     "typed": "15000"
+    },
+    {
+     "key": "a_prep",
+     "cell": "C17",
+     "label": "After: outside fee to prepare the first schedule",
+     "typed": "18000"
+    },
+    {
+     "key": "a_export",
+     "cell": "C18",
+     "label": "After: internal export for the first schedule",
+     "typed": "4000"
+    },
+    {
+     "key": "a_negot",
+     "cell": "C19",
+     "label": "After: first negotiation of the format",
+     "typed": "15000"
+    },
+    {
+     "key": "a_unit",
+     "cell": "C20",
+     "label": "After: internal recomputation per later verification",
+     "typed": "1500"
+    },
+    {
+     "key": "a_post_fee",
+     "cell": "C21",
+     "label": "After: outside adviser fee per post-closing review",
+     "typed": "0"
+    },
+    {
+     "key": "a_ext_total",
+     "cell": "C22",
+     "label": "After: outside review fees at later major events, total",
+     "typed": "abc"
+    },
+    {
+     "key": "d_days",
+     "cell": "C23",
+     "label": "Optional: days of delay caused by document round trips",
+     "typed": "0"
+    },
+    {
+     "key": "d_batch",
+     "cell": "C24",
+     "label": "Optional: amount of the delayed batch",
+     "typed": "300000000"
+    },
+    {
+     "key": "d_ref",
+     "cell": "C25",
+     "label": "Optional: reference rate, percent a year",
+     "typed": "4.3"
+    },
+    {
+     "key": "d_margin",
+     "cell": "C26",
+     "label": "Optional: margin, percent a year",
+     "typed": "2.5"
+    }
+   ],
+   "unreadable": [
+    "a_ext_total"
+   ],
+   "ledger": {
+    "no_checks": false,
+    "N": "8",
+    "later": "7",
+    "unit_b": "960000",
+    "r1_b": "2460000",
+    "r1_a": "3700000",
+    "r2_b": "6720000",
+    "r2_a": "1050000",
+    "r3_b": "0",
+    "r3_a": "0",
+    "r1_d": "1240000",
+    "r2_d": "-5670000",
+    "r3_d": "0",
+    "A_b": "9180000",
+    "A_a": "4750000",
+    "r4_b": "4500000",
+    "r4_a": null,
+    "r4_d": null,
+    "r4_zero": false,
+    "C_b": null,
+    "C_a": null,
+    "C_d": null,
+    "rate": "68000",
+    "per_day": "5666667",
+    "int_b": "0",
+    "T_b": null,
+    "T_a": null,
+    "T_d": null,
+    "waiting": [
+     "a_ext_total"
+    ],
+    "warn_ext_n": false
+   },
+   "spreadsheet": {
+    "numbers": {
+     "B30": "24600.00",
+     "C30": "37000.00",
+     "D30": "12400.00",
+     "B31": "67200.00",
+     "C31": "10500.00",
+     "D31": "-56700.00",
+     "B32": "0.00",
+     "C32": "0.00",
+     "D32": "0.00",
+     "B33": "91800.00",
+     "C33": "47500.00",
+     "B35": "45000.00",
+     "B37": "0.00",
+     "C37": "0.00",
+     "B38": "56666.67"
+    },
+    "texts": {
+     "E8": "example",
+     "E9": "example",
+     "E10": "example",
+     "E11": "example",
+     "E12": "example",
+     "E13": "example",
+     "E14": "example",
+     "E15": "example",
+     "E16": "example",
+     "E17": "example",
+     "E18": "example",
+     "E19": "example",
+     "E20": "example",
+     "E21": "example",
+     "E22": "not readable",
+     "E23": "example",
+     "E24": "example",
+     "E25": "example",
+     "E26": "yours",
+     "C35": "Blank. Type the figure in column C of the figures above.",
+     "D35": "Not compared until the After cell is filled.",
+     "B36": "No figure until every figure it needs is filled. See Status.",
+     "C36": "No figure until every figure it needs is filled. See Status.",
+     "D36": "No figure until every figure it needs is filled. See Status.",
+     "D37": "Exists only when the delay is above 0 days.",
+     "A42": "No total yet. The Status column marks each blank figure the total waits for."
+    },
+    "empty": [
+     "E35",
+     "B39",
+     "C39",
+     "D39",
+     "B42"
+    ]
+   }
+  },
+  {
+   "name": "row4_filled_a_blank",
+   "what": "row 4 After filled, a figure of group A blank",
+   "figures": [
+    {
+     "key": "n_draw",
+     "cell": "C8",
+     "label": "Draw verifications",
+     "typed": "3"
+    },
+    {
+     "key": "n_assign",
+     "cell": "C9",
+     "label": "Assignment or syndication reviews",
+     "typed": "1"
+    },
+    {
+     "key": "n_post",
+     "cell": "C10",
+     "label": "Post-closing reviews",
+     "typed": "4"
+    },
+    {
+     "key": "b_days",
+     "cell": "C11",
+     "label": "Before: person-days per verification",
+     "typed": ""
+    },
+    {
+     "key": "b_rate",
+     "cell": "C12",
+     "label": "Before: cost per person-day",
+     "typed": "800"
+    },
+    {
+     "key": "b_ext_first",
+     "cell": "C13",
+     "label": "Before: outside check at the first verification",
+     "typed": "15000"
+    },
+    {
+     "key": "b_post_fee",
+     "cell": "C14",
+     "label": "Before: outside adviser fee per post-closing review",
+     "typed": "0"
+    },
+    {
+     "key": "b_ext_n",
+     "cell": "C15",
+     "label": "Before: later major events with an outside review",
+     "typed": "3"
+    },
+    {
+     "key": "b_ext_fee",
+     "cell": "C16",
+     "label": "Before: outside review fee per later major event",
+     "typed": "15000"
+    },
+    {
+     "key": "a_prep",
+     "cell": "C17",
+     "label": "After: outside fee to prepare the first schedule",
+     "typed": "18000"
+    },
+    {
+     "key": "a_export",
+     "cell": "C18",
+     "label": "After: internal export for the first schedule",
+     "typed": "4000"
+    },
+    {
+     "key": "a_negot",
+     "cell": "C19",
+     "label": "After: first negotiation of the format",
+     "typed": "15000"
+    },
+    {
+     "key": "a_unit",
+     "cell": "C20",
+     "label": "After: internal recomputation per later verification",
+     "typed": "1500"
+    },
+    {
+     "key": "a_post_fee",
+     "cell": "C21",
+     "label": "After: outside adviser fee per post-closing review",
+     "typed": "0"
+    },
+    {
+     "key": "a_ext_total",
+     "cell": "C22",
+     "label": "After: outside review fees at later major events, total",
+     "typed": "0"
+    },
+    {
+     "key": "d_days",
+     "cell": "C23",
+     "label": "Optional: days of delay caused by document round trips",
+     "typed": "0"
+    },
+    {
+     "key": "d_batch",
+     "cell": "C24",
+     "label": "Optional: amount of the delayed batch",
+     "typed": "300000000"
+    },
+    {
+     "key": "d_ref",
+     "cell": "C25",
+     "label": "Optional: reference rate, percent a year",
+     "typed": "4.3"
+    },
+    {
+     "key": "d_margin",
+     "cell": "C26",
+     "label": "Optional: margin, percent a year",
+     "typed": "2.5"
+    }
+   ],
+   "unreadable": [],
+   "ledger": {
+    "no_checks": false,
+    "N": "8",
+    "later": "7",
+    "unit_b": null,
+    "r1_b": null,
+    "r1_a": "3700000",
+    "r2_b": null,
+    "r2_a": "1050000",
+    "r3_b": "0",
+    "r3_a": "0",
+    "r1_d": null,
+    "r2_d": null,
+    "r3_d": "0",
+    "A_b": null,
+    "A_a": "4750000",
+    "r4_b": "4500000",
+    "r4_a": "0",
+    "r4_d": "-4500000",
+    "r4_zero": false,
+    "C_b": null,
+    "C_a": null,
+    "C_d": null,
+    "rate": "68000",
+    "per_day": "5666667",
+    "int_b": "0",
+    "T_b": null,
+    "T_a": null,
+    "T_d": null,
+    "waiting": [
+     "b_days"
+    ],
+    "warn_ext_n": false
+   },
+   "spreadsheet": {
+    "numbers": {
+     "C30": "37000.00",
+     "C31": "10500.00",
+     "B32": "0.00",
+     "C32": "0.00",
+     "D32": "0.00",
+     "C33": "47500.00",
+     "B35": "45000.00",
+     "C35": "0.00",
+     "D35": "-45000.00",
+     "B37": "0.00",
+     "C37": "0.00",
+     "B38": "56666.67"
+    },
+    "texts": {
+     "E8": "example",
+     "E9": "example",
+     "E10": "example",
+     "E11": "blank: the total waits for this",
+     "E12": "example",
+     "E13": "example",
+     "E14": "example",
+     "E15": "example",
+     "E16": "example",
+     "E17": "example",
+     "E18": "example",
+     "E19": "example",
+     "E20": "example",
+     "E21": "example",
+     "E22": "yours",
+     "E23": "example",
+     "E24": "example",
+     "E25": "example",
+     "E26": "yours",
+     "B36": "No figure until every figure it needs is filled. See Status.",
+     "C36": "No figure until every figure it needs is filled. See Status.",
+     "D36": "No figure until every figure it needs is filled. See Status.",
+     "D37": "Exists only when the delay is above 0 days.",
+     "A42": "No total yet. The Status column marks each blank figure the total waits for."
+    },
+    "empty": [
+     "B30",
+     "D30",
+     "B31",
+     "D31",
+     "B33",
+     "E35",
+     "B39",
+     "C39",
+     "D39",
+     "B42"
+    ]
+   }
+  },
+  {
+   "name": "decimal_forms",
+   "what": "figures typed as .5 and as 10.",
+   "figures": [
+    {
+     "key": "n_draw",
+     "cell": "C8",
+     "label": "Draw verifications",
+     "typed": "3"
+    },
+    {
+     "key": "n_assign",
+     "cell": "C9",
+     "label": "Assignment or syndication reviews",
+     "typed": "1"
+    },
+    {
+     "key": "n_post",
+     "cell": "C10",
+     "label": "Post-closing reviews",
+     "typed": "4"
+    },
+    {
+     "key": "b_days",
+     "cell": "C11",
+     "label": "Before: person-days per verification",
+     "typed": ".5"
+    },
+    {
+     "key": "b_rate",
+     "cell": "C12",
+     "label": "Before: cost per person-day",
+     "typed": "800"
+    },
+    {
+     "key": "b_ext_first",
+     "cell": "C13",
+     "label": "Before: outside check at the first verification",
+     "typed": "15000"
+    },
+    {
+     "key": "b_post_fee",
+     "cell": "C14",
+     "label": "Before: outside adviser fee per post-closing review",
+     "typed": "0"
+    },
+    {
+     "key": "b_ext_n",
+     "cell": "C15",
+     "label": "Before: later major events with an outside review",
+     "typed": "3"
+    },
+    {
+     "key": "b_ext_fee",
+     "cell": "C16",
+     "label": "Before: outside review fee per later major event",
+     "typed": "15000"
+    },
+    {
+     "key": "a_prep",
+     "cell": "C17",
+     "label": "After: outside fee to prepare the first schedule",
+     "typed": "18000"
+    },
+    {
+     "key": "a_export",
+     "cell": "C18",
+     "label": "After: internal export for the first schedule",
+     "typed": "4000"
+    },
+    {
+     "key": "a_negot",
+     "cell": "C19",
+     "label": "After: first negotiation of the format",
+     "typed": "15000"
+    },
+    {
+     "key": "a_unit",
+     "cell": "C20",
+     "label": "After: internal recomputation per later verification",
+     "typed": "1500"
+    },
+    {
+     "key": "a_post_fee",
+     "cell": "C21",
+     "label": "After: outside adviser fee per post-closing review",
+     "typed": "0"
+    },
+    {
+     "key": "a_ext_total",
+     "cell": "C22",
+     "label": "After: outside review fees at later major events, total",
+     "typed": "10."
+    },
+    {
+     "key": "d_days",
+     "cell": "C23",
+     "label": "Optional: days of delay caused by document round trips",
+     "typed": "0"
+    },
+    {
+     "key": "d_batch",
+     "cell": "C24",
+     "label": "Optional: amount of the delayed batch",
+     "typed": "300000000"
+    },
+    {
+     "key": "d_ref",
+     "cell": "C25",
+     "label": "Optional: reference rate, percent a year",
+     "typed": "4.3"
+    },
+    {
+     "key": "d_margin",
+     "cell": "C26",
+     "label": "Optional: margin, percent a year",
+     "typed": "2.5"
+    }
+   ],
+   "unreadable": [],
+   "ledger": {
+    "no_checks": false,
+    "N": "8",
+    "later": "7",
+    "unit_b": "40000",
+    "r1_b": "1540000",
+    "r1_a": "3700000",
+    "r2_b": "280000",
+    "r2_a": "1050000",
+    "r3_b": "0",
+    "r3_a": "0",
+    "r1_d": "2160000",
+    "r2_d": "770000",
+    "r3_d": "0",
+    "A_b": "1820000",
+    "A_a": "4750000",
+    "r4_b": "4500000",
+    "r4_a": "1000",
+    "r4_d": "-4499000",
+    "r4_zero": false,
+    "C_b": "6320000",
+    "C_a": "4751000",
+    "C_d": "-1569000",
+    "rate": "68000",
+    "per_day": "5666667",
+    "int_b": "0",
+    "T_b": null,
+    "T_a": null,
+    "T_d": null,
+    "waiting": [],
+    "warn_ext_n": false
+   },
+   "spreadsheet": {
+    "numbers": {
+     "B30": "15400.00",
+     "C30": "37000.00",
+     "D30": "21600.00",
+     "B31": "2800.00",
+     "C31": "10500.00",
+     "D31": "7700.00",
+     "B32": "0.00",
+     "C32": "0.00",
+     "D32": "0.00",
+     "B33": "18200.00",
+     "C33": "47500.00",
+     "B35": "45000.00",
+     "C35": "10.00",
+     "D35": "-44990.00",
+     "B36": "63200.00",
+     "C36": "47510.00",
+     "D36": "-15690.00",
+     "B37": "0.00",
+     "C37": "0.00",
+     "B38": "56666.67",
+     "B42": "15690.00"
+    },
+    "texts": {
+     "E8": "example",
+     "E9": "example",
+     "E10": "example",
+     "E11": "yours",
+     "E12": "example",
+     "E13": "example",
+     "E14": "example",
+     "E15": "example",
+     "E16": "example",
+     "E17": "example",
+     "E18": "example",
+     "E19": "example",
+     "E20": "example",
+     "E21": "example",
+     "E22": "yours",
+     "E23": "example",
+     "E24": "example",
+     "E25": "example",
+     "E26": "yours",
+     "D37": "Exists only when the delay is above 0 days.",
+     "A42": "The recomputable schedule totals less than manual spreadsheets by the amount in column B."
+    },
+    "empty": [
+     "E35",
+     "B39",
+     "C39",
+     "D39"
+    ]
+   }
+  },
+  {
+   "name": "ext_n_warn",
+   "what": "more later outside reviews than later verifications",
+   "figures": [
+    {
+     "key": "n_draw",
+     "cell": "C8",
+     "label": "Draw verifications",
+     "typed": "1"
+    },
+    {
+     "key": "n_assign",
+     "cell": "C9",
+     "label": "Assignment or syndication reviews",
+     "typed": "0"
+    },
+    {
+     "key": "n_post",
+     "cell": "C10",
+     "label": "Post-closing reviews",
+     "typed": "1"
+    },
+    {
+     "key": "b_days",
+     "cell": "C11",
+     "label": "Before: person-days per verification",
+     "typed": "12"
+    },
+    {
+     "key": "b_rate",
+     "cell": "C12",
+     "label": "Before: cost per person-day",
+     "typed": "800"
+    },
+    {
+     "key": "b_ext_first",
+     "cell": "C13",
+     "label": "Before: outside check at the first verification",
+     "typed": "15000"
+    },
+    {
+     "key": "b_post_fee",
+     "cell": "C14",
+     "label": "Before: outside adviser fee per post-closing review",
+     "typed": "0"
+    },
+    {
+     "key": "b_ext_n",
+     "cell": "C15",
+     "label": "Before: later major events with an outside review",
+     "typed": "3"
+    },
+    {
+     "key": "b_ext_fee",
+     "cell": "C16",
+     "label": "Before: outside review fee per later major event",
+     "typed": "15000"
+    },
+    {
+     "key": "a_prep",
+     "cell": "C17",
+     "label": "After: outside fee to prepare the first schedule",
+     "typed": "18000"
+    },
+    {
+     "key": "a_export",
+     "cell": "C18",
+     "label": "After: internal export for the first schedule",
+     "typed": "4000"
+    },
+    {
+     "key": "a_negot",
+     "cell": "C19",
+     "label": "After: first negotiation of the format",
+     "typed": "15000"
+    },
+    {
+     "key": "a_unit",
+     "cell": "C20",
+     "label": "After: internal recomputation per later verification",
+     "typed": "1500"
+    },
+    {
+     "key": "a_post_fee",
+     "cell": "C21",
+     "label": "After: outside adviser fee per post-closing review",
+     "typed": "0"
+    },
+    {
+     "key": "a_ext_total",
+     "cell": "C22",
+     "label": "After: outside review fees at later major events, total",
+     "typed": "0"
+    },
+    {
+     "key": "d_days",
+     "cell": "C23",
+     "label": "Optional: days of delay caused by document round trips",
+     "typed": "0"
+    },
+    {
+     "key": "d_batch",
+     "cell": "C24",
+     "label": "Optional: amount of the delayed batch",
+     "typed": "300000000"
+    },
+    {
+     "key": "d_ref",
+     "cell": "C25",
+     "label": "Optional: reference rate, percent a year",
+     "typed": "4.3"
+    },
+    {
+     "key": "d_margin",
+     "cell": "C26",
+     "label": "Optional: margin, percent a year",
+     "typed": "2.5"
+    }
+   ],
+   "unreadable": [],
+   "ledger": {
+    "no_checks": false,
+    "N": "2",
+    "later": "1",
+    "unit_b": "960000",
+    "r1_b": "2460000",
+    "r1_a": "3700000",
+    "r2_b": "960000",
+    "r2_a": "150000",
+    "r3_b": "0",
+    "r3_a": "0",
+    "r1_d": "1240000",
+    "r2_d": "-810000",
+    "r3_d": "0",
+    "A_b": "3420000",
+    "A_a": "3850000",
+    "r4_b": "4500000",
+    "r4_a": "0",
+    "r4_d": "-4500000",
+    "r4_zero": false,
+    "C_b": "7920000",
+    "C_a": "3850000",
+    "C_d": "-4070000",
+    "rate": "68000",
+    "per_day": "5666667",
+    "int_b": "0",
+    "T_b": null,
+    "T_a": null,
+    "T_d": null,
+    "waiting": [],
+    "warn_ext_n": true
+   },
+   "spreadsheet": {
+    "numbers": {
+     "B30": "24600.00",
+     "C30": "37000.00",
+     "D30": "12400.00",
+     "B31": "9600.00",
+     "C31": "1500.00",
+     "D31": "-8100.00",
+     "B32": "0.00",
+     "C32": "0.00",
+     "D32": "0.00",
+     "B33": "34200.00",
+     "C33": "38500.00",
+     "B35": "45000.00",
+     "C35": "0.00",
+     "D35": "-45000.00",
+     "B36": "79200.00",
+     "C36": "38500.00",
+     "D36": "-40700.00",
+     "B37": "0.00",
+     "C37": "0.00",
+     "B38": "56666.67",
+     "B42": "40700.00"
+    },
+    "texts": {
+     "E8": "yours",
+     "E9": "yours",
+     "E10": "yours",
+     "E11": "example",
+     "E12": "example",
+     "E13": "example",
+     "E14": "example",
+     "E15": "example",
+     "E16": "example",
+     "E17": "example",
+     "E18": "example",
+     "E19": "example",
+     "E20": "example",
+     "E21": "example",
+     "E22": "yours",
+     "E23": "example",
+     "E24": "example",
+     "E25": "example",
+     "E26": "yours",
+     "D37": "Exists only when the delay is above 0 days.",
+     "A42": "The recomputable schedule totals less than manual spreadsheets by the amount in column B."
+    },
+    "empty": [
+     "E35",
+     "B39",
+     "C39",
+     "D39"
+    ]
+   }
+  },
+  {
+   "name": "over_range",
+   "what": "a count, the days and the batch above their range",
+   "figures": [
+    {
+     "key": "n_draw",
+     "cell": "C8",
+     "label": "Draw verifications",
+     "typed": "1000"
+    },
+    {
+     "key": "n_assign",
+     "cell": "C9",
+     "label": "Assignment or syndication reviews",
+     "typed": "1"
+    },
+    {
+     "key": "n_post",
+     "cell": "C10",
+     "label": "Post-closing reviews",
+     "typed": "4"
+    },
+    {
+     "key": "b_days",
+     "cell": "C11",
+     "label": "Before: person-days per verification",
+     "typed": "12"
+    },
+    {
+     "key": "b_rate",
+     "cell": "C12",
+     "label": "Before: cost per person-day",
+     "typed": "800"
+    },
+    {
+     "key": "b_ext_first",
+     "cell": "C13",
+     "label": "Before: outside check at the first verification",
+     "typed": "15000"
+    },
+    {
+     "key": "b_post_fee",
+     "cell": "C14",
+     "label": "Before: outside adviser fee per post-closing review",
+     "typed": "0"
+    },
+    {
+     "key": "b_ext_n",
+     "cell": "C15",
+     "label": "Before: later major events with an outside review",
+     "typed": "3"
+    },
+    {
+     "key": "b_ext_fee",
+     "cell": "C16",
+     "label": "Before: outside review fee per later major event",
+     "typed": "15000"
+    },
+    {
+     "key": "a_prep",
+     "cell": "C17",
+     "label": "After: outside fee to prepare the first schedule",
+     "typed": "18000"
+    },
+    {
+     "key": "a_export",
+     "cell": "C18",
+     "label": "After: internal export for the first schedule",
+     "typed": "4000"
+    },
+    {
+     "key": "a_negot",
+     "cell": "C19",
+     "label": "After: first negotiation of the format",
+     "typed": "15000"
+    },
+    {
+     "key": "a_unit",
+     "cell": "C20",
+     "label": "After: internal recomputation per later verification",
+     "typed": "1500"
+    },
+    {
+     "key": "a_post_fee",
+     "cell": "C21",
+     "label": "After: outside adviser fee per post-closing review",
+     "typed": "0"
+    },
+    {
+     "key": "a_ext_total",
+     "cell": "C22",
+     "label": "After: outside review fees at later major events, total",
+     "typed": "0"
+    },
+    {
+     "key": "d_days",
+     "cell": "C23",
+     "label": "Optional: days of delay caused by document round trips",
+     "typed": "3661"
+    },
+    {
+     "key": "d_batch",
+     "cell": "C24",
+     "label": "Optional: amount of the delayed batch",
+     "typed": "100000000000"
+    },
+    {
+     "key": "d_ref",
+     "cell": "C25",
+     "label": "Optional: reference rate, percent a year",
+     "typed": "4.3"
+    },
+    {
+     "key": "d_margin",
+     "cell": "C26",
+     "label": "Optional: margin, percent a year",
+     "typed": "2.5"
+    }
+   ],
+   "unreadable": [
+    "n_draw",
+    "d_days",
+    "d_batch"
+   ],
+   "ledger": {
+    "no_checks": false,
+    "N": null,
+    "later": null,
+    "unit_b": "960000",
+    "r1_b": "2460000",
+    "r1_a": "3700000",
+    "r2_b": null,
+    "r2_a": null,
+    "r3_b": "0",
+    "r3_a": "0",
+    "r1_d": "1240000",
+    "r2_d": null,
+    "r3_d": "0",
+    "A_b": null,
+    "A_a": null,
+    "r4_b": "4500000",
+    "r4_a": "0",
+    "r4_d": "-4500000",
+    "r4_zero": false,
+    "C_b": null,
+    "C_a": null,
+    "C_d": null,
+    "rate": "68000",
+    "per_day": null,
+    "int_b": null,
+    "T_b": null,
+    "T_a": null,
+    "T_d": null,
+    "waiting": [
+     "n_draw"
+    ],
+    "warn_ext_n": false
+   },
+   "spreadsheet": {
+    "numbers": {
+     "B30": "24600.00",
+     "C30": "37000.00",
+     "D30": "12400.00",
+     "B32": "0.00",
+     "C32": "0.00",
+     "D32": "0.00",
+     "B35": "45000.00",
+     "C35": "0.00",
+     "D35": "-45000.00"
+    },
+    "texts": {
+     "E8": "not readable",
+     "E9": "example",
+     "E10": "example",
+     "E11": "example",
+     "E12": "example",
+     "E13": "example",
+     "E14": "example",
+     "E15": "example",
+     "E16": "example",
+     "E17": "example",
+     "E18": "example",
+     "E19": "example",
+     "E20": "example",
+     "E21": "example",
+     "E22": "yours",
+     "E23": "not readable",
+     "E24": "not readable",
+     "E25": "example",
+     "E26": "yours",
+     "B36": "No figure until every figure it needs is filled. See Status.",
+     "C36": "No figure until every figure it needs is filled. See Status.",
+     "D36": "No figure until every figure it needs is filled. See Status.",
+     "A42": "No total yet. The Status column marks each blank figure the total waits for."
+    },
+    "empty": [
+     "B31",
+     "C31",
+     "D31",
+     "B33",
+     "C33",
+     "E35",
+     "B37",
+     "C37",
+     "D37",
+     "B38",
+     "B39",
+     "C39",
+     "D39",
+     "B42"
+    ]
+   }
+  }
+ ]
+}
