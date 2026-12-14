@@ -1,0 +1,80 @@
+{
+ "sqcd1_vectors_version": "1.2",
+ "annex": "3",
+ "note": "SYNTHETIC. j23 reverse-proof set, 2026-11-22. Every covered Layer observed by both parties; one maintenance exclusion noticed in advance.",
+ "standard": {
+  "A2_period_function": "F-01",
+  "A3_window_hours": 720,
+  "A3_window_start": "2027-06-01T00:00:00Z",
+  "A3_window_end": "2027-07-01T00:00:00Z",
+  "A3_edge_rule": "Samples straddling either edge are assigned to the Window containing their start.",
+  "A3_sample_interval_s": 300,
+  "G3_filing_plan_sample_interval_s": {
+   "operator": 300,
+   "customer": 300
+  },
+  "A5_threshold_pct": 99.9,
+  "A6_materiality": {
+   "form": "MT-02",
+   "parameter_intervals": 12,
+   "reference_party": "operator"
+  },
+  "A6_unresolved_ceiling": {
+   "form": "UC-01",
+   "parameter_pct": 1.0
+  },
+  "A7_remedy_schedule": [
+   {
+    "at_or_above": 99.9,
+    "credit": 0.0
+   },
+   {
+    "at_or_above": 99.8,
+    "credit": 0.05
+   },
+   {
+    "at_or_above": 99.5,
+    "credit": 0.1
+   },
+   {
+    "below": 99.5,
+    "credit": 0.25
+   }
+  ],
+  "A8_grade_class": "GC-GB300-NVL72-SYN",
+  "A8_accelerators_per_subject": 72,
+  "A9_substitution": "SB-01",
+  "H4_divergence_resolution": "DR-06",
+  "I11_expiry_pricing": "EX-02",
+  "B3_measured_subject": "rack",
+  "B3_subjects": [
+   "R-01",
+   "R-02",
+   "R-03",
+   "R-04"
+  ],
+  "B7_covered_layers": [
+   "L1",
+   "L2",
+   "L3",
+   "L4",
+   "L7"
+  ],
+  "B8_minimum_customer_observation": "Reachability of each rack's compute trays at 300 s, plus the customer's own record of work submitted, started and completed",
+  "J1_evidence_fault": {
+   "form": "EF-04"
+  },
+  "price_per_accelerator_hour_usd": 2.5
+ },
+ "events": {
+  "E1": {
+   "subjects": [
+    "R-01"
+   ],
+   "intervals": 12,
+   "class": "A4-exclusion",
+   "basis": "scheduled maintenance noticed before the Window"
+  }
+ },
+ "scope": "Counted intervals and a period function only. No Annex 7 reading appears in this vector. Every Period Figure and fraction is computed exactly from integer interval counts."
+}
