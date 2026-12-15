@@ -142,14 +142,14 @@
   <section>
     <div class="sec-label"><span>Both sides file</span><span>SQCD-1 §B · §H</span></div>
     <p>Provider telemetry and customer-side records arrive as separate submissions and stay separate.</p>
-    <p>Each party files for every window, whether or not it believes there is anything to dispute.</p>
-    <p>Unless the agreement names another minimum, the customer's series covers each measured subject's reachability, at an interval no coarser than the provider's, and its own record of work submitted, started and completed.</p>
-    <p>An interval is delivered only where every layer the obligation covers was conforming at the same time.</p>
+    <p>Each party files whether or not it believes there is anything to dispute.</p>
+    <p>Unless the agreement names another minimum, the customer's series covers each measured subject's reachability (a measured subject is the unit under measurement, at the grain the contract names), at an interval no coarser than the provider's, and its own record of work submitted, started and completed.</p>
+    <p>An interval is delivered only where every layer the obligation covers, of the eight strata at which delivery can fail, was conforming at the same time.</p>
   </section>
 
   <section>
     <div class="sec-label"><span>Divergence</span><span>SQCD-1 §H</span></div>
-    <p>At or below the materiality threshold fixed before the window, the record states concordance and names the figure that carries forward.</p>
+    <p>At or below the materiality threshold fixed before the window, the record states concordance and names the figure that carries forward, which is either the Period Figure of a party named in advance or, where both figures must be equal, their common value.</p>
     <p>Above it, a Divergence Event carries both figures, the interval-level decomposition of each, the first interval at which the two series part, the layers and measured subjects at which they part, and each party's Unresolved Fraction.</p>
     <p>A Divergence Event arises from the arithmetic alone.</p>
   </section>
@@ -157,13 +157,13 @@
   <section>
     <div class="sec-label"><span>Missing intervals</span><span>SQCD-1 §C · J1</span></div>
     <p>A party that did not observe an interval declares it in a signed statement of its start and end, a coded cause, the party whose evidence is absent, the measured subject the interval is against, and its scope and materiality.</p>
-    <p>The Unresolved Fraction and the Unilateral Fraction stand on the face of the record.</p>
-    <p>Where no party observed an interval and a party whose own Filing Plan required it to observe the interval neither filed its measurements nor declared the gap by W+2, the agreement's Profile decides, per obligation and by selecting one form from Annex 2.5, who bears that interval.</p>
+    <p>The Unresolved Fraction (share of intervals no party observed) and the Unilateral Fraction (share exactly one party observed) stand on the face of the record.</p>
+    <p>Where no party observed an interval and a party whose own Filing Plan required it to observe the interval neither filed its measurements nor declared the gap by W+2, two business days after the window closes, the agreement's Profile decides, per obligation and by selecting one form from Annex 2.5, who bears that interval. A party declares in its Filing Plan, before its first window, how it will produce what SQCD-1 requires of it. A Profile is the agreement's terms in the machine-readable form that Sigma, PSYCHE's verification engine, reads.</p>
   </section>
 
   <section>
     <div class="sec-label"><span>Reaching one quantity</span><span>SQCD-1 Annex 2.7</span></div>
-    <p>The Profile selects the form that takes a material divergence to one quantity: both figures left standing for the parties to agree, a tolerance mean, a third reading with the two closest averaged, a referee, a panel, or a decision on a record that states both figures and the first interval at which they part.</p>
+    <p>The Profile selects the form that takes a material divergence to one quantity: both figures left standing for the parties to agree, a tolerance mean, a third reading with the two closest averaged, a referee, a panel, or a decision on the Divergence Event's record.</p>
     <p>Where the selected form needs a third party, that party is named before the window opens, with the basis on which it is paid.</p>
     <div class="row-cta"><a class="ghost" href="gpu-sla-credit-records.html">Records for SLA credits</a><a class="ghost" href="sqcd-1.html">SQCD-1</a><a class="ghost" href="net.html">The Case</a><a class="ghost" href="questions.html">More questions</a></div>
   </section>

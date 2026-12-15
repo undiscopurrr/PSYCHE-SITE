@@ -102,7 +102,7 @@
      "name": "Does silence count as acceptance in a GPU contract?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "In four of the ten SEC-filed AI compute contracts in PSYCHE's acceptance-gate map, a buyer that neither accepts nor rejects within the acceptance window has accepted. Under SQCD-1, silence ends a Case as expired, and the cost of expiry is a term the parties fix before the delivery window; the contract's own rule still decides acceptance."
+      "text": "In four of the ten SEC-filed AI compute contracts in PSYCHE's acceptance-gate map, a buyer that neither accepts nor rejects within the acceptance window has accepted. Under SQCD-1, silence ends a Case, the record of one delivery window, as expired, and the cost of expiry is a term the parties fix before the delivery window; the contract's own rule still decides acceptance."
      }
     }
    ],
@@ -136,28 +136,27 @@
   <div class="pagehead">
     <p class="kicker">Questions · Buyers and lenders</p>
     <h1>Does silence count as acceptance in a GPU contract?</h1>
-    <p class="lede">In four of the ten SEC-filed AI compute contracts in PSYCHE's acceptance-gate map, a buyer that neither accepts nor rejects within the acceptance window has accepted. Under SQCD-1, silence ends a Case as expired, and the cost of expiry is a term the parties fix before the delivery window; the contract's own rule still decides acceptance.</p>
+    <p class="lede">In four of the ten SEC-filed AI compute contracts in PSYCHE's acceptance-gate map, a buyer that neither accepts nor rejects within the acceptance window has accepted. Under SQCD-1, silence ends a Case, the record of one delivery window, as expired, and the cost of expiry is a term the parties fix before the delivery window; the contract's own rule still decides acceptance.</p>
   </div>
 
   <section>
     <div class="sec-label"><span>In the filed contracts</span><span>SEC filings</span></div>
-    <p>The acceptance windows are 5 days for IREN, unit not stated; 7 business days for Cohere and Thinking Machines Lab; and redacted for Nebius.</p>
+    <p>The acceptance windows are 5 days for IREN, calendar or business days not stated; 7 business days for Cohere and Thinking Machines Lab; and redacted for Nebius.</p>
     <p>Boost Run's contract with Cohere treats silence or production use as acceptance, and problems not listed in a rejection are waived.</p>
-    <p>A contract's rule deeming silence or production use to be acceptance applies whatever any later record says.</p>
   </section>
 
   <section>
     <div class="sec-label"><span>Silence under SQCD-1</span><span>I.1.1 · Annex 2.4</span></div>
     <p>Where no decision is filed by the review deadline, the Case resolves as expired, derived from the event that shows the deadline passed.</p>
-    <p>The agreement's Profile selects the silent party's cost of expiry from four forms:</p>
+    <p>A Profile is the agreement's terms in the machine-readable form that Sigma, PSYCHE's verification engine, reads. The agreement's Profile selects the silent party's cost of expiry from four forms:</p>
     <ul class="list">
       <li>EX-01: expiry closes the Case, and nothing is owed on the claim either way.</li>
       <li>EX-02: the underlying invoice remains payable on its own terms, and the claim for remedy in this Case lapses unexercised.</li>
       <li>EX-03: the amount computed under the remedy schedule is owed, uncontested.</li>
       <li>EX-04: the silent party pays an amount fixed in advance and independent of the merits.</li>
     </ul>
-    <p>EX-02 and EX-03 are symmetric, and both are ordinary negotiated positions.</p>
-    <p>Each Case shows the source of its terminal state: on a delivery claim, accepted comes only from the counterparty's signed decision, or its delegate's under a grant, and expired comes from the deadline passing.</p>
+    <p>SQCD-1 calls EX-02 and EX-03 symmetric and both ordinary negotiated positions.</p>
+    <p>Each Case shows the source of its terminal state: on a delivery claim, accepted comes only from the counterparty's signed decision, or its delegate's under a grant.</p>
     <div class="row-cta"><a class="ghost" href="accepting-contracted-compute.html">Acceptance records</a><a class="ghost" href="research-acceptance-gates.html">The acceptance gate</a><a class="ghost" href="sqcd-1.html">SQCD-1</a><a class="ghost" href="questions.html">More questions</a></div>
   </section>
 </div>

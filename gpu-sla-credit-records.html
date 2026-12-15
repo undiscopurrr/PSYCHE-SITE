@@ -141,14 +141,14 @@
 
   <section>
     <div class="sec-label"><span>Credits today</span><span>SQCD-1 §2 · Public SLAs</span></div>
-    <p>SQCD-1 §2 cites a practitioner guide to cloud service agreements, which describes the credit process as one in which the customer supplies proof of the outage and <q>the CSP reviews the claims and makes a final, unilateral judgment on service credits</q>.</p>
+    <p>SQCD-1 §2 cites a practitioner guide to cloud service agreements, the Cloud Standards Customer Council's <i>Cloud Service Agreements: What to Expect and What to Negotiate</i> (Version 3.0, 2019), which describes the credit process as one in which the customer supplies proof of the outage and the cloud service provider <q>reviews the claims and makes a final, unilateral judgment on service credits</q>.</p>
     <p>AWS's DynamoDB and Compute SLAs pay credits on one account's own monthly figure. For a claimed credit, the customer computes that figure from its own request logs and AWS confirms it.</p>
     <p>Both SLAs require request logs with a claim and set no method or cadence for keeping them.</p>
   </section>
 
   <section>
     <div class="sec-label"><span>Fixed before the window</span><span>SQCD-1 §1 · §A</span></div>
-    <p>The agreement sets its availability target, price and remedy schedule, and Annex 8 of SQCD-1 lists which of them a Profile must fix before the window opens.</p>
+    <p>The agreement sets its availability target, price and remedy schedule, and Annex 8 of SQCD-1 lists which of them a Profile must fix before the window opens. A Profile is the agreement's terms in the machine-readable form that Sigma, PSYCHE's verification engine, reads.</p>
     <ul class="list">
       <li>A2 names the metric and the function that turns samples into a Period Figure.</li>
       <li>A4 lists the exclusions, each with the evidence required to invoke it.</li>
@@ -167,7 +167,7 @@
       <li>By W+5, the divergence between the two parties' figures is computed.</li>
       <li>By W+7, the delivery claim is filed.</li>
       <li>By W+12, the counterparty's decision is due.</li>
-      <li>At W+30, the correction window closes; the Case decided at W+12 stands, and the difference a correction establishes is claimed by the party it favors as a credit Claim under the agreement's credit terms.</li>
+      <li>At W+30, the correction window closes; the window's record, its Case, stands as decided at W+12, and the difference a correction establishes is claimed by the party it favors as a credit Claim under the agreement's credit terms.</li>
       <li>At W+45, the quantity is final, and at W+90, the money is final.</li>
     </ul>
     <p>Where the parties' figures differ by more than the materiality threshold, a Divergence Event names the first interval at which their series part.</p>

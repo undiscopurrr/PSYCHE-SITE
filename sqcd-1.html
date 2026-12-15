@@ -172,7 +172,7 @@
   <div class="pagehead">
     <img class="sqcd-logo" src="assets/sqcd-1-logo.png?v=2" alt="SQCD-1 · Settlement Quality Compute Data" width="900" height="973">
     <h1>The record a delivered compute hour <span class="it">settles on.</span></h1>
-    <p class="lede">One claim. One measurement window. A standard the parties can name, and a record another reader can recompute. Issued by PSYCHE.</p>
+    <p class="lede">One claim. One measurement window. A standard the parties can name, and a record another reader can recompute. PSYCHE issued Version 1.2 on 15 November 2026.</p>
     <div class="row-cta">
       <a class="ghost" href="assets/sqcd-1-in-brief.pdf" target="_blank" rel="noopener">SQCD-1 Brief</a>
       <a class="ghost" href="assets/sqcd-1-settlement-quality-compute-data.pdf" target="_blank" rel="noopener">SQCD-1 Full standard</a>
@@ -189,6 +189,7 @@
     <blockquote class="quote">
       <p>Give the record to someone who was absent and holds no account on either side. If the Period Figure, the shortfall and the amount owed all come out, and each traces to a named field, the record is complete; where a Divergence is carried to decision under Annex 2.7, each candidate figure and the amount it would owe come out, each with its basis.</p>
     </blockquote>
+    <p>Under SQCD-1 §3, the Period Figure is the single quantity produced for the window by applying the declared function to the filed samples, and a Divergence is the difference between the two parties’ Period Figures.</p>
   </section>
 
   <section>
@@ -205,24 +206,24 @@
       <div class="tick final" style="--c:#CC23A2"><div class="w rg">W+90</div><div class="e">Money finality</div></div>
       </div>
     </div>
-    <p class="note" style="margin-top:30px">Section I governs. A Profile may state further recomputation passes under I.1.3, each with its own date.</p>
+    <p class="note" style="margin-top:30px">At W+45 the quantity is final: no measurement may be filed or amended for the window. The Period Figure and the amount owed become final between the parties at W+90. Section I of the standard governs. A Profile is the agreement’s terms in the machine-readable form that Sigma, PSYCHE’s verification engine, reads; it may state further recomputation passes under I.1.3, each with its own date.</p>
   </section>
 
   <section>
     <div class="sec-label"><span>The record</span><span>Six field groups</span></div>
-    <div class="field"><span class="l rg">A</span><div><p class="t">Contract Standard</p><p>The clause the record answers to; the metric and the <b>named</b> function that turns samples into a period figure; the window; the exclusions; the thresholds; the Grade Class over nine dimensions; the verifiability tier of every field; and one digest over all of it, filed <b>before the window opens</b>.</p></div></div>
-    <div class="field"><span class="l rg">B</span><div><p class="t">Measurements</p><p>Channel, samples, measured subject, instrument, clock source, aggregation, and the layer the series observes at. An interval counts as delivered only where every covered layer conformed at once.</p></div></div>
-    <div class="field"><span class="l rg">C</span><div><p class="t">Missing Intervals</p><p>A party’s signed declaration of an interval it did not observe, with its cause, attribution, scope and materiality, and the value the interval carries. The <b>Unresolved Fraction</b> and the <b>Unilateral Fraction</b> stand on the face of the record.</p></div></div>
+    <div class="field"><span class="l rg">A</span><div><p class="t">Contract Standard</p><p>The clause the record answers to; the metric and the <b>named</b> function that turns samples into the Period Figure; the window; the exclusions; the thresholds; the Grade Class (a named set of specification values that makes two compute hours one kind) over nine dimensions; the verifiability tier of every field; and one digest over all of it, filed <b>before the window opens</b>.</p></div></div>
+    <div class="field"><span class="l rg">B</span><div><p class="t">Measurements</p><p>Channel, samples, measured subject, instrument, clock source, aggregation, and the layer the series observes at. An interval counts as delivered only where every covered layer, of the eight strata at which delivery can fail, conformed at once.</p></div></div>
+    <div class="field"><span class="l rg">C</span><div><p class="t">Missing Intervals</p><p>A party’s signed declaration of an interval it did not observe, with its cause, attribution, scope and materiality, and the value the interval carries. The <b>Unresolved Fraction</b> (share of intervals no party observed) and the <b>Unilateral Fraction</b> (share exactly one party observed) stand on the face of the record.</p></div></div>
     <div class="field"><span class="l rg">D</span><div><p class="t">Provenance</p><p>Filing party and key, source class, the independence of trust roots, and a signature over the filed set.</p></div></div>
-    <div class="field"><span class="l rg">E</span><div><p class="t">Temporal Binding</p><p>Signing time as claimed, and an inclusion proof against a published log head.</p></div></div>
+    <div class="field"><span class="l rg">E</span><div><p class="t">Temporal Binding</p><p>Signing time as claimed, and an inclusion proof against a published log head (the signed hash of a log, published so a third party can check that an entry sits in it).</p></div></div>
     <div class="field"><span class="l rg">F</span><div><p class="t">Claim and Decision</p><p>The delivery claim; the counterparty’s decision; the authority it was signed under. <b>The decision alone produces acceptance.</b></p></div></div>
     <div class="row-cta"><a class="ghost" href="engage.html">Engage</a></div>
   </section>
 
   <div class="fine">
-    <p>Adopted by reference (§0.1): <q>This Agreement incorporates SQCD-1, Version 1.2, identified by the digest published with it, as issued by PSYCHE, and no later version.</q></p>
+    <p>Adopted by reference (§0.1): <q>This Agreement incorporates SQCD-1, Version 1.2, identified by the digest published with it, as issued by PSYCHE, and no later version.</q> The digest is printed in the <a href="assets/sqcd-1-errata.txt">SQCD-1 Errata</a> record, and an erratum leaves it unchanged.</p>
     <p><a href="sqcd-1-schedule.html">SQCD-1 Delivery Record Schedule</a> · model text · CC0 1.0</p>
-    <p>Text under CC BY-ND 4.0; forms, schemas and conformance vectors under a permissive licence. Where this page and the standard disagree, the standard governs.</p>
+    <p>The standard’s text under CC BY-ND 4.0; forms, schemas and conformance vectors under the MIT licence. Where this page and the standard disagree, the standard governs.</p>
   </div>
 </div>
 

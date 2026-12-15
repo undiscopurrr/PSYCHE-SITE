@@ -142,23 +142,24 @@
   <section>
     <div class="sec-label"><span>Six field groups</span><span>SQCD-1 Parts I–II</span></div>
     <ul class="list">
-      <li><b class="lead">A · Contract Standard.</b> The clause, its metric and named function, its window, exclusions, thresholds, Grade Class and every field's verifiability tier sit under one digest filed before the window opens.</li>
-      <li><b class="lead">B · Measurements.</b> Each series names its channel, samples, measured subject, instrument, clock source, aggregation and layer.</li>
+      <li><b class="lead">A · Contract Standard.</b> The clause, its metric and named function, its window, exclusions, thresholds, Grade Class (a named set of specification values that makes two compute hours one kind) and every field's verifiability tier sit under one digest filed before the window opens.</li>
+      <li><b class="lead">B · Measurements.</b> Each series names its channel, samples, measured subject, instrument, clock source, aggregation and layer, one of the eight strata at which delivery can fail.</li>
       <li><b class="lead">C · Missing Intervals.</b> A party declares an interval it did not observe in a signed statement, with its cause, attribution, scope and materiality, and C5 assigns the interval its value.</li>
       <li><b class="lead">D · Provenance.</b> Each filing names its filing party, key and source class, records the independence of trust roots, and carries a signature over the filed set.</li>
-      <li><b class="lead">E · Temporal Binding.</b> Each filing carries its signing time as claimed and an inclusion proof against a published log head.</li>
-      <li><b class="lead">F · Claim and Decision.</b> The record holds the delivery claim, the signed decision of the counterparty or its delegate under a grant, and the authority it was signed under, and the decision alone produces accepted.</li>
+      <li><b class="lead">E · Temporal Binding.</b> Each filing carries its signing time as claimed and an inclusion proof against a published log head (the signed hash of a log, published so a third party can check that an entry sits in it).</li>
+      <li><b class="lead">F · Claim and Decision.</b> The record holds the delivery claim, the signed decision of the counterparty or its delegate under a grant, and the authority it was signed under, and the decision alone produces <b>accepted</b>.</li>
     </ul>
   </section>
 
   <section>
     <div class="sec-label"><span>Completeness</span><span>§4.6</span></div>
     <blockquote class="quote"><p>Give the record to someone who was absent and holds no account on either side. If the Period Figure, the shortfall and the amount owed all come out, and each traces to a named field, the record is complete; where a Divergence is carried to decision under Annex 2.7, each candidate figure and the amount it would owe come out, each with its basis.</p></blockquote>
+    <p>Under SQCD-1 §3, the Period Figure is the single quantity produced for the window by applying the declared function to the filed samples, and a Divergence is the difference between the two parties' Period Figures.</p>
   </section>
 
   <section>
     <div class="sec-label"><span>Adoption</span><span>§0</span></div>
-    <p>A contract adopts SQCD-1 by naming its version and the digest of its text: <q>This Agreement incorporates SQCD-1, Version 1.2, identified by the digest published with it, as issued by PSYCHE, and no later version.</q></p>
+    <p>A contract adopts SQCD-1 by naming its version and the digest published with it: <q>This Agreement incorporates SQCD-1, Version 1.2, identified by the digest published with it, as issued by PSYCHE, and no later version.</q></p>
     <p>The text is published under CC BY-ND 4.0, so anyone may copy it, redistribute it and attach it to an agreement in full, unaltered and attributed.</p>
     <p>The Filing Plan form, the record schemas and the conformance vectors are under the MIT licence, so an implementer may lift them into code.</p>
     <p>Terms that decide who pays when the record is silent are commercial terms, and the parties fix them before the window, most of them by selecting a form from SQCD-1's Annex 2 and supplying its parameters.</p>

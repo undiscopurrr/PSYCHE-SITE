@@ -225,7 +225,7 @@
   <div class="pagehead">
     <p class="kicker">PSYCHE Net · How one delivery settles</p>
     <h1>One Case, <span class="it">every party.</span></h1>
-    <p class="lede">Contracted compute is GPU capacity rented under a contract that runs for years and pays by the month. Each month the money turns on three facts: what was delivered, whether it met the terms, and whether the buyer accepted it. Today those facts sit in two companies' emails, PDFs and dashboards, and the lender, the insurer and the auditor take them on the parties' word. PSYCHE keeps them as one record per delivery window, called a Case, which both parties sign into and anyone holding it can recompute.</p>
+    <p class="lede">Contracted compute is GPU capacity rented under a contract that runs for years and pays by the month. Each month the money turns on three facts: what was delivered, whether it met the terms, and whether the buyer accepted it. Today those facts sit in two companies' emails, PDFs and dashboards, and the lender, the insurer and the auditor read them second-hand. PSYCHE keeps them as one record per delivery window, called a Case, which both parties sign into and anyone holding it can recompute.</p>
   </div>
 
   <section>
@@ -237,22 +237,22 @@
       </svg>
       <ul class="netlist" id="netlist"></ul>
       <div class="legend">
-        <div><h3>In the middle</h3><p>One Case per delivery window. It holds the terms both parties signed; the Proof of Reality Capsule (PoR Capsule), the sealed evidence the claim is judged on; the result of Sigma, PSYCHE's verification engine; the buyer's decision; and the dates after which nothing changes.</p></div>
-        <div><h3>The two parties</h3><p>The provider delivers and claims. The buyer decides. Each signs its own filings; neither can edit the other's.</p></div>
+        <div><h3>In the middle</h3><p>Each Case holds the terms both parties signed; the Proof of Reality Capsule (PoR Capsule), the sealed evidence the claim is judged on; the result of Sigma, PSYCHE's verification engine; the buyer's decision; and the dates after which nothing changes.</p></div>
+        <div><h3>The two parties</h3><p>The provider delivers and files the claim, and the buyer decides on it. Each signs its own filings, which the other cannot edit.</p></div>
         <div><h3>Everyone else</h3><p>Reads the Case by a grant one of the parties issued, or feeds it signed data. No reader needs to trust PSYCHE: the Case recomputes from its own contents.</p></div>
       </div>
     </div>
   </section>
 
   <section>
-    <div class="sec-label"><span>The Case, stop by stop</span><span>Seven stops · <a href="sqcd-1.html">the dates, on the SQCD-1 page</a></span></div>
+    <div class="sec-label"><span>The Case, stop by stop</span><span>Seven stops · <a href="sqcd-1.html">their dates on the SQCD-1 page</a></span></div>
     <div class="flow" id="flow"></div>
     <div class="rail" id="rail"></div>
   </section>
 
   <section>
     <div class="sec-label"><span>Your party</span><span>What you do today, and with PSYCHE</span></div>
-    <p>Pick the party you work for. Each panel lists the job as it runs today, the one or two steps that stay with you, and what the Case takes over.</p>
+    <p>Pick the party you work for. Each panel lists the job as it runs today, the steps that stay with you, and what the Case takes over.</p>
     <div class="pick" id="pick" role="tablist" aria-label="Parties"></div>
     <div class="panel" id="panel"></div>
   </section>
@@ -261,15 +261,15 @@
     <div class="sec-label"><span>What never changes</span><span>Four rules, on every Case</span></div>
     <div class="never">
       <p>Sigma's result goes to the buyer, and only the buyer's signed decision, or its delegate's under a grant, produces <b>accepted</b>.</p>
-      <p>Silence produces <b>expired</b>, under a form both parties chose before the window opened. No amount of silence produces acceptance.</p>
-      <p>PSYCHE holds no one's money. A payment instruction exists only on <b>accepted</b>, or on an expiry form that states what is owed.</p>
+      <p>Silence produces <b>expired</b>, under a form both parties chose before the window opened. No amount of silence produces acceptance in the Case. Where a contract deems silence to be acceptance, the contract's rule still decides, and the Case records the time the deadline passed. <a href="does-silence-count-as-acceptance.html">Does silence count as acceptance?</a></p>
+      <p>PSYCHE holds no one's money. A payment instruction exists only on <b>accepted</b>, or on an expiry form that states the amount owed.</p>
       <p>The Case holds delivery measurements and signatures. It holds no model, no code and no business data of either party.</p>
     </div>
   </section>
 
   <section>
     <div class="sec-label"><span>Where this is written down</span><span>Standard · Paper · Research</span></div>
-    <p><b>SQCD-1</b> is the open standard for the record a Case holds: the fields, the clock and the completeness test. <b>Signed in Advance</b> is the paper that proves the rules above hold against a host nobody trusts. The two <b>research</b> pages read public documents against the same fields: ten AI compute contracts filed with the SEC, and the AWS us-east-1 outage of October 2025.</p>
+    <p><b>SQCD-1</b> is the open standard for the record a Case holds: its fields, its clock and its completeness test. <b>Signed in Advance</b> is the paper that proves the rules above hold against a host nobody trusts. Two of the <b>research</b> pages read public documents against the same fields: ten AI compute contracts filed with the SEC, and the AWS us-east-1 outage of October 2025.</p>
     <div class="row-cta">
       <a class="ghost" href="sqcd-1.html">SQCD-1</a>
       <a class="ghost" href="paper.html">Signed in Advance</a>
@@ -293,13 +293,13 @@
 (function(){
 var NS="http://www.w3.org/2000/svg";
 var STOPS=[
- {d:"1 · Before the window",t:"Terms signed",p:"Both parties sign what is measured, the function that turns samples into a figure, the threshold, the credit table, the length of the review window, and what silence will cost. A digest fixes the text; nothing in it changes after this.",w:["Provider","Buyer"],c:"#C9A877"},
- {d:"2 · After the window",t:"Measurements filed",p:"Each party files its own measurements under its own signature; evidence providers feed signed data. An interval with no data is declared, with its reason. Where the two sides differ, the divergence is computed and filed as a fact of its own.",w:["Provider","Buyer","Evidence providers"],c:"#6FD9EA"},
- {d:"3",t:"The claim",p:"The provider files its delivery claim: the units, the window and the standard. PSYCHE seals the evidence behind it, every signed filing and every declared gap, into one PoR Capsule. Once sealed, the Capsule never changes, and anyone holding it can replay it. The claim carries no verdict.",w:["Provider"],c:"#E6B76A"},
- {d:"4",t:"The result",p:"Sigma, PSYCHE's verification engine, evaluates the PoR Capsule against the signed terms and returns one of four results: claim supported, claim not supported, requires review, evidence fault. An independent verifier can rerun Sigma on the same Capsule and sign whether its result matches. The result goes to the buyer for decision.",w:["Sigma","Independent verifier"],c:"#B7EA5E"},
+ {d:"1 · Before the window",t:"Terms signed",p:"Both parties sign what is measured, the function that turns samples into a figure, the threshold, the credit table, the length of the review window, and what silence will cost. A digest fixes the text.",w:["Provider","Buyer"],c:"#C9A877"},
+ {d:"2 · After the window",t:"Measurements filed",p:"Each party files and signs its own measurements; evidence providers feed signed data. An interval with no data is declared, with its reason. Where the two sides differ, the divergence is computed and filed as a fact of its own.",w:["Provider","Buyer","Evidence providers"],c:"#6FD9EA"},
+ {d:"3",t:"The claim",p:"The provider files its delivery claim: the units, the window and the standard. PSYCHE seals the evidence behind it, every signed filing and every declared gap, into one PoR Capsule. Once sealed, the Capsule never changes. The claim carries no verdict.",w:["Provider"],c:"#E6B76A"},
+ {d:"4",t:"The result",p:"Sigma evaluates the PoR Capsule against the signed terms and returns one of four results: claim supported, claim not supported, requires review, evidence fault. An independent verifier can rerun Sigma on the same Capsule and sign whether its result matches. The result goes to the buyer for decision.",w:["Sigma","Independent verifier"],c:"#B7EA5E"},
  {d:"5 · Inside the review window",t:"The decision",p:"The buyer, or a delegate inside a grant the buyer issued, accepts, rejects or disputes. If the review window closes with no decision, the Case expires under the form both signed: nothing owed, the invoice stands, the remedy stands, or a stated amount.",w:["Buyer"],c:"#7FD6C8"},
- {d:"6 · On accepted",t:"Money",p:"A payment instruction exists only once the Case is accepted, or expired under a form that states what is owed. Credits follow the signed table. A dispute holds the payment until it resolves.",w:["Payables","Buyer"],c:"#FFD166"},
- {d:"7",t:"Final",p:"Corrections close first, then the quantity is final, then the money. The Case is sealed, and anyone who holds it, by grant, recomputes the same final state.",w:["Lender","Insurer","Auditor","Rating agency"],c:"#C8A8FF"}
+ {d:"6 · On accepted or expired",t:"Money",p:"A payment instruction exists only once the Case is accepted, or expired under a form that states the amount owed. Credits follow the signed table. A dispute holds the payment until it resolves.",w:["Payables","Buyer"],c:"#FFD166"},
+ {d:"7",t:"Final",p:"Corrections close first, then the quantity is final, then the money. The Case is sealed.",w:["Lender","Insurer","Auditor","Rating agency"],c:"#C8A8FF"}
 ];
 var CORE=[
  {id:"provider",name:"Compute provider",verb:"delivers, files, claims",stops:[0,1,2,3,4,5],c:"#E6B76A"},
@@ -307,7 +307,7 @@ var CORE=[
 ];
 var READ=[
  {id:"lender",name:"Lender",verb:"reads by grant",stops:[4,5,6],c:"#8FB4FF"},
- {id:"insurer",name:"Insurer",verb:"reads the sealed Case",stops:[1,6],c:"#F29CC8"},
+ {id:"insurer",name:"Insurer",verb:"reads the sealed Capsule",stops:[1,6],c:"#F29CC8"},
  {id:"broker",name:"Broker",verb:"routes the claim",stops:[6],c:"#F4A66B"},
  {id:"rating",name:"Rating agency",verb:"reads by grant",stops:[6],c:"#C8A8FF"},
  {id:"exchange",name:"Exchange",verb:"cites the standard",stops:[0,6],c:"#9FE07A"},
@@ -322,24 +322,24 @@ var READ=[
 ];
 var P={
  provider:{who:"GPU clouds and AI data-centre operators, such as Boost Run, IREN, Nebius and CoreWeave.",
-  today:["Lawyers negotiate acceptance criteria, service levels and credit tables clause by clause, spread across the master agreement, order forms and exhibits","Run the acceptance tests, get the hardware vendor's validation report, send it to the customer as a PDF","Send the ready-for-test notice and chase an answer inside the window (seven business days in Cohere's contract)","Rejected: read the letter, fix within the cure period (twenty business days in Cohere's contract), re-test, send the notice again","Compute availability and credits each month, invoice, and reconcile by email when the customer disagrees","For every loan draw, sign an officer's certificate and get a consultant's certificate; once a year, ask the customer for an acknowledgement letter","After an outage, assemble the evidence for the insurer and wait months"],
-  you:["Sign the terms with your customer before the window opens","If rejected, fix the hardware; the Case names the failed item"],
+  today:["Lawyers negotiate acceptance criteria, service levels and credit tables clause by clause, spread across the master agreement, order forms and exhibits","Run the acceptance tests, get the hardware vendor's validation report, send it to the customer as a PDF","Send the ready-for-test notice and chase an answer inside the window","Rejected: read the letter, fix within the cure period (twenty business days in Cohere's contract filed with the SEC), re-test, send the notice again","Compute availability and credits each month, invoice, and reconcile by email when the customer disagrees","For every loan draw, sign an officer's certificate and get a consultant's certificate; once a year, ask the customer for an acknowledgement letter","After an outage, assemble the evidence for the insurer and wait months"],
+  you:["Sign the terms with your customer before the window opens","If rejected, fix the hardware"],
   auto:["Drafts the terms from the contract for both sides to sign","Takes in test results and monitoring data, each entry signed and time-stamped","Sends the notices, runs the clocks and the reminders; one customer signature is acceptance","On a rejection, names the failed item and its data, and reruns the same checks after the fix","Computes the monthly figure and any credit, straight onto the invoice","Gives your lender read access by your grant, and generates the draw attachments","Keeps the outage record signed and sealed for the claim"],
-  gone:["Chasing acceptance","Monthly reconciliation","Draw paperwork","Claim evidence"]},
+  gone:["Chasing acceptance","Monthly reconciliation","Draw paperwork","Assembling claim evidence"]},
  buyer:{who:"AI labs and enterprises, such as Cohere and Thinking Machines Lab, and Microsoft when it buys.",
-  today:["The acceptance window is a few days (seven business days in Cohere's contract), so you rush your own tests","A rejection must list in writing each failed criterion and the test behind it; anything left out is waived","Say nothing and the window closes as acceptance","Track service levels yourself each month; a credit needs your own logs, filed before the deadline","Your supplier's lender asks for an acknowledgement letter; legal reviews and signs it"],
-  you:["Sign the terms before the window opens","Sign once to accept or reject"],
-  auto:["Gathers the test results into the Case, ready when the window opens","Lists the failed items and their evidence if you reject","Reminds you before the deadline; what silence costs was signed before work began","Computes credits from the signed table, with nothing to claim","Shows the lender, from the Case, what the acknowledgement letter would state; you countersign the Case once a period"],
+  today:["The acceptance window is a few days (seven business days in Cohere's contract filed with the SEC), so you rush your own tests","In that contract, a rejection must list in writing each failed criterion and the test behind it; anything left out is waived","Say nothing, and when the acceptance window closes you have accepted","Track service levels yourself each month; a credit needs your own logs, filed before the deadline","Your supplier's lender asks for an acknowledgement letter; legal reviews and signs it"],
+  you:["Sign the terms before the delivery window opens","Sign once to accept or reject","Countersign the Case once a period"],
+  auto:["Gathers the test results into the Case, ready when the acceptance window opens","Lists the failed items and their evidence if you reject","Reminds you before the deadline; what silence costs was signed before work began","Computes credits from the signed table, with nothing to claim","Shows the lender, from the Case, what the acknowledgement letter would state"],
   gone:["Racing the window","Writing rejections","Claiming credits","Reviewing each letter"]},
  lender:{who:"Banks and private credit funds lending against GPU contracts.",
   today:["Diligence: read the contracts and hire a technical adviser","Each draw: review the borrower's own officer's certificate and a data-hall consultant's certificate","Periodically: read compliance certificates and borrowing-base reports","Once a year: ask the customer for an acknowledgement letter","A rejection or a termination notice reaches you through the borrower"],
   you:["Accept the borrower's grant and open a read-only seat","Read one screen and make the credit decision"],
-  auto:["Shows every facility in the portfolio on one screen","Records which tranche was accepted, when, by whom, and under what authority","Lists the Case's facts under each draw condition and generates the draw attachments","Keeps credits, disputes and finality dates live, with an alert the day something changes","Exports one package for the credit committee and the rating agency"],
+  auto:["Shows every facility in the portfolio on one screen","Records the tranche accepted, the time, the signer and the authority","Lists the Case's facts under each draw condition and generates the draw attachments","Keeps credits, disputes and finality dates live, with an alert the day something changes","Exports one package for the credit committee and the rating agency"],
   gone:["The borrower's word","Manual checks per draw","Annual letters","News through the borrower"]},
  insurer:{who:"Carriers of cyber, downtime and parametric cover.",
-  today:["After a claim, investigate and collect material from both sides","Traditional cyber policies carry waiting periods of eight to twelve hours, and claims take months or years","Parametric cover needs your own probes, which measure the probe and not the figure in the customer's contract","Pricing rests on outside models: for the same AWS outage, two firms' loss estimates ran from $38 million to $650 million"],
+  today:["After a claim, investigate and collect material from both sides","Traditional cyber policies carry waiting periods of eight to twelve hours, and claims take months or years","Parametric cover needs your own probes, which measure the probe and not the figure in the customer's contract","Pricing rests on outside models: for the October 2025 us-east-1 outage, CyberCube estimated losses of $38 million to $581 million, and Parametrix $500 million to $650 million for US companies"],
   you:["Read the sealed PoR Capsule","Approve or deny"],
-  auto:["Holds outage windows, scope and who filed the data in a signed, sealed Case","Sends the PoR Capsule into claim review","Where the policy fixed its parametric terms before the window, computes the payout from the Case: the intervals below the threshold, the intervals with no data, and the amount up to the limit; you still decide","Pools Cases across facilities for pricing"],
+  auto:["Holds outage windows, scope and who filed the data in the sealed PoR Capsule","Sends the PoR Capsule into claim review","Where the policy fixed its parametric terms before the window, computes the payout from the Case: intervals below the threshold, intervals with no data, and the amount up to the limit; you still decide","Pools Cases across facilities for pricing"],
   gone:["Claim investigation","Waiting for documents","Pricing on guesses"]},
  broker:{who:"The intermediaries who place cover and handle claims.",
   today:["Piece together outage evidence for the client's claim","Explain to both sides who owes what under the contract","Chase a stuck claim back and forth"],
@@ -359,7 +359,7 @@ var P={
  payables:{who:"Accounts-payable teams and payment agents.",
   today:["Wait for an email from the business saying it can be paid","Discover a dispute after paying, then claw back or offset","Adjust credits and refunds by hand, one by one"],
   you:["Release the payment from the Case, or place a hold"],
-  auto:["Moves an invoice to payment only once the Case is accepted, or expired under a form that states what is owed","Holds a payment while a dispute is open","Computes credits and refunds from the signed table"],
+  auto:["Moves an invoice to payment only once the Case is accepted, or expired under a form that states the amount owed","Holds a payment while a dispute is open","Computes credits and refunds from the signed table"],
   gone:["Paying on an email","Clawbacks","Manual adjustments"]},
  evidence:{who:"Monitoring vendors, hardware validation reports, third-party probe networks.",
   today:["Hand data to the customer and never learn whether or how it was used","Export the same data again in every customer's format","Unsigned data may not count when a dispute comes"],
@@ -387,15 +387,15 @@ var P={
   auto:["Listed contracts can require Cases kept to the standard","An examiner recomputes any Case on request"],
   gone:["Invisible delivery","No common method"]},
  lawyer:{who:"Those who handle delivery disputes.",
-  today:["Rebuild what happened from two companies' emails and logs, over weeks or longer","Two sets of numbers, two explanations"],
-  you:["Decide the one narrow question, amounts already computed"],
+  today:["Rebuild what happened from two companies' emails and logs, over weeks or longer","Each side brings its own numbers and its own explanation"],
+  you:["Decide the one narrow question"],
   auto:["Keeps the terms, the PoR Capsule, Sigma's result and every signature in one Case","Narrows the disagreement to one question with both amounts worked out"],
   gone:["Reconstructing events","Competing stories"]},
  standards:{who:"Keepers of the standard, the rule templates and the formula registry.",
-  today:["Every contract defines 'available' and its arithmetic for itself","The same word means different things in two contracts"],
+  today:["Every contract defines 'available' and its arithmetic for itself"],
   you:["Maintain the template and formula versions"],
   auto:["Publishes rule templates and formulas (the SQCD-1 registry) under version numbers","Every party cites the same version, so a word keeps one meaning"],
-  gone:["A definition per contract","One word, two meanings"]}
+  gone:["A definition per contract"]}
 };
 var ALL=CORE.concat(READ);
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
@@ -574,7 +574,7 @@ function drawFlow(){
                 :{provider:[40,100,250,96],evidence:[40,240,250,78],payables:[40,362,250,78],buyer:[720,100,250,96],verifier:[720,240,250,78],readers:[720,362,250,120],kase:[330,40,350,480]};
   var L=portrait?{provider:["M376 68 L336 68","1 2 3"],buyer:["M376 136 L336 136","1 2 5"],evidence:["M376 204 L336 204","2"],verifier:["M376 272 L336 272","4"],payables:["M376 340 L336 340","6"],readers:["M376 430 L336 430","7"]}
                 :{provider:["M290 148 L330 148","1 2 3"],buyer:["M720 148 L680 148","1 2 5"],evidence:["M290 279 L330 210","2"],verifier:["M720 279 L680 316","4"],payables:["M330 380 L290 401","6"],readers:["M680 440 L720 422","7"]};
-  var cap=el("text",{"class":"caption",x:portrait?24:40,y:portrait?22:30},"ONE CASE · ONE WINDOW");svg.appendChild(cap);
+  var cap=el("text",{"class":"caption",x:portrait?24:40,y:portrait?22:30},"ONE CASE · SEVEN STOPS");svg.appendChild(cap);
   var ty=portrait?24:32,sy=portrait?44:54;
   function box(id,idx,title,sub,color){var b=B[id],g=el("g",{"class":"fb","data-id":id});
     g.appendChild(el("rect",{"class":"bx"+(id==="kase"?" kase":""),x:b[0],y:b[1],width:b[2],height:b[3]}));
@@ -645,7 +645,7 @@ function drawFlow(){
     pb.setAttribute("width",phase>=2?Math.round((rx-vx)*.5):0);bb.setAttribute("width",phase>=2?Math.round((rx-vx)*.4):0);
     readTimers.forEach(clearTimeout);readTimers=[];
     rds.forEach(function(d,i){if(phase===7)readTimers.push(setTimeout(function(){d.classList.add("on")},300+i*420));else d.classList.remove("on")});
-    cap.textContent=phase?("ONE CASE · "+phase+" OF 7 · "+STOPS[phase-1].t.toUpperCase()):"ONE CASE · ONE WINDOW";
+    cap.textContent=phase?("ONE CASE · "+phase+" OF 7 · "+STOPS[phase-1].t.toUpperCase()):"ONE CASE · SEVEN STOPS";
     var i=phase-1;
     if(phase)[].forEach.call(document.querySelectorAll("#rail .stop"),function(e){var on=+e.getAttribute("data-i")===i;e.classList.toggle("now",on);if(on)e.removeAttribute("aria-hidden");else e.setAttribute("aria-hidden","true")});
   }
