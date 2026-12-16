@@ -203,7 +203,7 @@
     var a = acceptedAt(state.upto), last = state.upto === notices.length - 1;
     numEl.textContent = num(a * per);
     add(numEl, el('span', 'of', ' of ' + num(total)));
-    capEl.textContent = 'GPUs accepted · ' + (last ? 'as of ' + day(acc.as_of) : 'after the notice of ' + day(notices[state.upto].at));
+    capEl.textContent = 'GPUs accepted · ' + (last ? 'as of ' + day(acc.as_of) : 'after notice ' + notices[state.upto].n.notice_id + ' of ' + day(notices[state.upto].at));
     var match = recordNames.filter(function (n) { return manifest[n] === current(n).sha; }).length;
     var rep = recordNames.reduce(function (s, n) { return s + current(n).reproduced; }, 0);
     statsEl.textContent = '';
@@ -360,7 +360,7 @@
         }
         if (res.divergence && res.divergence.material) {
           add(t.out, row('Difference between the two sides', null, res.divergence.widest_subject_intervals + ' intervals · this sample allows ' +
-            res.divergence.threshold_intervals + ' · held for review'));
+            res.divergence.threshold_intervals + ' · requires-review'));
         }
         if (res.ceiling && res.ceiling.within === false) {
           add(t.out, row('Share of the test with no reading', null, res.fractions.unresolved.pct + '% · this sample allows ' + res.ceiling.parameter_pct + '%'));

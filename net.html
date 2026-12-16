@@ -252,7 +252,7 @@
 
   <section>
     <div class="sec-label"><span>Your party</span><span>What you do today, and with PSYCHE</span></div>
-    <p>Pick the party you work for. Each panel lists the job as it runs today, the steps that stay with you, and what the Case takes over.</p>
+    <p>Pick the party you work for. Each panel lists the job as it runs today, the steps that stay with you, and what PSYCHE takes over.</p>
     <div class="pick" id="pick" role="tablist" aria-label="Parties"></div>
     <div class="panel" id="panel"></div>
   </section>
@@ -321,23 +321,23 @@ var READ=[
  {id:"standards",name:"Standards body",verb:"versions the templates",stops:[0],c:"#8FD8A2"}
 ];
 var P={
- provider:{who:"GPU clouds and AI data-centre operators, such as Boost Run, IREN, Nebius and CoreWeave.",
+ provider:{who:"GPU clouds and AI data-centre operators.",
   today:["Lawyers negotiate acceptance criteria, service levels and credit tables clause by clause, spread across the master agreement, order forms and exhibits","Run the acceptance tests, get the hardware vendor's validation report, send it to the customer as a PDF","Send the ready-for-test notice and chase an answer inside the window","Rejected: read the letter, fix within the cure period (twenty business days in Cohere's contract filed with the SEC), re-test, send the notice again","Compute availability and credits each month, invoice, and reconcile by email when the customer disagrees","For every loan draw, sign an officer's certificate and get a consultant's certificate; once a year, ask the customer for an acknowledgement letter","After an outage, assemble the evidence for the insurer and wait months"],
   you:["Sign the terms with your customer before the window opens","If rejected, fix the hardware"],
   auto:["Drafts the terms from the contract for both sides to sign","Takes in test results and monitoring data, each entry signed and time-stamped","Sends the notices, runs the clocks and the reminders; one customer signature is acceptance","On a rejection, names the failed item and its data, and reruns the same checks after the fix","Computes the monthly figure and any credit, straight onto the invoice","Gives your lender read access by your grant, and generates the draw attachments","Keeps the outage record signed and sealed for the claim"],
   gone:["Chasing acceptance","Monthly reconciliation","Draw paperwork","Assembling claim evidence"]},
- buyer:{who:"AI labs and enterprises, such as Cohere and Thinking Machines Lab, and Microsoft when it buys.",
+ buyer:{who:"AI labs and enterprises.",
   today:["The acceptance window is a few days (seven business days in Cohere's contract filed with the SEC), so you rush your own tests","In that contract, a rejection must list in writing each failed criterion and the test behind it; anything left out is waived","Say nothing, and when the acceptance window closes you have accepted","Track service levels yourself each month; a credit needs your own logs, filed before the deadline","Your supplier's lender asks for an acknowledgement letter; legal reviews and signs it"],
   you:["Sign the terms before the delivery window opens","Sign once to accept or reject","Countersign the Case once a period"],
   auto:["Gathers the test results into the Case, ready when the acceptance window opens","Lists the failed items and their evidence if you reject","Reminds you before the deadline; what silence costs was signed before work began","Computes credits from the signed table, with nothing to claim","Shows the lender, from the Case, what the acknowledgement letter would state"],
   gone:["Racing the window","Writing rejections","Claiming credits","Reviewing each letter"]},
  lender:{who:"Banks and private credit funds lending against GPU contracts.",
   today:["Diligence: read the contracts and hire a technical adviser","Each draw: review the borrower's own officer's certificate and a data-hall consultant's certificate","Periodically: read compliance certificates and borrowing-base reports","Once a year: ask the customer for an acknowledgement letter","A rejection or a termination notice reaches you through the borrower"],
-  you:["Accept the borrower's grant and open a read-only seat","Read one screen and make the credit decision"],
+  you:["Accept the borrower's grant and open a read-only seat","Read the Case and decide the draw"],
   auto:["Shows every facility in the portfolio on one screen","Records the tranche accepted, the time, the signer and the authority","Lists the Case's facts under each draw condition and generates the draw attachments","Keeps credits, disputes and finality dates live, with an alert the day something changes","Exports one package for the credit committee and the rating agency"],
   gone:["The borrower's word","Manual checks per draw","Annual letters","News through the borrower"]},
  insurer:{who:"Carriers of cyber, downtime and parametric cover.",
-  today:["After a claim, investigate and collect material from both sides","Traditional cyber policies carry waiting periods of eight to twelve hours, and claims take months or years","Parametric cover needs your own probes, which measure the probe and not the figure in the customer's contract","Pricing rests on outside models: for the October 2025 us-east-1 outage, CyberCube estimated losses of $38 million to $581 million, and Parametrix $500 million to $650 million for US companies"],
+  today:["After a claim, investigate and collect material from both sides","Parametric cover needs your own probes, which measure the probe and not the figure in the customer's contract","Pricing rests on outside models: for the October 2025 us-east-1 outage, CyberCube estimated losses of $38 million to $581 million, and Parametrix $500 million to $650 million for US companies"],
   you:["Read the sealed PoR Capsule","Approve or deny"],
   auto:["Holds outage windows, scope and who filed the data in the sealed PoR Capsule","Sends the PoR Capsule into claim review","Where the policy fixed its parametric terms before the window, computes the payout from the Case: intervals below the threshold, intervals with no data, and the amount up to the limit; you still decide","Pools Cases across facilities for pricing"],
   gone:["Claim investigation","Waiting for documents","Pricing on guesses"]},
@@ -364,12 +364,12 @@ var P={
  evidence:{who:"Monitoring vendors, hardware validation reports, third-party probe networks.",
   today:["Hand data to the customer and never learn whether or how it was used","Export the same data again in every customer's format","Unsigned data may not count when a dispute comes"],
   you:["Connect once, in the standard format"],
-  auto:["Signs each filing so every Case that uses it can cite it","Carries source and signature, so the data counts as evidence","Records a declared reason for any interval with no data"],
+  auto:["Cites your signed filing in every Case that uses it","Carries source and signature, so the data counts as evidence","Records a declared reason for any interval with no data"],
   gone:["Repeated exports","Data nobody accepts","Losing track"]},
  reference:{who:"Publishers of price indices, reference rates and status pages.",
   today:["The index gets quoted but rarely enters the settlement itself","Which version and which moment was used is unclear afterwards"],
   you:["Publish reference data in the standard format"],
-  auto:["Enters it in the Case as an external reference fact: market price, reference rate, external status","Signs which version and which moment was cited"],
+  auto:["Enters it in the Case as an external reference fact: market price, reference rate, external status","Records each reference value's capture time and checks it against the contract's freshness rule"],
   gone:["Untraceable citations","Staying outside settlement"]},
  verifier:{who:"Second checkers, technical advisers, engineering consultancies.",
   today:["Receive a pile of files from each side, sort them, then analyse","Issue an opinion that others can only believe or not"],
@@ -379,13 +379,13 @@ var P={
  auditor:{who:"Audit firms and internal audit.",
   today:["Sample invoices, emails and rejection letters at year end","Ask, case by case, who approved what and on what basis","Decide the revenue month from pieced-together evidence"],
   you:["Sample and recompute"],
-  auto:["Keeps, behind every revenue line, who accepted, when, and under which terms, on a log nobody can rewrite","Matches acceptance dates and amounts to revenue recognition"],
+  auto:["Keeps, behind every revenue line, who accepted, when, and under which terms, on a log where any rewrite shows","Matches acceptance dates and amounts to revenue recognition"],
   gone:["Digging through email","Chasing approvers","Pieced-together evidence"]},
  regulator:{who:"Such as the US Commodity Futures Trading Commission (CFTC).",
-  today:["Cannot see how delivery in compute trades is confirmed","Most public comments on compute derivatives ask for independent audit before listing, with no common method"],
+  today:["Cannot see how delivery in compute trades is confirmed"],
   you:["Cite one public standard"],
-  auto:["Listed contracts can require Cases kept to the standard","An examiner recomputes any Case on request"],
-  gone:["Invisible delivery","No common method"]},
+  auto:["Listed contracts can require Cases kept to the standard","An examiner recomputes any Case a party discloses to it, from the export pack alone"],
+  gone:["Invisible delivery"]},
  lawyer:{who:"Those who handle delivery disputes.",
   today:["Rebuild what happened from two companies' emails and logs, over weeks or longer","Each side brings its own numbers and its own explanation"],
   you:["Decide the one narrow question"],
@@ -676,7 +676,7 @@ function show(id){
    '<div class="head"><h3>'+esc(n.name)+'</h3><span>'+esc(d.who)+'</span></div>'+
    '<div class="cols"><div class="col today"><h4>Today, step by step</h4><ol>'+li(d.today)+'</ol></div>'+
    '<div class="col you"><h4>With PSYCHE, you</h4><ol>'+li(d.you)+'</ol></div>'+
-   '<div class="col auto"><h4>The Case</h4><ol>'+li(d.auto)+'</ol></div></div>'+
+   '<div class="col auto"><h4>PSYCHE</h4><ol>'+li(d.auto)+'</ol></div></div>'+
    '<div class="gone"><b>No more</b>'+d.gone.map(function(x){return "<span>"+esc(x)+"</span>"}).join("")+'</div>';
   [].forEach.call(document.querySelectorAll("#pick button"),function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-id")===id))});
   document.getElementById("panel").style.setProperty("--c",n.c);
