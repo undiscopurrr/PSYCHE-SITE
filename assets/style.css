@@ -526,15 +526,21 @@ body.intel .i-copy p{color:var(--ivory-dim)}
 .i-act .i-copy h2{font-size:clamp(36px,4.6vw,68px);line-height:1;margin:0}
 .i-act .i-copy .kicker{font-size:12px;line-height:1.3;color:#c4a8ff;margin:0 0 22px;max-width:none}
 .i-act .i-copy p:not(.kicker){margin:26px 0 0;max-width:31rem}
-.i-act .clip video{box-shadow:none;background:#000;object-fit:cover}
+.i-act .clip .frame{position:relative;overflow:hidden}
+.i-act .clip .frame img,.i-act .clip .frame video{display:block;width:100%;height:100%;object-fit:cover}
+/* the finished picture is there from the start; the recording rises over it once it can play */
+.i-act .clip .frame video{position:absolute;inset:0;box-shadow:none;background:none;opacity:0;transition:opacity .9s ease}
+.i-act .clip .frame video.rolling{opacity:1}
+.i-act .clip .side{display:none}
 .i-act .clip figcaption{font:11.5px/1.65 var(--mono);color:var(--ivory-mute);letter-spacing:.02em;max-width:34rem}
 .i-look{position:relative;display:flex;align-items:center;min-height:min(820px,62vw)}
 .i-look .i-copy{position:relative;z-index:1;width:min(33%,410px)}
 .i-look .clip{position:absolute;top:50%;right:calc((100vw - min(100vw,1360px))/-2);width:min(84vw,1290px);transform:translateY(-50%)}
-.i-look .clip video{width:100%;aspect-ratio:1440/900;height:auto;-webkit-mask-image:linear-gradient(to right,transparent 4%,#000 34%),linear-gradient(to bottom,transparent 0,#000 12%,#000 84%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 4%,#000 34%),linear-gradient(to bottom,transparent 0,#000 12%,#000 84%,transparent 100%);mask-composite:intersect}
+.i-look .clip .frame{width:100%;aspect-ratio:1440/900;height:auto;-webkit-mask-image:linear-gradient(to right,transparent 4%,#000 34%),linear-gradient(to bottom,transparent 0,#000 12%,#000 84%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 4%,#000 34%),linear-gradient(to bottom,transparent 0,#000 12%,#000 84%,transparent 100%);mask-composite:intersect}
 .i-look .clip figcaption{position:absolute;right:32px;top:100%;width:min(34rem,44%);margin:14px 0 0}
 .i-look+.i-wide{margin-top:clamp(150px,14vw,210px)}
-.i-wide .clip video{aspect-ratio:1400/716;height:auto;object-position:0 0;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 7%,#000 92%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 9%,#000 84%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 7%,#000 92%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 9%,#000 84%,transparent 100%);mask-composite:intersect}
+.i-wide .clip .frame img,.i-wide .clip .frame video{object-position:0 0}
+.i-wide .clip .frame{aspect-ratio:1400/716;height:auto;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 7%,#000 92%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 9%,#000 84%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 7%,#000 92%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 9%,#000 84%,transparent 100%);mask-composite:intersect}
 .i-wide .i-copy{display:grid;grid-template-columns:minmax(0,4.6fr) minmax(0,7.4fr);column-gap:var(--gap);margin-bottom:clamp(30px,4vw,58px);align-items:end}
 .i-wide .i-copy .kicker{grid-column:1/-1}
 .i-wide .clip figcaption{margin:26px 0 0 calc((100% - var(--gap))*.3833 + var(--gap))}
@@ -547,7 +553,11 @@ body.intel .i-copy p{color:var(--ivory-dim)}
   .i-look .i-copy{width:auto}
   .i-end{padding-left:32px}
   .i-look .clip{position:static;width:auto;transform:none;margin:36px -18px 0}
-  .i-look .clip video{aspect-ratio:5/4;object-fit:cover;object-position:24% 0;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 10%,#000 84%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 10%,#000 84%,transparent 100%)}
+  .i-look .clip{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);align-items:center}
+  .i-look .clip .side{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 4%,#000 96%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 4%,#000 96%,transparent 100%);mask-composite:intersect}
+  .i-look .clip figcaption{grid-column:1/-1}
+  .i-look .clip .frame img,.i-look .clip .frame video{object-position:24% 0}
+  .i-look .clip .frame{aspect-ratio:5/4;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 10%,#000 84%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 10%,#000 84%,transparent 100%)}
   .i-look .clip figcaption{position:static;width:auto;margin-top:12px;padding:0 18px}
   .i-look+.i-wide{margin-top:96px}
   .i-wide .i-copy{margin-bottom:30px}
@@ -571,3 +581,9 @@ body.intel .i-copy p{color:var(--ivory-dim)}
 /* without WebGL the two letters stand as they are */
 .m-scene .m-glyph{width:1em;height:1em;color:transparent!important;background:#e0eaf3;-webkit-mask:url(sigma.png) center/contain no-repeat;mask:url(sigma.png) center/contain no-repeat}
 #enigma .m-glyph{background:#2a1a46;-webkit-mask-image:url(enigma.png);mask-image:url(enigma.png)}
+@media (max-width:640px){
+  .i-look .clip{display:block}
+  .i-look .clip .side{display:none}
+  .i-look .clip .frame{aspect-ratio:1440/900}
+  .i-look .clip .frame img,.i-look .clip .frame video{object-position:0 0}
+}

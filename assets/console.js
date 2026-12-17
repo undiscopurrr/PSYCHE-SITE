@@ -55,7 +55,7 @@
         }
       });
     }, { threshold: 0.35 });
-    clips.forEach(function (c) { io.observe(c); });
+    clips.forEach(function (c) { c.addEventListener("playing", function () { c.classList.add("rolling"); }); io.observe(c); });
   }
 
   /* PSYCHE-0: UTC clock */

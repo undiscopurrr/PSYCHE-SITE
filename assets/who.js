@@ -10,7 +10,7 @@
   if (!cv) return;
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var small = Math.min(window.innerWidth, window.innerHeight) < 620;
-  var N = small ? 70000 : 190000, GRID = 72, GATHER = 2.4, LAND = 2.15, GROW = 1.4, BUD = [0.9, 4.1], GLOW = 0.9, SHINE = 2.3, HOLD = 0.6;   /* seconds: the points find their places; by LAND they are in them and the petals show; from bud to flower in one movement under both */
+  var N = small ? 70000 : 190000, GRID = 72, GATHER = 6.2, LAND = 5.0, GROW = 1.4, BUD = [2.3, 7.0], GLOW = 0.9, SHINE = 2.3, HOLD = 0.6;   /* seconds: the points find their places; by LAND they are in them and the petals show; from bud to flower in one movement under both */
   var CX = 0.497, CY = 0.480, RAD = 408;   /* the flower's heart and reach, in its own photograph */
   var name = document.getElementById("who-name"), made = document.getElementById("who-made"), held_ = made && made.querySelector(".made-in");
 
