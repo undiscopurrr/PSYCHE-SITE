@@ -20,10 +20,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;1,6..96,400;1,6..96,500;1,6..96,700&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261026c">
+<link rel="stylesheet" href="assets/style.css?v=20261216v">
 <style>
 #presence{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;display:block;background:#000;z-index:0;opacity:0;transition:opacity 1.2s}
 #presence.on{opacity:1}
+#first{--u:64lvh;position:fixed;inset:0;height:100vh;height:100lvh;z-index:0;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.3) 6%,#000 60%);mask-image:linear-gradient(to top,rgba(0,0,0,.3) 6%,#000 60%)}
+#first img{position:absolute;left:50%;top:40%;width:calc(var(--u)*2.604);max-width:none;height:auto;transform:translate(-50%,-50%);opacity:0;transition:opacity 1.1s}
+#first img.in{opacity:1}
+@media (max-width:759px){#first{--u:min(84vw,42lvh)}}
 #presence.photo{background-position:0 0,0 0,center 12%;background-size:auto,auto,auto 122svh;background-repeat:no-repeat;transition:none}
 .she,footer.site{position:relative;z-index:1}
 .name{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 16px 5.5vh;text-align:center}
@@ -144,6 +148,7 @@
   </nav>
 </div></header>
 
+<div id="first" aria-hidden="true"><img src="assets/who-first.webp?v=20261216a" width="1080" height="1080" alt="" fetchpriority="high"></div>
 <canvas id="presence" data-flower="assets/who-flower.webp?v=20261214a" data-form="assets/who-form.webp?v=20261215b" data-fold="assets/who-fold.webp?v=20261215b" data-heart="assets/who-heart.webp?v=20261215b" aria-hidden="true"></canvas>
 <main class="she" aria-labelledby="founder-name">
   <div class="name" id="who-name">
@@ -180,8 +185,8 @@
   <a href="questions.html">Questions</a>
   <span>psyche-0.com</span>
 </div></div></footer>
-<script src="assets/console.js?v=20261026a"></script>
-<script src="assets/who.js?v=20261215a"></script>
+<script src="assets/console.js?v=20261216v"></script>
+<script src="assets/who.js?v=20261216a"></script>
 <script src="assets/anemone.js?v=20261117a" defer></script>
 </body>
 </html>

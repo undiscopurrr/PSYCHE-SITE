@@ -22,13 +22,28 @@
     document.querySelectorAll(".her, .seat, .seats .textlink").forEach(function (d) { seat.observe(d); });
   }
 
+  /* on a slow line a still of this same flower holds the place until the living one is ready */
+  var first = document.getElementById("first");
+  function follow() { var w = want(); first.style.opacity = w[0] * (1 - w[1]); }
+  if (first) {
+    follow(); window.addEventListener("scroll", follow, { passive: true });
+    setTimeout(function () {
+      if (!first) return; var f = first.firstElementChild, show = function () { f.className = "in"; };
+      if (f.complete && f.naturalWidth) show(); else f.onload = show;
+    }, 1200);
+  }
+  function release(after) {
+    if (!first) return; var f = first; first = null; window.removeEventListener("scroll", follow);
+    setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); }, after);
+  }
+
   var gl = cv.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "high-performance" });
   var img = new Image(), formImg = new Image(), foldImg = new Image(), heartImg = new Image();
   img.src = cv.getAttribute("data-flower");
   var lost = false;
   /* no WebGL 2, or the graphics process went away: the flower's own photograph stands in */
   function photograph() {
-    if (lost) return; lost = true;
+    if (lost) return; lost = true; release(0);
     var d = document.createElement("div"); d.id = "presence"; d.className = "photo on"; d.setAttribute("aria-hidden", "true");
     d.style.backgroundImage = "linear-gradient(to bottom,rgba(0,0,0,0) 22%,#000 78%),linear-gradient(100deg,rgba(0,0,0,0) 38%,rgba(0,0,0,.86) 82%),url('" + img.src + "')";
     cv.parentNode.replaceChild(d, cv);
@@ -282,12 +297,16 @@
 
   function start() {
     build();
+    /* if the still has been seen, the living flower goes on from that same moment; if not, the points gather as ever */
+    var shown = first && first.firstElementChild && +getComputedStyle(first.firstElementChild).opacity > 0.02;
+    if (shown) { var w0 = want(); dim = w0[0]; leave = w0[1]; near = w0[2]; }
+    release(shown ? 1400 : 0);
     cv.classList.add("on");
     if (reduced) {
       var still = function () { W = 0; draw(6, 1, 9); };
       still(); window.addEventListener("resize", still); window.addEventListener("scroll", function () { draw(6, 1, 9); }, { passive: true }); return;
     }
-    var t0 = null, last = 0, clock = 0, slow = 0, seen = 0, held = false;
+    var t0 = null, last = 0, clock = shown ? 6 : 0, slow = 0, seen = 0, held = false;
     (function frame(ms) {
       if (held || lost) return;
       if (ms !== undefined) {

@@ -196,7 +196,9 @@
      Four unlike signals overlap in two pairs, and the people about them are drawn into two
      discs that pass through each other under gravity: two masses on a parabola, everyone
      else a test particle moved by both (velocity Verlet, worked out on the graphics card).
-     The first overlap is always between others. Of the later ones, one in three falls where
+     Whoever comes in meets one at once, between others. The next meeting comes to where you
+     stand, and parts. The second overlap, for those who stay, is yours; nobody is told when.
+     After that they are rare. Of the later ones, one in three falls where
      you are: one body stays with you, the other comes out of the depth and goes back into it. */
   var PAIR = small ? 60000 : 170000, M2 = 0.9, EPS = 0.06, HS = 0.0125;
   function progTF(vs, names) {
@@ -245,28 +247,34 @@
   }
   function mul(m, p) { return [m[0] * p[0] + m[3] * p[1] + m[6] * p[2], m[1] * p[0] + m[4] * p[1] + m[7] * p[2], m[2] * p[0] + m[5] * p[1] + m[8] * p[2]]; }
   function back(m, p) { return [m[0] * p[0] + m[1] * p[1] + m[2] * p[2], m[3] * p[0] + m[4] * p[1] + m[5] * p[2], m[6] * p[0] + m[7] * p[1] + m[8] * p[2]]; }
-  function pairStart() {   /* two discs on their way to each other, two units of time before they are nearest */
+  var dust = null;
+  function pairSet() {   /* two discs on their way to each other, two units of time before they are nearest */
     var rp = 0.45, M = 1 + M2, t0 = -2, w = 3 * t0 * Math.sqrt(M / (2 * rp * rp * rp)), y = -Math.cbrt(-w / 2 + Math.sqrt(w * w / 4 + 1)), D = y - 1 / y, nu = 2 * Math.atan(D), r = rp * (1 + D * D), h = Math.sqrt(2 * M * rp);
     var R = [r * Math.cos(nu), r * Math.sin(nu), 0], V = [-M / h * Math.sin(nu), M / h * (1 + Math.cos(nu)), 0], f = function (v, k) { return [v[0] * k, v[1] * k, v[2] * k]; };
-    pair = { t: t0, c1: f(R, -M2 / M), c2: f(R, 1 / M), u1: f(V, -M2 / M), u2: f(V, 1 / M), flip: 0 };
-    if (!pairB) {
-      var X = new Float32Array(PAIR * 6), A = new Float32Array(PAIR * 7), i, j, s, a, v, p, q, z, vz, tilt = [[0.7, 2.2], [-0.5, 0.3]], C = [pair.c1, pair.c2], U = [pair.u1, pair.u2], ms = [1, M2];
-      for (i = 0; i < PAIR; i++) {
-        j = i & 1; s = Math.min(-0.19 * Math.log((1 - rnd()) * (1 - rnd())), 1.25 + 0.1 * rnd()); a = rnd() * 6.2831853; v = Math.sqrt(ms[j] * s * s / Math.pow(s * s + EPS * EPS, 1.5)); z = gauss() * 0.012 * (0.4 + s); vz = gauss() * 0.01;
-        var ci = Math.cos(tilt[j][0]), si = Math.sin(tilt[j][0]), cn = Math.cos(tilt[j][1]), sn = Math.sin(tilt[j][1]), lay = function (P) { var y1 = P[1] * ci - P[2] * si, z1 = P[1] * si + P[2] * ci; return [P[0] * cn - y1 * sn, P[0] * sn + y1 * cn, z1]; };
-        p = lay([s * Math.cos(a), s * Math.sin(a), z]); q = lay([-v * Math.sin(a), v * Math.cos(a), vz]);
-        for (var k = 0; k < 3; k++) { X[i * 6 + k] = p[k] + C[j][k]; X[i * 6 + 3 + k] = q[k] + U[j][k]; }
-        a = rnd() * 6.2831853; v = 0.62 * Math.sqrt(-Math.log(1 - rnd()));
-        A.set([s, j, (0.35 + 1.3 * rnd()) * (rnd() < 0.01 ? 5 : 1), rnd(), v * Math.cos(a), v * Math.sin(a), rnd()], i * 7);
-      }
-      pairB = { X: X, v: [], b: [], s: gl.createBuffer() }; gl.bindBuffer(gl.ARRAY_BUFFER, pairB.s); gl.bufferData(gl.ARRAY_BUFFER, X.byteLength, gl.DYNAMIC_COPY); var sb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, sb); gl.bufferData(gl.ARRAY_BUFFER, A, gl.STATIC_DRAW);
-      for (k = 0; k < 2; k++) {
-        pairB.v[k] = gl.createVertexArray(); pairB.b[k] = gl.createBuffer(); gl.bindVertexArray(pairB.v[k]); gl.bindBuffer(gl.ARRAY_BUFFER, pairB.b[k]); gl.bufferData(gl.ARRAY_BUFFER, X.byteLength, gl.DYNAMIC_COPY);
-        gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12);
-        gl.bindBuffer(gl.ARRAY_BUFFER, sb); gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 4, gl.FLOAT, false, 28, 0); gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 3, gl.FLOAT, false, 28, 16); gl.bindBuffer(gl.ARRAY_BUFFER, pairB.s); gl.enableVertexAttribArray(4); gl.vertexAttribPointer(4, 3, gl.FLOAT, false, 24, 0);
-      }
-      pairB.tf = gl.createTransformFeedback(); gl.bindVertexArray(empty);
+    return { t: t0, c1: f(R, -M2 / M), c2: f(R, 1 / M), u1: f(V, -M2 / M), u2: f(V, 1 / M), flip: 0 };
+  }
+  function pairMake(n) {   /* their stars, n at a time: most are ready before anyone comes near */
+    if (pairB) return; var o = pairSet();
+    if (!dust) dust = { X: new Float32Array(PAIR * 6), A: new Float32Array(PAIR * 7), n: 0 }; var X = dust.X, A = dust.A, i, j, end = Math.min(PAIR, dust.n + n), s, a, v, p, q, z, vz, tilt = [[0.7, 2.2], [-0.5, 0.3]], C = [o.c1, o.c2], U = [o.u1, o.u2], ms = [1, M2];
+    for (i = dust.n; i < end; i++) {
+      j = i & 1; s = Math.min(-0.19 * Math.log((1 - rnd()) * (1 - rnd())), 1.25 + 0.1 * rnd()); a = rnd() * 6.2831853; v = Math.sqrt(ms[j] * s * s / Math.pow(s * s + EPS * EPS, 1.5)); z = gauss() * 0.012 * (0.4 + s); vz = gauss() * 0.01;
+      var ci = Math.cos(tilt[j][0]), si = Math.sin(tilt[j][0]), cn = Math.cos(tilt[j][1]), sn = Math.sin(tilt[j][1]), lay = function (P) { var y1 = P[1] * ci - P[2] * si, z1 = P[1] * si + P[2] * ci; return [P[0] * cn - y1 * sn, P[0] * sn + y1 * cn, z1]; };
+      p = lay([s * Math.cos(a), s * Math.sin(a), z]); q = lay([-v * Math.sin(a), v * Math.cos(a), vz]);
+      for (var k = 0; k < 3; k++) { X[i * 6 + k] = p[k] + C[j][k]; X[i * 6 + 3 + k] = q[k] + U[j][k]; }
+      a = rnd() * 6.2831853; v = 0.62 * Math.sqrt(-Math.log(1 - rnd()));
+      A.set([s, j, (0.35 + 1.3 * rnd()) * (rnd() < 0.01 ? 5 : 1), rnd(), v * Math.cos(a), v * Math.sin(a), rnd()], i * 7);
     }
+    dust.n = end; if (end < PAIR) return;
+    pairB = { X: X, v: [], b: [], s: gl.createBuffer() }; gl.bindBuffer(gl.ARRAY_BUFFER, pairB.s); gl.bufferData(gl.ARRAY_BUFFER, X.byteLength, gl.DYNAMIC_COPY); var sb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, sb); gl.bufferData(gl.ARRAY_BUFFER, A, gl.STATIC_DRAW);
+    for (k = 0; k < 2; k++) {
+      pairB.v[k] = gl.createVertexArray(); pairB.b[k] = gl.createBuffer(); gl.bindVertexArray(pairB.v[k]); gl.bindBuffer(gl.ARRAY_BUFFER, pairB.b[k]); gl.bufferData(gl.ARRAY_BUFFER, X.byteLength, gl.DYNAMIC_COPY);
+      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12);
+      gl.bindBuffer(gl.ARRAY_BUFFER, sb); gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 4, gl.FLOAT, false, 28, 0); gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 3, gl.FLOAT, false, 28, 16); gl.bindBuffer(gl.ARRAY_BUFFER, pairB.s); gl.enableVertexAttribArray(4); gl.vertexAttribPointer(4, 3, gl.FLOAT, false, 24, 0);
+    }
+    pairB.tf = gl.createTransformFeedback(); gl.bindVertexArray(empty);
+  }
+  function pairStart() {
+    pair = pairSet(); pairMake(PAIR);
     gl.bindBuffer(gl.ARRAY_BUFFER, pairB.b[0]); gl.bufferSubData(gl.ARRAY_BUFFER, 0, pairB.X); gl.bindBuffer(gl.ARRAY_BUFFER, null);
   }
   function keep() { gl.bindBuffer(gl.COPY_READ_BUFFER, pairB.b[pair.flip]); gl.bindBuffer(gl.COPY_WRITE_BUFFER, pairB.s); gl.copyBufferSubData(gl.COPY_READ_BUFFER, gl.COPY_WRITE_BUFFER, 0, 0, pairB.X.byteLength); gl.bindBuffer(gl.COPY_READ_BUFFER, null); gl.bindBuffer(gl.COPY_WRITE_BUFFER, null); pair.kept = true; }   /* where each one stood as the lamp was lit */
@@ -305,12 +313,12 @@
   })();
   var fell = document.getElementById("fell");
 
-  var ls = 88172645;
+  var ls = 88172645; if (window.crypto && crypto.getRandomValues) ls = crypto.getRandomValues(new Int32Array(1))[0] || ls;   /* no two openings of the map are alike */
   function rl() { ls ^= ls << 13; ls ^= ls >>> 17; ls ^= ls << 5; return (ls >>> 0) / 4294967296; }
   function sm(x) { x = x < 0 ? 0 : x > 1 ? 1 : x; return x * x * (3 - 2 * x); }
   var TINT = [[1, .74, .34], [.62, .80, 1], [.50, .42, 1], [1, .56, .20], [1, .93, .82], [.34, .92, .86]];
   var UK = new Float32Array(WN * 4), UV = new Float32Array(WN * 4), US = new Float32Array(NS * 4), UC = new Float32Array(NS * 4), UR = new Float32Array(NS * 4), UF = new Float32Array(4), CAM = new Float32Array(9);
-  var sg = [], meet = null, light = null, life = 0, skyOn = false, skyLast = -99, nextMeet = 0, said = -99, saidAt = [0, 0, 0], force = 0, met = 0, seen = 0, youAt = [0, 0, 0], hush = 0, still = 0, inn = 99, glow = 0, bre = 0, all = 0, veil = 0, pop = 0, unitB = 1, shB = [0, 0], shP = [0, 0], MASK = null, ORI = [-1.58, 1.14, 0.24], mid = [0, 0], alone = 0, extX = 8.4, extY = 6, asp = 1, trav = 0, unitV = 1, dots_n = 0, boost = 0;
+  var sg = [], meet = null, light = null, life = 0, skyOn = false, skyLast = -99, nextMeet = 0, said = -99, saidAt = [0, 0, 0], force = 0, met = 0, given = 0, since = 0, tries = 0, youAt = [0, 0, 0], hush = 0, still = 0, inn = 99, glow = 0, bre = 0, all = 0, veil = 0, pop = 0, unitB = 1, shB = [0, 0], shP = [0, 0], MASK = null, ORI = [-1.58, 1.14, 0.24], mid = [0, 0], alone = 0, extX = 8.4, extY = 6, asp = 1, trav = 0, unitV = 1, dots_n = 0, boost = 0;
   var FLOW0 = 260, YOU = small ? [0.16, -0.30] : [0.78, -0.36];
 
   function flowAt(T) {   /* the waves as they stand now */
@@ -388,21 +396,24 @@
     s.q = [h[0], h[1]]; s.dr = [(rl() - 0.5) * 0.030, (rl() - 0.5) * 0.030]; s.c = TINT[(rl() * 6) | 0]; s.mag = Math.min(1.5, 0.42 * Math.pow(1 - rl(), -0.6)); s.per = 1.5 + 2.1 * rl(); s.off = rl(); s.nb = 1 + ((rl() * 3) | 0);
     s.age = spread ? 9 : -wait; s.m = 0; s.out = -1; s.hist = []; s.p = carry(h[0], h[1], []).slice(0, 3); return s;
   }
-  function seedSky() { sg = []; meet = null; light = null; met = 0; seen = 0; boost = 0; way = null; UH.fill(0); bre = 0; inn = 99; UF[3] = -1; flowAt(life); for (var i = 0; i < NS; i++) sg.push(spawn({}, 0, true)); nextMeet = life + 1.2; }
+  function seedSky() { sg = []; meet = null; light = null; met = 0; since = 0; tries = 0; force = 0; boost = 0; way = null; UH.fill(0); bre = 0; inn = 99; UF[3] = -1; flowAt(life); for (var i = 0; i < NS; i++) sg.push(spawn({}, 0, true)); nextMeet = life + 1.2; }
   function begin() {   /* some unlike signals find themselves bound for one place */
     var h = crowded(small ? 0.5 : 0.62, 0.52, 0), k, s, a, d, P, got = [], n = rl() < 0.5 ? 3 : 4; if (!h) return false;
     P = carry(h[0], h[1], []);
-    var real = !!force || (met > 1 && rl() < 0.15), mine = real && (force ? force === 2 : seen > 0 && rl() < 1 / 3);   /* of the overlaps after the first, one in three falls on you */
+    if (!given && !force && fall > LINE - 0.10) return false;   /* the first one waits until there is someone to see it */
+    var real = !!force || !given || (given === 1 ? since > 1 && rl() < 0.05 + 0.10 * since : rl() < 0.07), mine = real && (force ? force === 2 : given === 1 || (given > 1 && rl() < 1 / 3));
+    var close = !real && given === 1 && !since && tries < 8;   /* the one after the first comes to you, and parts */
+    if (close) { h = [YOU[0], YOU[1]]; P = carry(h[0], h[1], []); }
     if (real) { if (!mine) h = crowded(small ? 0.16 : 0.20, 0.14, 0) || h; else h = [YOU[0], YOU[1]]; P = carry(h[0], h[1], []); }
     var order = sg.filter(function (x) { return x.age > 2 && x.out < 0; }).map(function (x) { d = Math.hypot(x.p[0] - P[0], x.p[1] - P[1]); return [Math.abs(d - (small ? 0.7 : 1.05)), x, Math.atan2(x.p[1] - P[1], x.p[0] - P[0]), d]; }).sort(function (x, y) { return x[0] - y[0]; });
     for (k = 0; k < order.length && got.length < n; k++) {
       s = order[k][1]; a = order[k][2]; if (order[k][3] < 0.32 || order[k][3] > 2.1) continue;
       if (got.every(function (g) { var w = Math.abs((a - g[1] + 9.42477796) % 6.2831853 - 3.14159265); return w > 0.8 && g[0].c !== s.c; })) got.push([s, a]);
     }
-    if (!real && got.length < 3) return false;
-    /* no one decides it and nothing announces it: about one meeting in seven is an overlap, and never the first ones */
-    force = 0; met++;
-    if (real) { got = []; [0, 1].forEach(function (side) { order.filter(function (x) { return (x[1].c[0] > x[1].c[2]) === (side === 0) && x[3] > 0.3 && x[3] < 2.6; }).slice(0, 2).forEach(function (x) { x[1].side = side; got.push([x[1], x[2]]); }); }); if (got.length < 4) { force = mine ? 2 : 1; met--; return false; } seen++; pairStart(); }
+    if (!real && got.length < 3) { if (close) tries++; return false; }
+    /* no one decides it and nothing announces it */
+    force = 0; met++; since++;
+    if (real) { got = []; [0, 1].forEach(function (side) { order.filter(function (x) { return (x[1].c[0] > x[1].c[2]) === (side === 0) && x[3] > 0.3 && x[3] < 2.6; }).slice(0, 2).forEach(function (x) { x[1].side = side; got.push([x[1], x[2]]); }); }); if (got.length < 4) { force = mine ? 2 : 1; met--; since--; return false; } pairStart(); }
     meet = { q: [h[0], h[1]], P: P.slice(0, 3), t: 0, T: real ? 7.6 : 5.0 + rl() * 1.6, real: real, mine: mine, m: got.map(function (g, j) { g[0].turn = (rl() < 0.5 ? -1 : 1) * (0.9 + 0.8 * rl()); g[0].lag = 0.9 * rl(); return g[0]; }), done: false };
     return true;
   }
@@ -446,7 +457,7 @@
       }
       s.hist.unshift(s.p[0], s.p[1], s.p[2], d); if (s.hist.length > HIST * 4) s.hist.length = HIST * 4;
     }
-    if (m && m.real && !m.done && m.t >= m.T + 1.0) { m.done = true; light = { P: P, t: 0 }; said = life + 1.9; m.m.forEach(function (x) { x.out = 0; x.quiet = false; }); }   /* gone; the light goes on */
+    if (m && m.real && !m.done && m.t >= m.T + 1.0) { m.done = true; if (fall < LINE) { given++; since = 0; tries = 0; } light = { P: P, t: 0 }; said = life + 1.9; m.m.forEach(function (x) { x.out = 0; x.quiet = false; }); }   /* gone; the light goes on */
     if (light) { light.t += d; if (light.t > 14) light = null; }
     if (m && m.t > m.T + (m.real ? 15 : 6.4)) { m.m.forEach(function (x) { x.m = 0; }); meet = null; way = null; nextMeet = life + (m.real ? 5 : 1.2) + 3.6 * rl(); }
   }
@@ -463,7 +474,7 @@
   function skyBuild(t, enter) {   /* one step of its life, and what is to be drawn of it */
     asp = W / H; trav = Math.min(1, Math.max(0, (fall - ZOOM) / (LINE - ZOOM)));
     extX = 2 * asp / near1() + 2.6; extY = 2 / near1() + 2.6;
-    place(life); if (!sg.length || t - skyLast > 8) seedSky(); skyLast = t; live(dt);
+    place(life); if (!sg.length || t - skyLast > 8) seedSky(); skyLast = t; pairMake(1500); live(dt);
     dots_n = 0; var i, j, k, s, a, r, b, u, e, h, n, L, k1 = Math.max(0.72, Math.min(1.15, Math.min(W, H) / 860)), o = [0, 0], fl;
     for (i = 0; i < NS; i++) {
       s = sg[i]; a = s.age < 0 ? 0 : 1 - Math.exp(-s.age / 0.5); if (s.age > 0 && s.age < 5) a *= 1 + 2.2 * Math.exp(-s.age / 0.5);
@@ -618,7 +629,7 @@
     shownHud = sm((fall - ZOOM - 0.02) / 0.06) * (1 - sm((fall - LINE + 0.12) / 0.07));
     if (descent) { descent.style.setProperty("--fall", fall.toFixed(4)); descent.style.setProperty("--hud", Math.max(1 - fall * 16, shownHud, 0).toFixed(3)); }
     if (f >= 1 && fall > ZOOM + 0.04) { sky(t, rise); return; }
-    skyOn = false;
+    skyOn = false; if (rise > 0.02) pairMake(1500);
     var coming = sm((fall - ZOOM + 0.11) / 0.12);
     px += (tx - px) * (1 - Math.exp(-dt * 1.8)); py += (ty - py) * (1 - Math.exp(-dt * 1.8));
     var elev = ELEV + py * 0.10 + 0.018 * Math.sin(t * 0.07), yaw = px * 0.22;

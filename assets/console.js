@@ -1,5 +1,5 @@
 /* psyche-0.com
-   Menu toggle, the star field on the Overview, the PSYCHE-0 map, its clock and
+   Menu toggle, the PSYCHE-0 map, its clock and
    terminal, and the Intelligence recordings that start when scrolled into view.
    Everything drawn on a canvas here is generated locally, on the reader's machine.
 */
@@ -20,6 +20,17 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
   }
 
+
+  /* the masthead withdraws while the reader goes down, and returns when they turn back */
+  var lastY = window.scrollY, turn = lastY;
+  window.addEventListener("scroll", function () {
+    var y = Math.max(0, window.scrollY);
+    if ((y > lastY) !== (lastY > turn)) turn = lastY;
+    if (y < 120) document.body.classList.remove("away");
+    else if (y - turn > 24) { document.body.classList.add("away"); document.querySelectorAll('.drop-btn[aria-expanded="true"]').forEach(function (b) { b.click(); }); }
+    else if (turn - y > 24) document.body.classList.remove("away");
+    lastY = y;
+  }, { passive: true });
 
   /* Research dropdown */
   document.querySelectorAll(".drop-btn").forEach(function (b) {
@@ -82,41 +93,6 @@
     }, { threshold: 0.12 });
     tio.observe(term);
   }
-
-  /* star field */
-  function stars(canvas, count, speed) {
-    if (!canvas) return;
-    var ctx = canvas.getContext("2d");
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var w, h, pts;
-    function resize() {
-      w = canvas.clientWidth; h = canvas.clientHeight;
-      canvas.width = w * dpr; canvas.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      pts = Array.from({ length: count }, function () {
-        return { x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.4 + 0.2,
-                 a: Math.random() * 0.6 + 0.15, vx: (Math.random() - 0.5) * speed, vy: (Math.random() - 0.5) * speed };
-      });
-    }
-    resize();
-    window.addEventListener("resize", resize);
-    function tick() {
-      ctx.clearRect(0, 0, w, h);
-      for (var i = 0; i < pts.length; i++) {
-        var p = pts[i];
-        if (!reduced) {
-          p.x += p.vx; p.y += p.vy;
-          if (p.x < 0) p.x = w; if (p.x > w) p.x = 0;
-          if (p.y < 0) p.y = h; if (p.y > h) p.y = 0;
-        }
-        ctx.fillStyle = "rgba(240,240,250," + p.a + ")";
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
-      }
-      if (!reduced) requestAnimationFrame(tick);
-    }
-    tick();
-  }
-  stars(document.getElementById("field"), 160, 0.12);
 
   /* PSYCHE-0 map */
   var map = document.getElementById("map");
