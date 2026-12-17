@@ -2,14 +2,15 @@
    The approved photograph gives the flower its outline, its heart and its colours.
    The petals are drawn at the reader's own resolution: the photograph's shading, a
    surface with fine veins, the pale bloom of velvet seen from the side and one band
-   of silk that slides with the light. On the last scene the points leave the flower
+   of silk that slides with the light. The points come first: when the last of them is in
+   its place the petals grow out of them. On the last scene the points leave the flower
    and take the Map's ring. Drawn on the reader's machine; nothing is sent. */
 (function () {
   var cv = document.getElementById("presence");
   if (!cv) return;
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var small = Math.min(window.innerWidth, window.innerHeight) < 620;
-  var N = small ? 70000 : 190000, GRID = 72;
+  var N = small ? 70000 : 190000, GRID = 72, GATHER = 2.4, LAND = 2.15, GROW = 1.4, BUD = [0.9, 4.1], GLOW = 0.9, SHINE = 2.3, HOLD = 0.6;   /* seconds: the points find their places; by LAND they are in them and the petals show; from bud to flower in one movement under both */
   var CX = 0.497, CY = 0.480, RAD = 408;   /* the flower's heart and reach, in its own photograph */
   var name = document.getElementById("who-name"), made = document.getElementById("who-made"), held_ = made && made.querySelector(".made-in");
 
@@ -22,30 +23,15 @@
     document.querySelectorAll(".her, .seat, .seats .textlink").forEach(function (d) { seat.observe(d); });
   }
 
-  /* on a slow line a still of this same flower holds the place until the living one is ready */
-  var first = document.getElementById("first");
-  function follow() { var w = want(); first.style.opacity = w[0] * (1 - w[1]); }
-  if (first) {
-    follow(); window.addEventListener("scroll", follow, { passive: true });
-    setTimeout(function () {
-      if (!first) return; var f = first.firstElementChild, show = function () { f.className = "in"; };
-      if (f.complete && f.naturalWidth) show(); else f.onload = show;
-    }, 1200);
-  }
-  function release(after) {
-    if (!first) return; var f = first; first = null; window.removeEventListener("scroll", follow);
-    setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); }, after);
-  }
-
   var gl = cv.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "high-performance" });
   var img = new Image(), formImg = new Image(), foldImg = new Image(), heartImg = new Image();
-  img.src = cv.getAttribute("data-flower");
+  img.src = cv.getAttribute("data-seed");   /* the same photograph, small: where the points belong and what colour they are */
   var lost = false;
   /* no WebGL 2, or the graphics process went away: the flower's own photograph stands in */
   function photograph() {
-    if (lost) return; lost = true; release(0);
+    if (lost) return; lost = true;
     var d = document.createElement("div"); d.id = "presence"; d.className = "photo on"; d.setAttribute("aria-hidden", "true");
-    d.style.backgroundImage = "linear-gradient(to bottom,rgba(0,0,0,0) 22%,#000 78%),linear-gradient(100deg,rgba(0,0,0,0) 38%,rgba(0,0,0,.86) 82%),url('" + img.src + "')";
+    d.style.backgroundImage = "linear-gradient(to bottom,rgba(0,0,0,0) 22%,#000 78%),linear-gradient(100deg,rgba(0,0,0,0) 38%,rgba(0,0,0,.86) 82%),url('" + cv.getAttribute("data-flower") + "')";
     cv.parentNode.replaceChild(d, cv);
     var fade = function () { d.style.opacity = Math.max(0.16, 1 - window.scrollY / window.innerHeight); };
     fade(); window.addEventListener("scroll", fade, { passive: true });
@@ -71,22 +57,20 @@
 
   /* the flower's form: a shallow cup that breathes, turned a little toward the reader */
   var form =
-    "uniform sampler2D photo; uniform float t,yaw,pitch; uniform vec2 scale,centre,light; uniform vec2 size;" +
+    "uniform sampler2D photo; uniform float t,yaw,pitch,bud; uniform vec2 scale,centre,light; uniform vec2 size;" +
     "vec3 form(vec2 uv,float lum){" +
     " vec2 q=vec2((uv.x-" + CX + ")*size.x,(" + CY + "-uv.y)*size.y)/" + RAD + ".;" +
     " float r=length(q), an=atan(q.y,q.x);" +
     " q*=1.+.013*sin(t*.42+an*3.)*smoothstep(.3,1.,r);" +
-    " float z=.34*r*r+.10*(lum-.35)+.03*sin(t*.35+an*2.)*r*r;" +
+    " q*=1.-bud*(.05+.07*r);" +   /* closed a little, like a cup, and opening */
+    " float z=.34*r*r+.10*(lum-.35)+.03*sin(t*.35+an*2.)*r*r+bud*.42*r*r;" +
     " vec3 p=vec3(q,z); float a=.05*sin(t*.06); p.xy=mat2(cos(a),sin(a),-sin(a),cos(a))*p.xy;" +
     " p=vec3(p.x*cos(yaw)+p.z*sin(yaw),p.y,p.z*cos(yaw)-p.x*sin(yaw));" +
     " p=vec3(p.x,p.y*cos(pitch)-p.z*sin(pitch),p.z*cos(pitch)+p.y*sin(pitch));" +
     " return p; }" +
     "float shine(vec3 p){ float d=dot(p.xy,light)+.25*p.z; return .035+1.0*pow(smoothstep(-.62,1.05,d),1.25); }";
 
-  var petals = prog(
-    "layout(location=0) in vec2 uv; " + form + " out vec2 w; out float lit;" +
-    "void main(){ vec4 c=textureLod(photo,uv,3.); vec3 p=form(uv,dot(c.rgb,vec3(.3,.5,.2))); w=uv; lit=shine(p);" +
-    " gl_Position=vec4(p.xy/(1.-.16*p.z)*scale+centre,0.,1.); }",
+  var petalFS =
     "in vec2 w; in float lit; out vec4 o; uniform sampler2D formT,foldT,heartT,noiseT; uniform vec2 size,light; uniform float body;" +
     "const float TAU=6.2831853, CX=" + CX + ", CY=" + CY + ", RAD=" + RAD + ".;" +
     "vec3 unfilm(vec3 y){ vec3 A=2.51-2.43*y, B=.03-.59*y; return (-B+sqrt(B*B+4.*A*.14*y))/(2.*A); }" +
@@ -99,6 +83,7 @@
     " float mpx=max(length(dFdx(pp)),length(dFdy(pp)));" +
     " vec3 F=texture(formT,w).rgb, G=texture(foldT,w).rgb;" +
     " float sb=F.b*2.-1., cb=G.r*2.-1., sdf=sign(sb)*sb*sb*40., inside=smoothstep(-.75*mpx,.75*mpx,sdf), cs=sign(cb)*cb*cb*48., occ=G.g, rs=(G.b*2.-1.)*48.;" +
+    " if(sdf<-41.){ o=vec4(0.,0.,0.,1.); return; }" +   /* beyond the last of the halo there is nothing to work out */
     " float arc=TAU*max(r,.05)*RAD/mpx, rimfade=smoothstep(0.,14.,sdf);" +
     " float wob=.0050*sin(TAU*(a1*2.+r*.70+.13))+.0030*sin(TAU*(a1*5.-r*1.10+.41))+.0015*sin(TAU*(a1*11.+r*1.9+.2));" +
     /* veins fan out from the foot of the petal, part and join; between them the nap of the cloth */
@@ -132,16 +117,24 @@
     " d=min(d*texture(heartT,(pp-vec2(CX,CY)*size)/340.+.5).rgb,vec3(.985));" +
     " vec2 e=vec2(dFdx(sdf),dFdy(sdf)); e=-e/max(length(e),1e-5); float out_=max(-sdf,0.);" +
     " vec3 halo=(vec3(1.,.10,.16)*exp(-out_/6.)*.30+vec3(1.,.30,.45)*exp(-out_/22.)*.08)*(.55+.45*dot(e,light))*K*smoothstep(40.,28.,out_);" +
-    " o=vec4((unfilm(pow(d,vec3(1.15)))*inside+halo*(1.-inside))*body,1.); }");
+    " o=vec4((unfilm(pow(d,vec3(1.15)))*inside+halo*(1.-inside))*body,1.); }";
+  var petals = prog(
+    "layout(location=0) in vec2 uv; " + form + " out vec2 w; out float lit;" +
+    "void main(){ vec4 c=textureLod(photo,uv,2.2); vec3 p=form(uv,dot(c.rgb,vec3(.3,.5,.2))); w=uv; lit=shine(p);" +
+    " gl_Position=vec4(p.xy/(1.-.16*p.z)*scale+centre,0.,1.); }", petalFS);
+  /* the same petals laid out flat: from here each point takes the colour and the light the flower will have at its place */
+  var spread = prog("layout(location=0) in vec2 uv; " + form + " out vec2 w; out float lit;" +
+    "void main(){ vec4 c=textureLod(photo,uv,2.2); vec3 p=form(uv,dot(c.rgb,vec3(.3,.5,.2))); w=uv; lit=shine(p);" +
+    " gl_Position=vec4(uv*2.-1.,0.,1.); }", petalFS);
 
   var points = prog(
     "layout(location=0) in vec2 uv; layout(location=1) in vec4 b; " + form +
-    "uniform float rise,leave,gain,dpr,ringR,phase; out vec3 col;" +
+    "uniform float rise,leave,gain,dpr,ringR,held,carry; uniform sampler2D skin; out vec3 col;" +
     "const float TAU=6.2831853;" +
     "void main(){" +
     " vec4 c=textureLod(photo,uv,0.); c.rgb/=max(c.a,.004); float lum=dot(c.rgb,vec3(.3,.5,.2)); vec3 p=form(uv,lum);" +
     " vec2 f=p.xy/(1.-.16*p.z);" +
-    " float k=clamp((rise*1.45-b.x*.45),0.,1.); k=k*k*(3.-2.*k);" +
+    " float k=pow(max(rise*1.45-b.x*.45,0.),1.5)*7.5; k=1.-(1.+k)*exp(-k);" +
     " float a0=b.y*TAU+(1.-k)*1.9, r0=.9+3.1*b.z; vec2 s=vec2(cos(a0),sin(a0)*.42)*r0;" +
     " vec2 q=mix(s,f,k);" +
     " float m=clamp(leave*1.5-b.x*.5,0.,1.); m=m*m*(3.-2.*m);" +
@@ -149,13 +142,14 @@
     " vec2 ring=vec2(cos(a1),sin(a1))*r1;" +
     " q=mix(q,ring,m); q*=1.+.35*sin(m*3.14159)*(b.w-.35);" +
     " vec3 cl=pow(c.rgb,vec3(1.9))*mix(1.6,shine(p)*1.25,k);" +
-    " cl=mix(vec3(.95,.72,.48)*.5,cl,k);" +
+    " vec3 own=textureLod(skin,uv,1.2).rgb; own=max(own,vec3(0.)); float hot=smoothstep(.25,.75,1.-max(own.g,own.b)/max(own.r,.001)); own.gb*=1.-vec2(.84,.55)*hot; own+=vec3(.010,.009,.020)*(1.-hot);" +   /* grain on grain is brighter than cloth: the red is kept from turning pink */
+    " cl=mix(vec3(.95,.72,.48)*.5,cl,k); own=mix(vec3(.30,.10,.07),own,k*k);" +
     " float beam=.35+.65*pow(.5-.5*cos(a1-2.5),1.6);" +
     " vec3 rc=mix(vec3(1.,.90,.78),vec3(1.,.14,.20),step(.80,b.w))*beam*.75;" +
     " cl=mix(cl,rc,m);" +
     " float tw=.72+.28*sin(t*(1.+b.z*1.7)+b.y*60.);" +
-    " col=cl*gain*tw*(.5+b.w);" +
-    " gl_Position=vec4(q*scale+centre,0.,1.); gl_PointSize=dpr*(1.0+.9*b.z); }",
+    " col=(cl*gain+own*carry)*tw*(.5+b.w);" +
+    " gl_Position=vec4(q*scale+centre,0.,1.); gl_PointSize=dpr*(1.0+.9*b.z)*(1.+1.05*held*k); }",
     "in vec3 col; out vec4 o; void main(){ vec2 d=gl_PointCoord-.5; o=vec4(col*smoothstep(.5,.06,length(d)),1.); }");
 
   var quadVS = "out vec2 uv; void main(){ vec2 p=vec2((gl_VertexID<<1)&2, gl_VertexID&2); uv=p; gl_Position=vec4(p*2.-1.,0.,1.); }";
@@ -196,19 +190,19 @@
   function bind(p, tgt) { gl.useProgram(p.p); gl.bindFramebuffer(gl.FRAMEBUFFER, tgt ? tgt.fb : null); gl.viewport(0, 0, tgt ? tgt.w : cv.width, tgt ? tgt.h : cv.height); }
   function tex(k, x, u) { gl.activeTexture(gl.TEXTURE0 + k); gl.bindTexture(gl.TEXTURE_2D, x); gl.uniform1i(u, k); }
 
-  var px = 0, py = 0, tx = 0, ty = 0, dim = 1, leave = 0, near = 0, photo, formT, foldT, heartT, noiseT, pointVAO, meshVAO, meshN, empty, iw, ih;
+  var px = 0, py = 0, tx = 0, ty = 0, dim = 1, leave = 0, near = 0, photo, formT, foldT, heartT, noiseT, skin, petal = 0, bud = 0, pointVAO, meshVAO, meshN, empty, iw, ih;
   window.addEventListener("pointermove", function (e) { tx = e.clientX / window.innerWidth - 0.5; ty = e.clientY / window.innerHeight - 0.5; }, { passive: true });
 
   function build() {
-    iw = img.naturalWidth; ih = img.naturalHeight;
-    var c = document.createElement("canvas"); c.width = iw; c.height = ih;
+    var sw = img.naturalWidth, sh = img.naturalHeight; iw = 902; ih = 836;   /* the flower is measured in its own photograph */
+    var c = document.createElement("canvas"); c.width = sw; c.height = sh;
     var x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(img, 0, 0);
-    var d = x.getImageData(0, 0, iw, ih).data;
+    var d = x.getImageData(0, 0, sw, sh).data;
     /* weighted by its own opacity, so that averages near the rim count the petal and not the void */
     var pm = new Uint8Array(d.length);
     for (var q = 0; q < d.length; q += 4) { var al = d[q + 3] / 255; pm[q] = d[q] * al + 0.5; pm[q + 1] = d[q + 1] * al + 0.5; pm[q + 2] = d[q + 2] * al + 0.5; pm[q + 3] = d[q + 3]; }
     photo = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, photo);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, iw, ih, 0, gl.RGBA, gl.UNSIGNED_BYTE, pm); gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, sw, sh, 0, gl.RGBA, gl.UNSIGNED_BYTE, pm); gl.generateMipmap(gl.TEXTURE_2D);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
 
@@ -231,9 +225,9 @@
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     var P = new Float32Array(N * 2), B = new Float32Array(N * 4), k = 0, guard = N * 60;
     while (k < N && guard--) {
-      var u = rnd(), v = rnd(), o = ((v * ih | 0) * iw + (u * iw | 0)) * 4;
+      var u = rnd(), v = rnd(), o = ((v * sh | 0) * sw + (u * sw | 0)) * 4;
       var l = (d[o] * 0.3 + d[o + 1] * 0.5 + d[o + 2] * 0.2) / 255;
-      if (d[o + 3] < 200 || rnd() > 0.22 + l) continue;
+      if (d[o + 3] < 200 || rnd() > 0.5 + Math.max(l, 0.34)) continue;   /* never thinner where the old photograph was dark: that left a black patch beside a petal's edge */
       P[k * 2] = u; P[k * 2 + 1] = v;
       B[k * 4] = rnd(); B[k * 4 + 1] = rnd(); B[k * 4 + 2] = rnd(); B[k * 4 + 3] = rnd(); k++;
     }
@@ -249,6 +243,12 @@
       M.push(a, b, e, b, a, f, e, b, e, f, a, f);
     }
     meshVAO = attach([[new Float32Array(M), 2]]); meshN = M.length / 2; empty = gl.createVertexArray();
+    var S = target(1024, 949), la = 2.15 + 0.42 * Math.sin(0.27), u = spread.u; skin = S.tex;
+    gl.useProgram(spread.p); gl.bindFramebuffer(gl.FRAMEBUFFER, S.fb); gl.viewport(0, 0, S.w, S.h); gl.disable(gl.BLEND); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+    tex(0, photo, u.photo); tex(1, formT, u.formT); tex(2, foldT, u.foldT); tex(3, noiseT, u.noiseT); tex(4, heartT, u.heartT);
+    gl.uniform1f(u.t, 3); gl.uniform1f(u.bud, 0); gl.uniform1f(u.yaw, 0.016); gl.uniform1f(u.pitch, -0.10); gl.uniform2f(u.light, Math.cos(la), Math.sin(la)); gl.uniform2f(u.size, iw, ih); gl.uniform1f(u.body, 1);
+    gl.bindVertexArray(meshVAO); gl.drawArrays(gl.TRIANGLES, 0, meshN); gl.bindVertexArray(null);
+    gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, skin); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
   }
 
   function want() {   /* what the scroll asks for: how bright, and how far into the ring */
@@ -271,16 +271,16 @@
     var yaw = px * 0.34 + 0.05 * Math.sin(t * 0.11), pitch = -0.10 + py * 0.22, la = 2.15 + 0.42 * Math.sin(t * 0.09) - px * 0.9;
     var lit = dim + (1 - dim) * leave, z = 1 + 0.7 * near * near, s = [2 * unit * z / W, 2 * unit * z / H], cy = 0.20 * (1 - leave) + w[3] * leave;
     var common = function (u) {
-      tex(0, photo, u.photo); gl.uniform1f(u.t, t); gl.uniform1f(u.yaw, yaw); gl.uniform1f(u.pitch, pitch);
+      tex(0, photo, u.photo); gl.uniform1f(u.t, t); gl.uniform1f(u.bud, bud); gl.uniform1f(u.yaw, yaw); gl.uniform1f(u.pitch, pitch);
       gl.uniform2f(u.scale, s[0], s[1]); gl.uniform2f(u.centre, 0, cy); gl.uniform2f(u.light, Math.cos(la), Math.sin(la)); gl.uniform2f(u.size, iw, ih);
     };
     bind(petals, T[0]); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
-    var body = Math.max(0, Math.min(1, (rise - 0.62) / 0.38)) * Math.max(0, 1 - leave * 2.6);
+    var body = petal * petal * (3 - 2 * petal) * Math.max(0, 1 - leave * 2.6), held = (1 - leave) * Math.pow(1 - petal * petal * (3 - 2 * petal), HOLD), land = Math.pow(Math.min(1, Math.max(0, (rise - 0.40) / 0.55)), 1.5);
     if (body > 0.001) { common(petals.u); tex(1, formT, petals.u.formT); tex(2, foldT, petals.u.foldT); tex(3, noiseT, petals.u.noiseT); tex(4, heartT, petals.u.heartT); gl.uniform1f(petals.u.body, body); gl.bindVertexArray(meshVAO); gl.drawArrays(gl.TRIANGLES, 0, meshN); }
     gl.useProgram(points.p); common(points.u);
     gl.uniform1f(points.u.rise, rise); gl.uniform1f(points.u.leave, leave); gl.uniform1f(points.u.dpr, dpr);
-    gl.uniform1f(points.u.ringR, H * 0.425 / (unit * z)); gl.uniform1f(points.u.gain, (small ? 0.60 : 0.46) * (hdr ? 1 : 0.7) * (1 - 0.94 * body));
+    gl.uniform1f(points.u.ringR, H * 0.425 / (unit * z)); gl.uniform1f(points.u.gain, (small ? 0.60 : 0.46) * (hdr ? 1 : 0.7) * (1 - 0.94 * body) * Math.pow(petal, 4)); gl.uniform1f(points.u.carry, held * (GLOW + SHINE * land) * Math.max(0.3, Math.min(2, unit * unit / 331776 * 190000 / N))); tex(5, skin, points.u.skin); gl.uniform1f(points.u.held, held);
     gl.bindVertexArray(pointVAO); gl.drawArrays(gl.POINTS, 0, N);
     gl.disable(gl.BLEND); gl.bindVertexArray(empty);
     var src = T[0];
@@ -291,36 +291,53 @@
     }
     bind(final, null);
     tex(0, T[0].tex, final.u.s0); tex(1, T[2].tex, final.u.s1); tex(2, T[4].tex, final.u.s2); tex(3, T[6].tex, final.u.s3);
-    gl.uniform2f(final.u.res, cv.width, cv.height); gl.uniform1f(final.u.t, t); gl.uniform1f(final.u.level, lit * Math.min(1, rise * 2.2)); gl.uniform1f(final.u.floor_, (1 - leave) * rise);
+    gl.uniform2f(final.u.res, cv.width, cv.height); gl.uniform1f(final.u.t, t); gl.uniform1f(final.u.level, lit * Math.min(1, t / 0.9)); gl.uniform1f(final.u.floor_, (1 - leave) * Math.min(1, rise));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
+  /* the whole opening as one curve of time: g seconds after the curtain */
+  function stage(g) {
+    var x = Math.min(1, Math.max(0, (g - BUD[0]) / (BUD[1] - BUD[0]))); petal = Math.min(1, Math.max(0, (g - LAND) / GROW));
+    bud = 1 - x * x * x * (x * (6 * x - 15) + 10); return Math.min(2, g / GATHER);
+  }
   function start() {
     build();
-    /* if the still has been seen, the living flower goes on from that same moment; if not, the points gather as ever */
-    var shown = first && first.firstElementChild && +getComputedStyle(first.firstElementChild).opacity > 0.02;
-    if (shown) { var w0 = want(); dim = w0[0]; leave = w0[1]; near = w0[2]; }
-    release(shown ? 1400 : 0);
-    cv.classList.add("on");
     if (reduced) {
-      var still = function () { W = 0; draw(6, 1, 9); };
-      still(); window.addEventListener("resize", still); window.addEventListener("scroll", function () { draw(6, 1, 9); }, { passive: true }); return;
+      cv.classList.add("on");
+      var still = function () { W = 0; draw(6, stage(99), 9); };
+      still(); window.addEventListener("resize", still); window.addEventListener("scroll", function () { draw(6, stage(99), 9); }, { passive: true }); return;
     }
-    var t0 = null, last = 0, clock = shown ? 6 : 0, slow = 0, seen = 0, held = false;
-    (function frame(ms) {
+    var t0 = null, last = 0, clock = 0, slow = 0, seen = 0, held = false;
+    /* everything is built, drawn once and compiled behind the dark; the curtain goes up when the machine runs evenly */
+    var calm = 0, before = 0, tries = 0;
+    (function ready(ms) {
+      if (held || lost) return;
+      if (ms !== undefined) {
+        if (tries < 2) draw(6 + tries * 0.1, stage(tries ? 99 : 2), 0.016);
+        else if (tries === 2) {   /* how long one whole flower takes here decides how many pixels it gets, before anyone sees it */
+          var b4 = new Uint8Array(4), c0, c1; gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, b4); c0 = performance.now(); for (var q4 = 0; q4 < 4; q4++) draw(6.2 + q4 * 0.1, stage(LAND + 0.15), 0.016); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, b4);
+          c1 = (performance.now() - c0) / 4; if (c1 > 5) { quality = Math.max(0.6, Math.sqrt(5 / c1)); W = 0; draw(6.6, stage(99), 0.016); }
+        }
+        calm = before && ms - before < 22 ? calm + 1 : 0; before = ms; tries++;
+      }
+      if (tries > 4 && calm >= 4 || tries > 40) { petal = 0; cv.classList.add("on"); frame(); return; }
+      requestAnimationFrame(ready);
+    })();
+    function frame(ms) {
       if (held || lost) return;
       if (ms !== undefined) {
         if (t0 === null) t0 = ms;
         var dt = last ? Math.min(0.1, (ms - last) / 1000) : 0.016; clock += Math.min(0.05, dt); seen++;
-        if (seen > 20 && quality > 0.55) { slow = dt > 0.025 ? slow + 1 : Math.max(0, slow - 1); if (slow > 24) { quality *= 0.8; slow = 0; seen = 0; W = 0; } }
-        last = ms; draw(clock, Math.min(1, clock / 5.2), dt);
+        if (seen > 20 && quality > 0.55) { slow = clock < 9 ? 0 : dt > 0.030 ? slow + 1 : Math.max(0, slow - 1); if (slow > 60) { quality *= 0.8; slow = 0; seen = 0; W = 0; } }
+        last = ms; draw(clock, stage(clock), dt);
       }
       requestAnimationFrame(frame);
-    })();
+    }
   }
   var waiting = 4, begun = false;
   [img, formImg, foldImg, heartImg].forEach(function (im) {
-    var ok = function () { if (--waiting === 0 && !begun) { begun = true; start(); } };
+    var one = function () { if (--waiting === 0 && !begun) { begun = true; start(); } };
+    var ok = function () { if (im.decode) im.decode().then(one, one); else one(); };
     if (im.complete && im.naturalWidth) ok(); else { im.onload = ok; im.onerror = photograph; }
   });
 })();

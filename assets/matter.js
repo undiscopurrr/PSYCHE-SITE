@@ -1,6 +1,6 @@
-/* One matter, one light. The large figures on the Overview, Missions and Intelligence
-   pages are the same grains of light as the Collective Map: there they are people, here
-   they are the ring seen from close by, the Earth, and two letters.
+/* One matter, one light. The large figures on Missions and Intelligence are the same
+   grains of light as the Collective Map: there they are people, here they are two letters
+   and the Earth.
    Drawn on the reader's machine; nothing is sent. */
 (function () {
   var all = [].slice.call(document.querySelectorAll("canvas.matter"));
@@ -19,37 +19,19 @@
     "float ease(float x){ x=clamp(x,0.,1.); return x*x*(3.-2.*x); }";
 
   var SCENE = {
-    /* the dark body of the Map, so near that only its edge is in sight: what falls toward it is bent along the edge */
-    ring: {
-      n: small ? 80000 : 220000,
-      vs: "layout(location=0) in vec4 a; layout(location=1) in vec4 b;" + COMMON +
-        "uniform float shadow;" +
-        "void main(){ float v=.010+.016*a.y, ph=fract(b.x+t*v), near=1.-ph, out_=pow(near,2.1);" +
-        " float r=shadow*(1.004+.0045*abs(a.z)*(1.+6.*near)+(.04+.80*pow(b.y,1.6))*out_);" +
-        " float th=view.y+a.x-1.15*log(1.+7.*ph)*(.75+.35*a.y)+.10*a.w*near+tilt.x*.06;" +
-        " float k=ease(rise*1.5-b.z*.5); r+=(1.-k)*.22*b.y;" +
-        " vec2 p=vec2(cos(th),sin(th))*r;" +
-        " float side=pow(.5+.5*cos(th-view.x),8.), d=(r/shadow-1.);" +
-        " float life=smoothstep(0.,.16,ph)*smoothstep(1.,.93,ph);" +
-        " vec3 c=mix(vec3(1.,.90,.76),vec3(.95,.62,.32),smoothstep(.006,.11,d)); c=mix(c,vec3(.48,.15,.09),smoothstep(.10,.46,d));" +
-        " float l=(.045+1.2*side)*(1./(1.+d*d*260.)*1.15+.16*exp(-d*3.4))*life*(.25+1.4*b.w*b.w);" +
-        " col=c*l*gain*k; gl_Position=vec4(p*scale+centre+tilt*vec2(-.010,.014),0.,1.); gl_PointSize=dpr*(1.0+1.1*b.w*b.w+.8*exp(-d*40.)); }",
-      make: function (n) { var A = new Float32Array(n * 4), arm = [0.0, 1.15, 2.5, 3.6, 4.9], w = [.34, .62, .80, .92, 1], i, u, j; for (i = 0; i < n; i++) { u = rnd(); for (j = 0; u > w[j]; j++); A[i * 4] = rnd() < 0.30 ? rnd() * 6.2831853 : arm[j] + gauss() * 0.26; A[i * 4 + 1] = rnd(); A[i * 4 + 2] = gauss(); A[i * 4 + 3] = gauss(); } return [A, dice(n)]; },
-      place: function (W, H) { var tall = H > W * 0.9, R = tall ? W * 1.28 : Math.max(H * 1.02, W * 0.60); return tall ? { unit: R / 0.43, x: 2 * (W * 0.20) / W - 1, y: 1 - 2 * (Math.min(128, H * 0.155) + R) / H } : { unit: R / 0.43, x: 2 * (W * 0.912 - R) / W - 1, y: 0.02 }; }, view: [0.50, 1.3, 0], viewTall: [1.12, 1.9, 0], shadow: 0.43, gain: 0.46, tone: [1, 0.88, 0.74]
-    },
     /* the Earth by its land alone, the light behind it */
     earth: {
       n: small ? 60000 : 170000,
       vs: "layout(location=0) in vec4 a; layout(location=1) in vec4 b;" + COMMON +
         "void main(){ float k=ease(rise*1.5-b.x*.5), an=-t*.020+view.z+tilt.x*.35, ca=cos(an), sa=sin(an); vec3 q=a.xyz*(1.+(1.-k)*(.25+.9*b.z)); q=vec3(q.x*ca+q.z*sa,q.y,q.z*ca-q.x*sa);" +
         " float el=view.x+tilt.y*.2, ce=cos(el), se=sin(el); vec3 v=vec3(q.x,q.y*ce-q.z*se,q.z*ce+q.y*se); float ro=view.y; v.xy=mat2(cos(ro),sin(ro),-sin(ro),cos(ro))*v.xy;" +
-        " vec3 L=normalize(vec3(.62,.70,-.34)); float d=dot(v,L), rim=pow(clamp(1.-abs(v.z),0.,1.),2.6), front=smoothstep(-.02,.10,v.z);" +
+        " vec3 L=normalize(vec3(.60,.66,.02)); float d=dot(v,L), rim=pow(clamp(1.-abs(v.z),0.,1.),2.6), front=smoothstep(-.02,.10,v.z);" +
         " float day=smoothstep(-.12,.85,d), tw=.72+.28*sin(t*(.6+1.4*b.z)+b.y*60.), one=step(.985,b.w);" +
         " vec3 c=mix(vec3(.36,.30,.86),vec3(.86,.80,1.),day); c=mix(c,vec3(1.,.97,.95),pow(day,3.)*.75);" +
         " float l=(.115+1.5*day*day+2.1*rim*smoothstep(-.45,.55,d))*(.35+1.2*b.y*b.y)*tw+one*(.9+1.6*(.5+.5*sin(t*(.35+.5*b.x)+b.y*40.)))*(.35+.65*day);" +
         " l*=mix(.0,1.,front)*k; l*=a.w>.5?1.:.22; if(one>.5) c=mix(c,b.z<.5?vec3(1.,.62,.86):vec3(1.),.75);" +
         " col=c*l*gain; gl_Position=l>0.?vec4(v.xy/(1.-.10*v.z)*scale+centre,0.,1.):vec4(9.); gl_PointSize=dpr*(1.05+.9*b.z+one*1.3); }",
-      data: "land", place: function (W, H) { var tall = H > W; return tall ? { unit: W * 0.98, x: 0.42, y: 1 - 2 * (104 + W * 0.98) / H } : { unit: Math.max(H * 0.66, W * 0.40), x: 0.30, y: 0.82 - 2 * Math.max(H * 0.66, W * 0.40) / H }; }, view: [0.42, -0.20, 1.2], shadow: 0, gain: 0.62, tone: [0.80, 0.72, 1]
+      data: "land", place: function (W, H) { var tall = H > W; return tall ? { unit: W * 0.70, x: 0.34, y: 1 - 2 * (92 + W * 0.70) / H } : { unit: Math.max(H * 0.57, W * 0.35), x: 0.345, y: 0.80 - 2 * Math.max(H * 0.57, W * 0.35) / H }; }, view: [0.42, -0.20, 1.2], shadow: 0, gain: 0.62, tone: [0.80, 0.72, 1]
     },
     /* a letter, as heavy as the grains it is made of; the light passes over it slowly */
     glyph: {
@@ -82,11 +64,9 @@
       go([A, dice(n)]);
     }; im.src = cv.getAttribute("data-land");
   }
-  function letter(cv, n, go) {   /* the letter in the page's own Bodoni; how near each grain stands to its edge is kept with it */
-    var ch = cv.getAttribute("data-letter"), done = false, run = function () {
-      if (done) return; done = true;
-      var S = 720, c = document.createElement("canvas"); c.width = c.height = S; var x = c.getContext("2d", { willReadFrequently: true }); x.font = "italic 500 " + S * 0.86 + "px 'Bodoni Moda','Didot','Bodoni MT',serif"; x.textAlign = "center"; x.textBaseline = "alphabetic"; x.fillStyle = "#fff";
-      var m = x.measureText(ch), top = m.actualBoundingBoxAscent, bot = m.actualBoundingBoxDescent, mid = (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2; x.fillText(ch, S / 2 - mid, S / 2 + (top - bot) / 2); x.lineWidth = 2.5; x.lineJoin = 'round'; x.strokeStyle = '#fff'; x.strokeText(ch, S / 2 - mid, S / 2 + (top - bot) / 2);
+  function letter(cv, n, go) {   /* the letter as it stands in Bodoni; how near each grain is to its edge is kept with it */
+    var im = new Image(); im.onload = function () {
+      var S = 720, c = document.createElement("canvas"); c.width = c.height = S; var x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0, S, S);
       var d = x.getImageData(0, 0, S, S).data, D = new Float32Array(S * S), i, j, k;
       for (i = 0; i < S * S; i++) D[i] = d[i * 4 + 3] > 127 ? 1e3 : 0;
       for (j = 1; j < S - 1; j++) for (i = 1; i < S - 1; i++) { k = j * S + i; if (D[k]) D[k] = Math.min(D[k], D[k - 1] + 1, D[k - S] + 1, D[k - S - 1] + 1.41, D[k - S + 1] + 1.41); }
@@ -95,7 +75,7 @@
       while (q < n && guard--) { u = rnd(); v = rnd(); e = D[(v * S | 0) * S + (u * S | 0)]; if (!e) continue; e = Math.exp(-(e - 1) / 9); if (rnd() > 0.42 + 0.58 * e) continue; A[q * 4] = u * 2 - 1; A[q * 4 + 1] = 1 - v * 2; A[q * 4 + 3] = e; q++; }
       go([A, dice(n)]);
     };
-    if (document.fonts && document.fonts.load) { document.fonts.load("italic 500 300px 'Bodoni Moda'", ch).then(run, run); setTimeout(run, 4000); } else run();
+    im.src = cv.getAttribute("data-letter");
   }
 
   function Matter(cv) {

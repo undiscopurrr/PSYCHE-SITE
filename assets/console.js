@@ -1,5 +1,5 @@
 /* psyche-0.com
-   Menu toggle, the PSYCHE-0 map, its clock and
+   Menu toggle, the still sky on the Overview, the PSYCHE-0 map, its clock and
    terminal, and the Intelligence recordings that start when scrolled into view.
    Everything drawn on a canvas here is generated locally, on the reader's machine.
 */
@@ -92,6 +92,33 @@
       requestAnimationFrame(step);
     }, { threshold: 0.12 });
     tio.observe(term);
+  }
+
+  /* Overview: the sky, drawn once and then still. Most stars are at the edge of sight and
+     a few are not; each has the colour of its own heat; they thicken along one faint band. */
+  var sky = document.getElementById("field");
+  if (sky && sky.getContext) {
+    var paint = function () {
+      var w = sky.clientWidth, h = sky.clientHeight, k = Math.min(window.devicePixelRatio || 1, 3), x = sky.getContext("2d"), seed = 20261217;
+      var rnd = function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+      var gauss = function () { return Math.sqrt(-2 * Math.log(1 - rnd())) * Math.cos(6.2831853 * rnd()); };
+      sky.width = Math.round(w * k); sky.height = Math.round(h * k); x.setTransform(k, 0, 0, k, 0, 0); x.globalCompositeOperation = "lighter";
+      var R = Math.hypot(w, h), n = Math.round(w * h / 150), ca = Math.cos(-0.62), sa = Math.sin(-0.62), cx = w * 0.66, cy = h * 0.40;
+      var HUE = [[255, 244, 226], [255, 250, 242], [214, 226, 255], [255, 222, 178], [236, 240, 255]], i, u, v, px, py, m, c, a, r, g;
+      for (i = 0; i < n; i++) {
+        if (rnd() < 0.62) { u = (rnd() - 0.5) * 1.5 * R; v = gauss() * R * (0.052 + 0.030 * Math.sin(u / R * 7 + 1)); px = cx + u * ca - v * sa; py = cy + u * sa + v * ca; }
+        else { px = rnd() * w; py = rnd() * h; }
+        if (px < -4 || py < -4 || px > w + 4 || py > h + 4) { rnd(); rnd(); continue; }
+        m = Math.pow(1 - rnd(), -0.46) - 1;   /* brightness falls as it does in a real sky: ten faint ones to every brighter one */
+        c = HUE[rnd() * HUE.length | 0]; a = Math.min(0.94, 0.075 + 0.105 * m); r = Math.min(1.0, 0.30 + 0.055 * m);
+        if (py > h * 0.26 && px < w * 0.62) { a *= 0.5; m *= 0.5; }   /* quieter where the words are */
+        x.fillStyle = "rgba(" + c + "," + a.toFixed(3) + ")"; x.beginPath(); x.arc(px, py, r, 0, 6.2831853); x.fill();
+        if (m > 11) { g = x.createRadialGradient(px, py, 0, px, py, 7 + 0.35 * Math.min(22, m)); g.addColorStop(0, "rgba(" + c + ",.16)"); g.addColorStop(0.25, "rgba(" + c + ",.035)"); g.addColorStop(1, "rgba(" + c + ",0)"); x.fillStyle = g; x.beginPath(); x.arc(px, py, 7 + 0.35 * Math.min(22, m), 0, 6.2831853); x.fill(); }
+      }
+      sky.classList.add("on");
+    };
+    paint(); var was = [sky.clientWidth, sky.clientHeight];
+    window.addEventListener("resize", function () { if (Math.abs(sky.clientWidth - was[0]) > 2 || Math.abs(sky.clientHeight - was[1]) > 120) { was = [sky.clientWidth, sky.clientHeight]; paint(); } });
   }
 
   /* PSYCHE-0 map */

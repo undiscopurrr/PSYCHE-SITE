@@ -17,10 +17,9 @@
 <meta property="og:image" content="https://psyche-0.com/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@Undiscopurrr">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;1,6..96,400;1,6..96,500;1,6..96,700&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261216v">
+<link rel="preload" href="assets/fonts/bodoni-moda-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bodoni-moda-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=20261217c">
 <style>
   section p{color:var(--ivory-dim);max-width:46rem}
   section p b{color:var(--ivory);font-weight:500}
@@ -287,7 +286,7 @@
   <a href="questions.html">Questions</a>
   <span>psyche-0.com</span>
 </div></div></footer>
-<script src="assets/console.js?v=20261216v"></script>
+<script src="assets/console.js?v=20261217c"></script>
 <script src="assets/anemone.js?v=20261117a" defer></script>
 <script>
 (function(){
@@ -476,8 +475,8 @@ function drawNet(){
   });
   svg.appendChild(lines);
   var df=el("defs",{}),lg=el("linearGradient",{id:"limb",x1:"0.1",y1:"1",x2:"0.9",y2:"0"});[["0","#C9A877",".10"],[".45","#C9A877",".42"],[".8","#F1DDBB","1"],["1","#FFF4DF","1"]].forEach(function(q){lg.appendChild(el("stop",{offset:q[0],"stop-color":q[1],"stop-opacity":q[2]}))});
-  var rg=el("radialGradient",{id:"corona",cx:"0.5",cy:"0.5",r:"0.5",fx:"0.5",fy:"0.5"});[["0","0"],[".60","0"],[".625",".34"],[".74",".09"],["1","0"]].forEach(function(q){rg.appendChild(el("stop",{offset:q[0],"stop-color":"#F1D3A2","stop-opacity":q[1]}))});df.appendChild(lg);df.appendChild(rg);svg.appendChild(df);
-  svg.appendChild(el("circle",{cx:cx+5,cy:cy-5,r:96,fill:"url(#corona)"}));svg.appendChild(el("circle",{cx:cx,cy:cy,r:59,fill:"#000",stroke:"url(#limb)","stroke-width":1.8}));
+  df.appendChild(lg);svg.appendChild(df);
+  svg.appendChild(el("circle",{cx:cx,cy:cy,r:59,fill:"#000",stroke:"url(#limb)","stroke-width":1.2}));
   svg.appendChild(el("text",{x:cx,y:cy-6,"text-anchor":"middle","font-family":"Bodoni Moda, Didot, Georgia, serif","font-size":"27","font-style":"italic","fill":"#F3EEE4"},"Case"));
   svg.appendChild(el("text",{x:cx,y:cy+16,"text-anchor":"middle","font-family":"IBM Plex Mono, monospace","font-size":"10.5","fill":"rgba(243,238,228,.62)"},"one per window"));
   svg.appendChild(nodes);
