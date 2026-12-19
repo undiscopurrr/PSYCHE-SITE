@@ -47,6 +47,8 @@ Under SQCD-1, each party files its own signed measurements for every window, and
 ## Public record
 
 - [Comment CFTC-2026-1850-0091](https://www.regulations.gov/comment/CFTC-2026-1850-0091): Fée-Fée Yang's comment on the CFTC's Request for Comment on the Listing of Compute Derivatives Contracts, submitted in her own name and in the name of PSYCHE
+- [Feedback F33595564](https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/19293-Data-centres-in-Europe-minimum-performance-standards/F33595564_en): PSYCHE's feedback on the European Commission's call for evidence on minimum performance standards for data centres in Europe
+- [FOCUS_Spec issue 2895](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2895): PSYCHE's feature request to FOCUS, the FinOps Open Cost and Usage Specification, for comparing delivered capacity with reserved capacity
 
 ## Founder
 
