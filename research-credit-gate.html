@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Credit Gate · Published GPU service levels — PSYCHE · SQCD-1</title>
+<meta name="description" content="In a 30-day month, a four-hour GPU hardware failure reported after half an hour earns a 10% credit under one published service level and none under another. Ten service levels, read against the open standard SQCD-1.">
+<link rel="canonical" href="https://psyche-0.com/research-credit-gate.html">
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=3" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PSYCHE">
+<meta property="og:title" content="The Credit Gate">
+<meta property="og:description" content="Nine GPU clouds' published service levels, and one marketplace's for its GPU suppliers, read against the 37 terms of SQCD-1 Annex 8.1: downtime, unrecorded time and disputed months.">
+<meta property="og:url" content="https://psyche-0.com/research-credit-gate.html">
+<meta property="og:image" content="https://psyche-0.com/assets/og.jpg">
+<meta property="article:published_time" content="2026-12-19">
+<meta property="article:author" content="Fée-Fée Yang">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Undiscopurrr">
+<link rel="preload" href="assets/fonts/bodoni-moda-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bodoni-moda-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=20261217c">
+<style>
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:8px}
+  .stat{border-top:1px solid var(--hair);padding-top:18px}
+  .stat .v{font-family:var(--didot);font-weight:500;font-size:clamp(40px,5vw,64px);line-height:1;letter-spacing:-.015em}
+  .stat .u{font-family:var(--cond);font-weight:500;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--brass);margin:12px 0 10px}
+  .stat p{margin:0;color:var(--ivory-dim);font-size:16px;line-height:1.5}
+  .stat p b{color:var(--ivory);font-weight:500}
+  section p{color:var(--ivory-dim);max-width:46rem}
+  section p b{color:var(--ivory);font-weight:500}
+  section a{color:var(--ivory-dim)}
+  .gtable{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45}
+  .gtable th{font-family:var(--cond);font-weight:500;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ivory-mute);text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--hair);vertical-align:bottom}
+  .gtable td{padding:14px 12px 14px 0;border-bottom:1px solid var(--hair-2,rgba(243,238,228,.08));vertical-align:top;color:var(--ivory-dim)}
+  .gtable td:first-child{color:var(--ivory);min-width:200px}
+  .gtable td b{color:var(--ivory);font-weight:500}
+  .gtable td small{display:block;margin-top:6px;font-size:13px;color:var(--ivory-mute)}
+  .gtable .n{font-family:var(--mono);font-size:12.5px;color:var(--ivory);min-width:118px}
+  .gtable .src{display:block;margin-top:6px;font-family:var(--mono);font-size:11.5px;line-height:1.6;color:var(--ivory-mute)}
+  .gtable .src a{color:var(--ivory-mute)}
+  .gtable tr.grp th{padding-top:26px;color:var(--brass);border-bottom:1px solid var(--hair-2,rgba(243,238,228,.08))}
+  .gtable th.c{text-align:center;padding:10px 6px;letter-spacing:.12em;white-space:nowrap}
+  .gtable td.dot{text-align:center;padding:14px 6px;font-size:16px;color:var(--ivory)}
+  .seven .legend{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:14px;font-family:var(--cond);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ivory-dim)}
+  .seven figcaption{margin-top:20px;color:var(--ivory-mute);font-size:14.5px;line-height:1.55;max-width:52rem}
+  .tw{position:relative;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  figure.seven{margin:10px 0 0}
+  .case{margin-bottom:56px}
+  .case h3{margin-bottom:14px}
+  .case p{margin:0 0 1.15em}
+  .case .tw{margin:6px 0 24px;max-width:46rem}
+  .case .gtable{font-size:15px}
+  .case .gtable tbody th{font-family:inherit;font-size:15px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--ivory-mute);vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--hair-2,rgba(243,238,228,.08))}
+  .case .gtable td{padding:12px 16px 12px 0}
+  .case .gtable td:first-child{min-width:0}
+  @media (min-width:981px){.wrap>section:has(>.sec-label)>figure.seven{grid-column:1/-1}}
+  .list{margin:0;padding-left:20px;color:var(--ivory-dim);max-width:46rem}
+  .list li{margin-bottom:12px}
+  .list b{color:var(--ivory);font-weight:500}
+  dl.terms{margin:0;max-width:46rem;color:var(--ivory-dim)}
+  dl.terms dt{color:var(--ivory);font-weight:500;margin-top:12px}
+  dl.terms dd{margin:2px 0 0}
+  .vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  @media (max-width:760px){.stats{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://psyche-0.com/#website",
+   "url": "https://psyche-0.com/",
+   "name": "PSYCHE",
+   "alternateName": "psyche-0.com",
+   "publisher": {
+    "@id": "https://psyche-0.com/#organization"
+   },
+   "inLanguage": "en"
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://psyche-0.com/#organization",
+   "name": "PSYCHE",
+   "url": "https://psyche-0.com/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://psyche-0.com/assets/logo-512.png"
+   },
+   "email": "purr@psyche-0.com",
+   "description": "PSYCHE keeps the record a delivery of contracted compute settles on. SQCD-1 is PSYCHE's open standard for that record.",
+   "founder": {
+    "@id": "https://psyche-0.com/about.html#person"
+   },
+   "sameAs": [
+    "https://github.com/undiscopurrr/PSYCHE-FOUNDATIONS"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://psyche-0.com/about.html#person",
+   "name": "Fée-Fée Yang",
+   "alternateName": "Fee-Fee Yang",
+   "jobTitle": "Founder",
+   "worksFor": {
+    "@id": "https://psyche-0.com/#organization"
+   },
+   "url": "https://psyche-0.com/about.html",
+   "sameAs": [
+    "https://x.com/Undiscopurrr",
+    "https://orcid.org/0009-0008-2701-4740"
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://psyche-0.com/research-credit-gate.html#webpage",
+   "url": "https://psyche-0.com/research-credit-gate.html",
+   "name": "The Credit Gate · Published GPU service levels — PSYCHE · SQCD-1",
+   "isPartOf": {
+    "@id": "https://psyche-0.com/#website"
+   },
+   "publisher": {
+    "@id": "https://psyche-0.com/#organization"
+   },
+   "inLanguage": "en",
+   "description": "In a 30-day month, a four-hour GPU hardware failure reported after half an hour earns a 10% credit under one published service level and none under another. Ten service levels, read against the open standard SQCD-1."
+  },
+  {
+   "@type": "Article",
+   "@id": "https://psyche-0.com/research-credit-gate.html#article",
+   "headline": "The credit gate",
+   "description": "Nine GPU clouds' published service levels, and one marketplace's for its GPU suppliers, read against the 37 terms of SQCD-1 Annex 8.1: downtime, unrecorded time and disputed months.",
+   "author": {
+    "@id": "https://psyche-0.com/about.html#person"
+   },
+   "publisher": {
+    "@id": "https://psyche-0.com/#organization"
+   },
+   "datePublished": "2026-12-19",
+   "dateModified": "2026-12-19",
+   "mainEntityOfPage": {
+    "@id": "https://psyche-0.com/research-credit-gate.html#webpage"
+   },
+   "inLanguage": "en"
+  },
+  {
+   "@type": "Dataset",
+   "@id": "https://psyche-0.com/research-credit-gate.html#dataset",
+   "name": "Credit gate ledger, December 2026",
+   "description": "The source ledger behind PSYCHE's credit-gate page: the class of each row of SQCD-1 Annex 8.1 for each provider, with quoted text and notes.",
+   "url": "https://psyche-0.com/research-credit-gate.html",
+   "creator": [
+    {
+     "@id": "https://psyche-0.com/about.html#person"
+    },
+    {
+     "@id": "https://psyche-0.com/#organization"
+    }
+   ],
+   "publisher": {
+    "@id": "https://psyche-0.com/#organization"
+   },
+   "datePublished": "2026-12-19",
+   "dateModified": "2026-12-19",
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "keywords": [
+    "GPU",
+    "service level agreement",
+    "service credit",
+    "downtime",
+    "uptime",
+    "SQCD-1"
+   ],
+   "measurementTechnique": "Each document was classed on each row of SQCD-1 Version 1.2, Annex 8.1.",
+   "temporalCoverage": "2026-12-19",
+   "variableMeasured": [
+    "document",
+    "row",
+    "term",
+    "clause",
+    "class",
+    "quote",
+    "note"
+   ],
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "https://psyche-0.com/assets/credit-gate-ledger-2026-12.csv"
+    }
+   ],
+   "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="site"><div class="bar">
+  <a class="mark" href="index.html">PSYCHE</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="site" id="nav">
+    <a href="index.html">Overview</a>
+    <a href="net.html">Net</a>
+    <a href="missions.html">Missions</a>
+    <a href="intelligence.html">Intelligence</a>
+    <a href="sqcd-1.html">SQCD-1</a>
+    <a href="paper.html">Paper</a>
+    <div class="drop"><button type="button" class="drop-btn current" aria-expanded="false" aria-controls="drop-research">Research</button><div class="drop-menu" id="drop-research" hidden><a href="research-acceptance-gates.html">The acceptance gate</a><a href="research-credit-gate.html" aria-current="page">The credit gate</a><a href="acceptance-gate-monitor-2026-11.html">Acceptance Gate Monitor</a><a href="trigger-scoreboard.html">Trigger scoreboard</a><a href="research-aws-us-east-1.html">The us-east-1 record</a><a href="repeat-verification-cost.html">Cost template</a><a href="reverse-proof.html">Reverse proof</a></div></div>
+    <a href="engage.html">Engage</a>
+    <a href="about.html">Who</a>
+    <a class="zero" href="map.html">PSYCHE-0 · Map</a>
+  </nav>
+</div></header>
+
+<main class="wrap wide">
+  <div class="pagehead">
+    <p class="kicker">Research · December 2026</p>
+    <h1>The credit <span class="it">gate.</span></h1>
+    <p class="lede">A hardware failure takes a GPU machine down for four hours in a 30-day month. Two clouds promise the same 99.5% and publish the same credit table. One credits 10% of that machine's monthly bill and the other nothing, because the first counts from the failure and the second from the customer's notice half an hour later. This page reads ten published service levels for GPU compute against the <b>37 terms</b> that SQCD-1, PSYCHE's open standard for delivery records, requires an agreement to fix before a delivery window opens.</p>
+    <p class="byline">Fée-Fée Yang · PSYCHE</p>
+  </div>
+
+  <section>
+    <div class="sec-label"><span>Worked months</span><span>From the published text</span></div>
+    <div class="case">
+      <h3>One failure under two service levels</h3>
+      <p>One hardware failure, the only downtime in a 30-day month and within no exclusion, takes a machine off the network at 10:00. The customer gives notice at 10:30, a new machine is ready at 14:00, and the customer claims the credit on time with the logs the terms ask for.</p>
+      <div class="tw">
+      <table class="gtable">
+        <caption class="vh">The same outage under the Crusoe and Voltage Park service levels</caption>
+        <thead><tr><td></td><th scope="col">Crusoe</th><th scope="col">Voltage Park</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Objective</th><td>≥ 99.5%</td><td>≥ 99.5%</td></tr>
+        <tr><th scope="row">Outage counts from</th><td>the failure, 10:00</td><td>the customer's notice, 10:30</td></tr>
+        <tr><th scope="row">Downtime to 14:00</th><td>240 minutes</td><td>210 minutes</td></tr>
+        <tr><th scope="row">Uptime for the month</th><td>99.4444%</td><td>99.5139%</td></tr>
+        <tr><th scope="row">Credit</th><td><b>10% of the machine's monthly bill</b></td><td><b>None</b></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>An objective of 99.5% allows 216 minutes in 30 days. Under Voltage Park's terms, notice at 10:23 earns the 10% credit and notice at 10:24 earns none. Both texts give hardware failure as an example of downtime, and both ask for logs or monitoring data “showing loss of connectivity”. Neither names the evidence for hardware that fails while the machine stays on the network.</p>
+    </div>
+    <div class="case">
+      <h3>Billed for 18 nodes, measured on 16</h3>
+      <p>Nebius rents a GB300 or Vera Rubin NVL72 rack of 18 nodes as one resource. Its service level counts the rack as up while 16 nodes work. Its <a href="https://docs.nebius.com/legal/specific-terms/compute" target="_blank" rel="noopener">terms of use</a> apply the fee to the whole rack, “including the Maintenance Buffer”, the two nodes the customer may use but the level does not count. With two nodes down all month and the other 16 working, uptime is 100% and the fee still applies to the whole rack. When several nodes fail, Nebius may offer a replacement rack.</p>
+    </div>
+    <div class="case">
+      <h3>A month at exactly 99%</h3>
+      <p>CoreWeave's objective for one region is at least 99%. In a 30-day month, 432 minutes down is exactly 99%: the credit table lists 99% in its 10% band, though the objective is met and the terms give a credit only when it is missed. The multi-region table has a gap. With 418 minutes down in a 29-day February, the month stands at 98.99904%, above the band that ends at 98.999% and below the band that starts at 99%. The terms state no rounding rule.</p>
+    </div>
+    <p>The minutes that count, the logs a claim needs, the unit measured and a figure exactly on the threshold each fall under one of the 37 terms: rows 2, 15, 13 and 5 of SQCD-1 Annex 8.1.</p>
+  </section>
+
+  <section>
+    <div class="sec-label"><span>Counts</span><span>Ten documents</span></div>
+    <div class="stats">
+      <div class="stat">
+        <div class="v">5 of 9</div>
+        <div class="u">Customer logs or monitoring data required</div>
+        <p>CoreWeave, AWS and Google give <b>no monthly credit without the customer's logs</b>, and Crusoe and Voltage Park none without logs or monitoring data. Of the other four customer-facing documents, DigitalOcean's asks for written notice and for information on request, Nebius's for a message with the time the service failed, and Akamai's and NVIDIA's for the date and length of each outage. All nine list exclusions, and none states, for every exclusion, the evidence the provider must show to invoke it.</p>
+      </div>
+      <div class="stat">
+        <div class="v">1 of 10</div>
+        <div class="u">Decider named for a dispute</div>
+        <p>Under CoreWeave's terms <b>CoreWeave decides</b> a dispute, in good faith and on its own logs and other information, which the customer may audit. The other nine leave open a month on which the two sides' figures differ, though some go part of the way. Nebius may take the start of an outage from its own data where that is earlier than the customer's, and NVIDIA matches its findings with the customer's reports. DigitalOcean calculates the figure, AWS approves the claim, and San Francisco Compute determines the downtime.</p>
+      </div>
+      <div class="stat">
+        <div class="v">3 of 10</div>
+        <div class="u">A failed GPU is not downtime</div>
+        <p>DigitalOcean and AWS define downtime as having no external connectivity; Google adds loss of access to a persistent disk. While the machine still answers on the network and reaches its disk, a failed GPU inside it stays <b>outside the monthly figure</b>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-label"><span>Definitions</span></div>
+    <dl class="terms">
+      <dt>Fixed; partial; withheld; silent</dt>
+      <dd>Fixed: the published text states every element the term requires. Partial: it states some of them. Withheld: it assigns the value to a document a reader cannot obtain, such as an order form. Silent: it states none of them, even if the provider reserves the right to set or change the value later.</dd>
+      <dt>Unrecorded time</dt>
+      <dd>An interval for which neither party filed a reading.</dd>
+    </dl>
+  </section>
+
+  <section>
+    <div class="sec-label"><span>The seven that decide who pays</span><span>SQCD-1 Annex 8.2</span></div>
+    <p>Seven of the 37 terms settle who bears a cost when a record is partial, unanswered or contested, or a reading falls close to a limit. None of the seven is fixed in any of the ten documents, and three are stated in part by some of them.</p>
+    <figure class="seven">
+      <div class="tw">
+      <table class="gtable">
+        <caption class="vh">Ten documents against the seven terms of SQCD-1 Annex 8.2</caption>
+        <thead><tr><th scope="col">Term</th><th scope="col" class="c">CoreWeave</th><th scope="col" class="c">Nebius</th><th scope="col" class="c">Crusoe</th><th scope="col" class="c">Voltage Park</th><th scope="col" class="c">DigitalOcean</th><th scope="col" class="c">Akamai</th><th scope="col" class="c">AWS</th><th scope="col" class="c">Google</th><th scope="col" class="c">NVIDIA</th><th scope="col" class="c">SF Compute</th><th scope="col">In part</th></tr></thead>
+        <tbody>
+        <tr><td><b>Materiality threshold</b><small>The largest difference at which two parties' figures still count as one</small><span class="src">Row 6 · A6</span></td><td class="dot" title="CoreWeave: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="Nebius: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="Crusoe: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="Voltage Park: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="DigitalOcean: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="Akamai: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="AWS: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="Google: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="NVIDIA: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="SF Compute: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="n">0 of 10</td></tr>
+        <tr><td><b>Unresolved ceiling</b><small>The amount of unrecorded time above which a month's figure does not conform</small><span class="src">Row 7 · A6</span></td><td class="dot" title="CoreWeave: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="Nebius: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="Crusoe: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="Voltage Park: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="DigitalOcean: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="Akamai: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="AWS: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="Google: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="NVIDIA: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="SF Compute: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="n">0 of 10</td></tr>
+        <tr><td><b>Evidence for declared fields</b><small>The evidence required for what no test reaches, such as tenancy or contiguous placement</small><span class="src">Row 10 · A8.11</span></td><td class="dot" title="CoreWeave: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="Nebius: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="Crusoe: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="Voltage Park: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="DigitalOcean: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="Akamai: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="AWS: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="Google: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="NVIDIA: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="SF Compute: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="n">0 of 10</td></tr>
+        <tr><td><b>Cost of silence</b><small>The consequence when the deciding party does not answer</small><span class="src">Row 17 · I.1.1</span></td><td class="dot" title="CoreWeave: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="Nebius: Partial"><span aria-hidden="true">◐</span><span class="vh">Partial</span></td><td class="dot" title="Crusoe: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="Voltage Park: Partial"><span aria-hidden="true">◐</span><span class="vh">Partial</span></td><td class="dot" title="DigitalOcean: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="Akamai: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="AWS: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="Google: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="NVIDIA: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="SF Compute: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="n">2 of 10</td></tr>
+        <tr><td><b>Rule on unrecorded time</b><small>The party that bears an interval neither side recorded</small><span class="src">Row 18 · J1</span></td><td class="dot" title="CoreWeave: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="Nebius: Partial"><span aria-hidden="true">◐</span><span class="vh">Partial</span></td><td class="dot" title="Crusoe: Partial"><span aria-hidden="true">◐</span><span class="vh">Partial</span></td><td class="dot" title="Voltage Park: Partial"><span aria-hidden="true">◐</span><span class="vh">Partial</span></td><td class="dot" title="DigitalOcean: Partial"><span aria-hidden="true">◐</span><span class="vh">Partial</span></td><td class="dot" title="Akamai: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="AWS: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="Google: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="NVIDIA: Partial"><span aria-hidden="true">◐</span><span class="vh">Partial</span></td><td class="dot" title="SF Compute: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="n">5 of 10</td></tr>
+        <tr><td><b>Rule on disputed figures</b><small>The way two different figures become one</small><span class="src">Row 19 · H4</span></td><td class="dot" title="CoreWeave: Partial"><span aria-hidden="true">◐</span><span class="vh">Partial</span></td><td class="dot" title="Nebius: Partial"><span aria-hidden="true">◐</span><span class="vh">Partial</span></td><td class="dot" title="Crusoe: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="Voltage Park: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="DigitalOcean: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="Akamai: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="AWS: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="Google: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="NVIDIA: Partial"><span aria-hidden="true">◐</span><span class="vh">Partial</span></td><td class="dot" title="SF Compute: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="n">3 of 10</td></tr>
+        <tr><td><b>A reading near a limit</b><small>The rule for a reading close to the threshold</small><span class="src">Row 20 · 7.0.2.1</span></td><td class="dot" title="CoreWeave: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="Nebius: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="Crusoe: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="Voltage Park: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="DigitalOcean: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="Akamai: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="AWS: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="Google: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="NVIDIA: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="dot" title="SF Compute: Silent"><span aria-hidden="true">○</span><span class="vh">Silent</span></td><td class="n">0 of 10</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="legend"><span>◐ Partial</span><span>○ Silent</span></div>
+      <figcaption>On the cost of silence, two documents speak to the customer's side only. Voltage Park's services agreement deems an invoice accepted if no fee dispute is raised within 30 days of its date; Nebius's agreement treats claims on an invoice as waived if no written objection arrives within 14 calendar days of receipt. No document states a consequence for a provider that leaves a credit claim unanswered.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <div class="sec-label"><span>Selected clauses</span><span>Ten service levels</span></div>
+    <ul class="list">
+      <li><b>Unrecorded time.</b> Voltage Park starts the count at the customer's notice. DigitalOcean starts it at the customer's report, or at the customer's acknowledgment of a report DigitalOcean sent, subject to DigitalOcean's confirmation. Nebius counts its own data or the time from the customer's message. Earlier time that neither side recorded is not downtime, and the customer bears it. Crusoe has a rule for a hardware failure only, counted from failure to replacement, and NVIDIA for capacity only, where a shortfall with no reported impact does not count. The other five have no rule for a gap in the readings.</li>
+      <li><b>Request.</b> AWS drops the charge, with no request, for any clock hour in which an instance was unavailable for more than six minutes. Its monthly credit, like the credits of the other eight customer-facing providers, needs the customer's request.</li>
+      <li><b>Marketplace customers.</b> San Francisco Compute's customers, whose downtime is defined by the supplier document, claim a refund under separate <a href="https://sfcompute.com/legal/terms-of-service" target="_blank" rel="noopener">Terms of Service</a>, with notice by the seventh day after the month ends, or lose the right to it. The refund San Francisco Compute's suppliers owe for the same downtime needs no claim. The marketplace must answer its customer within 60 days of the month's end, with a reason if it refuses. No other text read here sets a date for a refusal.</li>
+      <li><b>GPU and links.</b> Of the nine customer-facing documents, only Nebius's counts a failed GPU by name. CoreWeave defines downtime in nearly the same words as Google but is left out of the 3 of 10 above, because its paragraph on the maximum credit speaks of credits for “loss or interruption of compute power, constituting a Downtime Period”. AWS may issue a credit for factors outside its uptime calculation, at its discretion. San Francisco Compute's supplier document points to a public test page, which lists NCCL runs on one node and across nodes, NVLink at about 375 GB/s in one direction, and InfiniBand between two nodes at about 390 Gbit/s. The test page has no rule for a reading just under those figures.</li>
+      <li><b>Clocks.</b> Nebius counts its days in UTC. The other nine name no time zone for their days, months or billing cycles.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="sec-label"><span>The documents</span></div>
+    <div class="tw">
+    <table class="gtable">
+      <caption class="vh">Ten GPU service levels and the public terms of two providers that state none, by level, downtime, who records, who decides, maximum credit, changes to terms and SQCD-1 Annex 8.1 classes</caption>
+      <thead><tr><th scope="col">Provider</th><th scope="col">Level and unit</th><th scope="col">Downtime</th><th scope="col">Who records</th><th scope="col">Who decides</th><th scope="col">Maximum credit</th><th scope="col">Changes to terms</th><th scope="col">Of 37 terms</th></tr></thead>
+      <tbody>
+        <tr class="grp"><th scope="colgroup" colspan="8">Customer-facing service levels · nine documents</th></tr>
+        <tr><td><b>CoreWeave</b><br>Terms of Service, Service Level Objectives; last modified 30 Jun 2022<span class="src">Text: <a href="https://docs.coreweave.com/policies/terms-of-service" target="_blank" rel="noopener">Terms of Service</a></span></td><td>≥ 99% per container instance in one region; ≥ 99.9% across regions</td><td>Loss of external connectivity or persistent disk access; under a minute ignored</td><td>Customer: a request with server log files within 10 days of becoming eligible, or the credit is forfeited</td><td>CoreWeave, in good faith on its own logs and other information, which the customer may audit on request</td><td>50% of the month's bill for the service, as future credit</td><td>Any time, without notice</td><td class="n">7 fixed · 5 partial · 1 withheld · 24 silent</td></tr>
+        <tr><td><b>Nebius</b><br>Service Level Agreement, effective 2 Nov 2026; Service Level for Compute Cloud, 6 Oct 2026<span class="src">Text: <a href="https://docs.nebius.com/legal/sla-levels/compute" target="_blank" rel="noopener">Compute service level</a></span></td><td>99.50% per virtual machine, or per GB300 or Vera Rubin NVL72 rack, which is down when fewer than 16 of its 18 nodes work</td><td>A GPU absent or failed; NVLink or fabric connectivity lost; boot disk or external network lost. Slower links that stay connected do not count</td><td>Nebius data, or the time from the customer's message; claims within 14 calendar days of month end</td><td>Not stated; a disputed month may delay compensation to 60 calendar days</td><td>For missed uptime, 30% of the resource's fee for the month, as a discount on later fees</td><td>Material changes on 10 calendar days' notice</td><td class="n">10 fixed · 7 partial · 0 withheld · 20 silent</td></tr>
+        <tr><td><b>Crusoe</b><br>Service Level Agreements v8.0, effective 21 Jul 2026; Terms of Service v1.11<span class="src">Text: <a href="https://legal.crusoe.ai/#service-level-agreements" target="_blank" rel="noopener">Service Level Agreements</a></span></td><td>≥ 99.5% per GPU virtual machine</td><td>Unavailability, illustrated by network loss or hardware failure; under a minute ignored</td><td>Customer: notice with logs or monitoring data within 30 days of becoming eligible, or the credit is forfeited</td><td>Not stated</td><td>100% of the machine's monthly bill, as future credit</td><td>90 days' notice for materially adverse changes to an SLA</td><td class="n">6 fixed · 6 partial · 2 withheld · 23 silent</td></tr>
+        <tr><td><b>Voltage Park</b><br>Service Level Agreements, revised 5 Jan 2025; Compute Services Agreement, 28 May 2026<span class="src">Text: <a href="https://www.voltagepark.com/virtual-machine-sla" target="_blank" rel="noopener">Service Level Agreements</a></span></td><td>≥ 99.5% per GPU virtual machine, or per node</td><td>Unavailability, illustrated by network loss or hardware failure; under a minute ignored</td><td>Customer: notice with logs or monitoring data within 30 days of becoming eligible, or the credit is forfeited</td><td>Not stated</td><td>100% of the service's monthly bill, as future credit</td><td>Material changes 30 days after posting</td><td class="n">7 fixed · 7 partial · 1 withheld · 22 silent</td></tr>
+        <tr><td><b>DigitalOcean</b><br>GPU Droplet SLA, updated 21 Oct 2025<span class="src">Text: <a href="https://www.digitalocean.com/sla/gpu-droplets" target="_blank" rel="noopener">GPU Droplet SLA</a></span></td><td>99% per node, per billing cycle</td><td>No external connectivity, counted in 5-minute intervals</td><td>Customer: written notice within 24 hours of the downtime, or the credit is forfeited; a credit request within three months of the end of the billing cycle</td><td>DigitalOcean calculates all downtime and credits</td><td>50% of the node's monthly bill; unused credit expires after 90 days</td><td>Any time, effective on the date in the notice</td><td class="n">7 fixed · 5 partial · 0 withheld · 25 silent</td></tr>
+        <tr><td><b>Akamai Cloud (Linode)</b><br>Compute Service Level Addenda v1.3, effective 27 Feb 2026<span class="src">Text: <a href="https://www.akamai.com/legal/sla-compute" target="_blank" rel="noopener">Compute SLA</a></span></td><td>99.99% monthly uptime, 99% in limited availability; GPU Cloud Compute named as covered</td><td>Not defined</td><td>Customer: a ticket within 30 days of month end listing date, time and duration</td><td>Not stated</td><td>A “pro-rata credit”; its basis and maximum are not stated</td><td>Not stated</td><td class="n">2 fixed · 7 partial · 0 withheld · 28 silent</td></tr>
+        <tr><td><b>AWS · Amazon EC2</b><br>Amazon Compute Service Level Agreement, updated 25 May 2022<span class="src">Text: <a href="https://aws.amazon.com/compute/sla/" target="_blank" rel="noopener">Compute SLA</a></span></td><td>≥ 99.5% per instance, on commercially reasonable efforts; ≥ 99.99% across zones</td><td>No external connectivity</td><td>Customer: request logs with the claim, by the end of the second billing cycle after the incident, or no credit</td><td>AWS confirms a claim as valid</td><td>100% of the instance's monthly bill, one-time payments left out; against future EC2 payments, or to the credit card at AWS's discretion</td><td>90 days' notice for adverse changes</td><td class="n">7 fixed · 3 partial · 0 withheld · 27 silent</td></tr>
+        <tr><td><b>Google Cloud · Compute Engine</b><br>Compute Engine SLA, modified 14 Oct 2026<span class="src">Text: <a href="https://cloud.google.com/compute/sla" target="_blank" rel="noopener">Compute Engine SLA</a></span></td><td>≥ 99.9% per instance, Premium tier; ≥ 99.99% across zones, 99.95% in Stockholm</td><td>Loss of external connectivity or persistent disk access; under a minute ignored</td><td>Customer: notice with log files within 60 days of becoming eligible, or the credit is forfeited</td><td>Not stated</td><td>100% of the instance's monthly bill, as future credit</td><td>Material updates 30 days after posting</td><td class="n">9 fixed · 3 partial · 0 withheld · 25 silent</td></tr>
+        <tr><td><b>NVIDIA · DGX Cloud</b><br>NVIDIA Cloud Services SLA, modified 5 Nov 2025<span class="src">Text: <a href="https://www.nvidia.com/en-us/agreements/service-level-agreement/nvidia-cloud-services-service-level-agreement/" target="_blank" rel="noopener">Cloud Services SLA</a></span></td><td>Targets per environment: 99% service availability; 95% capacity availability, in delivered DGX system hours</td><td>Registry, data transfer or job launch unavailable; capacity short of committed system hours. Service gaps under 15 minutes and capacity gaps under 60 ignored</td><td>NVIDIA's monitoring matched with customer reports; a capacity shortfall with no reported impact is not counted; claims within two months</td><td>NVIDIA validates a claim in writing</td><td>A credit equal to the interruption, rounded up to a day, toward a future order; no maximum stated</td><td>The version in force when the subscription starts holds for its term</td><td class="n">4 fixed · 10 partial · 1 withheld · 22 silent</td></tr>
+        <tr class="grp"><th scope="colgroup" colspan="8">A marketplace's service level for its GPU suppliers · one document</th></tr>
+        <tr><td><b>San Francisco Compute</b><br>Supplier Service Level Agreement; “[Public] Defining A Working Node”<span class="src">Text: <a href="https://sfcompute.com/legal/sla.pdf" target="_blank" rel="noopener">Supplier SLA</a></span></td><td>100% availability of the contracted nodes, hour by hour</td><td>A node that fails the published working-node tests, is otherwise not functioning correctly, or does not answer the marketplace's monitoring</td><td>The marketplace</td><td>The marketplace, in its reasonable discretion</td><td>The hour's full price at the marketplace's own spot index; not capped at the supplier's fees, and the supplier pays any excess</td><td>Updated by the marketplace “from time to time”; the price index “may evolve over time”</td><td class="n">7 fixed · 4 partial · 1 withheld · 25 silent</td></tr>
+        <tr class="grp"><th scope="colgroup" colspan="8">Public terms that state no service level · two providers</th></tr>
+        <tr><td><b>Lambda</b><br>Cloud Terms of Service, updated Aug 2025<span class="src">Text: <a href="https://lambda.com/legal/terms-of-service" target="_blank" rel="noopener">Terms of Service</a></span></td><td colspan="6">No uptime commitment and no service-level credit; Lambda may award credits at its sole discretion. Fees paid are non-refundable except as the agreement sets out.</td><td class="n">None stated</td></tr>
+        <tr><td><b>Together AI</b><br>Terms of Service<span class="src">Text: <a href="https://www.together.ai/terms-of-service" target="_blank" rel="noopener">Terms of Service</a></span></td><td colspan="6">“No guarantees are made with respect to the Services’ quality, stability, uptime, or reliability, unless otherwise agreed between the parties in an order form.”</td><td class="n">Left to an order form</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section id="method">
+    <div class="sec-label"><span>Method</span><span>Read 19 December 2026 (UTC)</span></div>
+    <p><b>Sources.</b> Each text was retrieved from the provider's own site or public page. CoreWeave's, AWS's and Google's service levels cover instances in general and do not mention GPUs. Where a service level relies on a published master agreement for definitions, billing or changes, those sections were read with it.</p>
+    <p><b>Reading.</b> The 37 terms are those of SQCD-1 Version 1.2, Annex 8.1. Where the missing element sits in a document a reader cannot obtain, the term is withheld. Outside row 19, a term left to one party's determination counts as fixed, and the ledger names the party. Defects in a fixed term, such as gaps between bands, are recorded without changing its class. Rows 2, 11, 17, 18 and 19 are fixed only where the text amounts in substance to one form of the Annex 2 set each draws on. A text that names only who calculates the figure or approves the claim is silent on row 19, as is a master agreement's general clause on billing disputes, arbitration or courts.</p>
+    <p><b>Scope.</b> Order forms and negotiated service levels are outside this page. <a href="research-acceptance-gates.html">The acceptance gate</a> reads the events that start payment in ten customer contracts filed with the SEC. Seventeen of the 37 terms are silent in all ten documents; some of them, such as the log operator, grants, the settlement quorum and recomputation passes, apply only to a record both parties keep.</p>
+    <p><b>Ledger.</b> For each document and each term, the <a href="assets/credit-gate-ledger-2026-12.csv">source ledger (CSV)</a> has the class, any text quoted, any note, the address read and the retrieval time. Where a provider serves the text as a file, the ledger adds the file's address and SHA-256, so a reader can check that file for later changes. In the ledger, “delivery Claim” means the provider's invoice and “credit Claim” the customer's request for a credit. The classes and notes are published under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Corrections: <a href="mailto:purr@psyche-0.com?subject=PSYCHE%20%7C%20Credit%20gate%20correction">purr@psyche-0.com</a>.</p>
+    <p><b>What PSYCHE is.</b> PSYCHE keeps the record a delivery of contracted compute settles on. Each delivery window becomes one Case: both parties sign the terms before the window; each files its measurements under its own signature; Sigma, PSYCHE's verification engine, returns a result; the customer, or a delegate it named, accepts or rejects within a review window, and silence ends the Case as expired, with the cost of expiry set by a form both signed in advance. SQCD-1 is PSYCHE's open standard for that record, and anyone holding a record can recompute it.</p>
+    <p>A contract profile that leaves any of the 37 open cannot be armed under SQCD-1. A value the two parties keep confidential counts as fixed if its digest and its holder are on record before the window.</p>
+    <div class="row-cta">
+      <a class="ghost" href="research-acceptance-gates.html">The acceptance gate</a>
+      <a class="ghost" href="gpu-sla-credit-records.html">Records for SLA credits</a>
+      <a class="ghost" href="sqcd-1.html">SQCD-1</a>
+      <a class="ghost" href="net.html">The Case</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site"><div class="fw"><div class="fl">
+  <a href="https://x.com/Undiscopurrr" aria-label="X" style="align-self:center;line-height:0"><svg viewBox="1.5 1.5 477 487" width="13" height="13" fill="#fff" aria-hidden="true" focusable="false"><path d="M285.38 207.711L462.954 1.5H420.874L266.687 180.55L143.538 1.5H1.50003L187.726 272.256L1.50003 488.5H43.5818L206.408 299.417L336.462 488.5H478.5L285.37 207.711H285.38ZM227.743 274.641L208.875 247.68L58.7444 33.147H123.379L244.536 206.282L263.405 233.243L420.894 458.292H356.259L227.743 274.652V274.641Z"/></svg></a>
+  <a href="https://github.com/undiscopurrr/PSYCHE-FOUNDATIONS" aria-label="GitHub" style="align-self:center;line-height:0"><svg viewBox="0 0 24 24" width="16" height="16" fill="#fff" aria-hidden="true" focusable="false"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg></a>
+  <a class="mail" href="mailto:purr@psyche-0.com" aria-label="Email purr@psyche-0.com" title="purr@psyche-0.com" style="align-self:center;line-height:0"><svg viewBox="1.5 4.5 21 15" width="16" height="11.4" fill="#fff" fill-rule="evenodd" aria-hidden="true" focusable="false"><path d="M4 4.5h16a2.5 2.5 0 0 1 2.5 2.5v10a2.5 2.5 0 0 1-2.5 2.5H4A2.5 2.5 0 0 1 1.5 17V7A2.5 2.5 0 0 1 4 4.5ZM3.1 6.9 12 13.1l8.9-6.2 1 1.45L12 15.2 2.1 8.35Z"/></svg></a>
+  <a href="questions.html">Questions</a>
+  <span>psyche-0.com</span>
+</div></div></footer>
+<script src="assets/console.js?v=20261217c"></script>
+<script src="assets/anemone.js?v=20261117a" defer></script>
+</body>
+</html>

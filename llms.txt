@@ -29,6 +29,7 @@ Under SQCD-1, each party files its own signed measurements for every window, and
 ## Research
 
 - [The acceptance gate](https://psyche-0.com/research-acceptance-gates.html): a clause-by-clause map of ten AI compute customer contracts and two financing arrangements filed with the SEC ([source ledger, CSV, CC BY 4.0](https://psyche-0.com/assets/acceptance-gate-ledger-2026-10.csv))
+- [The credit gate](https://psyche-0.com/research-credit-gate.html): ten published service levels for GPU compute read against the 37 terms of SQCD-1 Annex 8.1 ([source ledger, CSV](https://psyche-0.com/assets/credit-gate-ledger-2026-12.csv))
 - [Acceptance Gate Monitor, No. 1](https://psyche-0.com/acceptance-gate-monitor-2026-11.html): November 2026 figures on contract value behind an acceptance gate, signed against delivered data-center capacity, and loans that wait on a customer's acceptance, each with its source
 - [The trigger scoreboard](https://psyche-0.com/trigger-scoreboard.html): sixteen clauses and statements from SEC filings on AI compute loans, notes and leases, each with its filed words, its filing link and the latest filed status ([JSON](https://psyche-0.com/assets/trigger-scoreboard-2026-12-11.json), [CSV](https://psyche-0.com/assets/trigger-scoreboard-2026-12-11.csv), CC BY 4.0)
 - [The us-east-1 record](https://psyche-0.com/research-aws-us-east-1.html): the public record of AWS us-east-1, October 2025, read against SQCD-1
