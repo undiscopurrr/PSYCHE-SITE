@@ -20,7 +20,7 @@ Under SQCD-1, each party files its own signed measurements for every window, and
 ## Delivery settlement
 
 - [The Case](https://psyche-0.com/net.html): the parties around one Case, its seven stops, and each party's job today and with PSYCHE
-- [Engage](https://psyche-0.com/engage.html): scopes and fees, including the network fee from the first production deployment: $3 per GPU per month, each side, and $1 for the first 24 months on contracts recorded before the end of 2028
+- [Engage](https://psyche-0.com/engage.html): scopes and fees, including rack acceptance for contracts that treat a buyer's silence as acceptance: one fixed fee per contract, set by the number of racks and criteria
 
 ## Paper
 
