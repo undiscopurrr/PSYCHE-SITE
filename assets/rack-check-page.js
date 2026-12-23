@@ -32,7 +32,7 @@
   function say(text) { $('message').textContent = text || ''; }
 
   // ---- a rack ---------------------------------------------------------------------------
-  // What a person enters on a round, beside the buyer's own readings.
+  // What a person enters on a round, beside the readings of the two sides.
   var ENTERED = ['ready_for_test_at', 'validation_report_at', 'answer', 'answered_at', 'provider', 'stated', 'findings', 'attached', 'named'];
   function blank() { return { ready_for_test_at: '', validation_report_at: '', answer: '', answered_at: '', provider: null, stated: {}, findings: {}, attached: '', named: [] }; }
   function unopened(name) { return { run: { rack: name, tested_from: '', tested_to: '', files_not_read: [] }, readings: {}, unread: {}, files: [], too_large: [], times_stated: false }; }
@@ -49,26 +49,41 @@
     var shown = RACK.shown(channel, reading);
     return { channel: channel, reading: reading, shown: shown, word: shown.said ? 'Failed' : reading.meets_floor ? 'Passed' : 'No result' };
   }
+  /* One word for a criterion from the sides whose results are open: either side's alone, or both.
+   * Where one side reads a pass and the other a failure, the page says so and takes neither. */
+  function joint(buyer, provider) {
+    if (!buyer || !provider) return (buyer || provider || { word: 'No result' }).word;
+    var words = [buyer.word, provider.word];
+    return words.indexOf('Passed') >= 0 && words.indexOf('Failed') >= 0 ? 'Sides differ' : buyer.word;
+  }
   function verdicts(r) {
+    var theirs = providerOf(r);
     return RACK.CHANNELS.filter(function (c) { return agreement[RACK.CRITERIA][c]; }).map(function (channel) {
-      var v = verdict(channel, r.readings[channel], r.unread[channel] || 'your results are not open yet');
+      var v = verdict(channel, r.readings[channel], r.unread[channel] || 'the buyer’s results are not open yet'), reading = theirs ? theirs.readings[channel] : null;
       v.name = RACK.NAMES[channel];
+      v.other = reading ? verdict(channel, reading, '') : null;
+      v.joint = joint(r.files.length ? v : null, v.other);
       return v;
     }).concat(agreement[RACK.PEOPLE].map(function (c) {
       var result = (r.findings[c.criterion] || {}).result;
-      return { person: c, name: c.criterion, word: result === 'met' ? 'Passed' : result === 'not_met' ? 'Failed' : 'Not checked' };
+      return { person: c, name: c.criterion, joint: result === 'met' ? 'Passed' : result === 'not_met' ? 'Failed' : 'Not checked' };
     }));
   }
+  function sidesOpen(r) { return [['buyer', r.files.length ? r : null], ['provider', r.provider]].filter(function (x) { return x[1]; }); }
+  function sideWords(names) { return names.map(function (n) { return 'the ' + n + '’s'; }).join(' and '); }
+  function sealsOf(r) { return sidesOpen(r).map(function (x) { return { side: x[0], seal: RACK.seal(agreement.contract_ref, x[1]) }; }); }
+  function testedWords(r, words) { return sidesOpen(r).filter(function (x) { return x[1].run.tested_to; }).map(function (x) { return (x[0] === 'buyer' ? 'Buyer ' : 'Provider ') + words(x[1].run.tested_to); }); }
+  function wholeWords(r) { var names = sidesOpen(r).map(function (x) { return x[0]; }); return 'Every criterion in the agreement is met' + (names.length === 1 ? ' in ' + sideWords(names) + ' results' : '') + '.'; }
   function tally(r) {
     var v = verdicts(r), out = { all: v.length, passed: 0, words: [] };
-    ['Failed', 'No result', 'Not checked'].forEach(function (word) {
-      var named = v.filter(function (x) { return x.word === word; }).map(function (x) { return x.name; });
+    ['Failed', 'Sides differ', 'No result', 'Not checked'].forEach(function (word) {
+      var named = v.filter(function (x) { return x.joint === word; }).map(function (x) { return x.name; });
       if (named.length) out.words.push(word + ': ' + named.join(', '));
     });
-    out.passed = v.filter(function (x) { return x.word === 'Passed'; }).length;
+    out.passed = v.filter(function (x) { return x.joint === 'Passed'; }).length;
     return out;
   }
-  function resultWords(r) { return tally(r).words.join('. ') || 'Passed'; }
+  function resultWords(r) { return tally(r).words.join(' · ') || 'Passed'; }
   function standing(r) {                // where the rack stands, and the count behind it
     var terms = agreement[RACK.TERMS], starts = terms ? RACK.startsWith(terms, r.ready_for_test_at, r.validation_report_at) : '', due = starts ? RACK.noticeDue(terms, starts) : null, at = now();
     var passed = Boolean(due) && at >= due.epoch, answered = r.answered_at ? timeWords(r.answered_at) : '', words;
@@ -153,7 +168,7 @@
   }
   function rackSections(rack) {
     var r = round(rack), s = standing(r), t = tally(r), out = scheduleOf(r);
-    var terms = agreement[RACK.TERMS], waits = Boolean(terms && terms.waits_for_validation_report), seal = r.files.length ? RACK.seal(agreement.contract_ref, r) : '';
+    var terms = agreement[RACK.TERMS], waits = Boolean(terms && terms.waits_for_validation_report), seals = sealsOf(r);
     var repair = terms && r.answer === 'rejected' && r.answered_at ? RACK.repairDue(terms, r.answered_at) : null;
     var days = s.left === null ? (r.answer ? figure('Answer', r.answer === 'accepted' ? 'Accepted' : 'Rejected', '', s.answered + (repair ? '. Repair due ' + dueWords(repair) : '')) :
       figure('Time to answer', '—', '', !terms ? 'The agreement file states no notice terms.' : waits ? 'Enter when the ready-for-test notice and the validation report were delivered.' : 'Enter when the ready-for-test notice was delivered.')) :
@@ -161,29 +176,29 @@
     var answer = choice('answer', [['', 'Not answered yet'], ['accepted', 'Accepted'], ['rejected', 'Rejection notice sent']], r.answer, function (v) { r.answer = v; r.answered_at = v ? RACK.stampAt(RACK.wallText(now(), zone()), zone()) : ''; });
     var rows = delivery(rack, 'Ready-for-test notice delivered', 'ready', 'ready_for_test_at');
     if (waits) rows = rows.concat(delivery(rack, 'Validation report delivered', 'report', 'validation_report_at'));
-    if (!r.times_stated && r.files.length) rows = rows.concat(testTime(r, 'Your tests began', 'tested-from', 'tested_from'), testTime(r, 'Your tests ended', 'tested-to', 'tested_to'));
-    var form = h('div', 'k-form', rows.concat(control('Your answer to the provider', 'answer', [answer, r.answer ? clock('answered', r.answered_at, function (v) { r.answered_at = v; }) : null])));
-    if (r.answer) form.querySelector('#answered').setAttribute('aria-label', 'When you answered');
-    var told = r.run.tested_to ? 'Tested ' + dayWords(RACK.wallText(RACK.instant(r.run.tested_to, 'the time'), zone()).slice(0, 10)) : r.files.length ? '' : 'Your results are not open yet';
+    if (!r.times_stated && r.files.length) rows = rows.concat(testTime(r, 'Buyer’s tests began', 'tested-from', 'tested_from'), testTime(r, 'Buyer’s tests ended', 'tested-to', 'tested_to'));
+    var form = h('div', 'k-form', rows.concat(control('Buyer’s answer', 'answer', [answer, r.answer ? clock('answered', r.answered_at, function (v) { r.answered_at = v; }) : null])));
+    if (r.answer) form.querySelector('#answered').setAttribute('aria-label', 'When the buyer answered');
+    var told = testedWords(r, function (at) { return 'tested ' + dayWords(RACK.wallText(RACK.instant(at, 'the time'), zone()).slice(0, 10)); }).concat(r.files.length ? [] : 'The buyer’s results are not open yet').join(' · ');
     var top = section('Rack ' + rack.rack, [told, rack.rounds.length > 1 ? 'round ' + rack.rounds.length : ''].filter(Boolean).join(' · '), [
-      h('div', 'r-figs', [figure('Criteria passed', t.passed + ' of ' + t.all, '', resultWords(r) === 'Passed' ? 'Every criterion in the agreement is met.' : resultWords(r) + '.'), days]), form, countDetails(s.due)]);
+      h('div', 'r-figs', [figure('Criteria passed', t.passed + ' of ' + t.all, '', resultWords(r) === 'Passed' ? wholeWords(r) : resultWords(r) + '.'), days]), form, countDetails(s.due)]);
     top.id = 'rack';
-    var theirs = providerOf(r), parts = [top, section('Criteria', agreement.contract_ref, verdicts(r).map(function (v, i) { return v.person ? personCriterion(r, v, i) : criterion(r, v, theirs); }))];
+    var parts = [top, section('Criteria', agreement.contract_ref, verdicts(r).map(function (v, i) { return v.person ? personCriterion(r, v, i) : criterion(r, v); }))];
     if (out.document && r.answer !== 'accepted') parts.push(noticeSection(r, out, s));
     var notes = out.cautions.filter(function (c) { return !/^(The notice (is|was) due|No deadline is counted)/.test(c); });
     var acts = [];
-    if (out.document) acts.push(button('Rejection schedule', function () { print(schedulePaper(out.document, out.due), 'Rejection schedule ' + rack.rack); }));
-    if (!sample && seal) {
-      var mail = h('a', 'ghost', 'Email the seal');
-      mail.href = 'mailto:purr@psyche-0.com?subject=' + encodeURIComponent('Seal · ' + agreement.contract_ref + ' · ' + rack.rack) + '&body=' + encodeURIComponent('Rack ' + rack.rack + '\n' + seal + '\n');
+    if (out.document) acts.push(button('Schedule of unmet criteria', function () { print(schedulePaper(out.document, out.due), 'Schedule of unmet criteria ' + rack.rack); }));
+    if (!sample) seals.forEach(function (x) {
+      var mail = h('a', 'ghost', 'Email the ' + x.side + '’s seal');
+      mail.href = 'mailto:purr@psyche-0.com?subject=' + encodeURIComponent('Seal · ' + agreement.contract_ref + ' · ' + rack.rack + ' · ' + x.side) + '&body=' + encodeURIComponent('Rack ' + rack.rack + ', the ' + x.side + '’s results\n' + x.seal + '\n');
       acts.push(mail);
-    }
-    parts.push(section('Before you answer', '', [
-      h('ul', 'k-note', notes.map(function (n) { return h('li', '', n); }).concat(seal ? h('li', '', 'The seal is one SHA-256 over every file in this rack’s folder. A copy of the folder gives the same seal. Email it the day the tests run, and PSYCHE keeps it with the time it arrived.') : [])),
-      seal ? h('p', 'k-seal', seal) : null, h('div', 'row-cta', acts)]));
+    });
+    parts.push(section('Before the answer', '', [
+      h('ul', 'k-note', notes.map(function (n) { return h('li', '', n); }).concat(seals.length ? h('li', '', 'A seal is one SHA-256 over every file in one side’s folder for this rack. A copy of the folder gives the same seal. Either side can email its seal the day its tests run, and PSYCHE keeps it with the time it arrived.') : []))]
+      .concat(seals.map(function (x) { return h('p', 'k-seal', (x.side === 'buyer' ? 'Buyer ' : 'Provider ') + x.seal); }), h('div', 'row-cta', acts))));
     return parts;
   }
-  /* What the buyer's rejection notice names, against what this page found. */
+  /* What the rejection notice names, against what this page found. */
   function noticeSection(r, out, s) {
     var all = RACK.failures(out.document), attached = r.attached === out.document.document_digest, left = RACK.leftOut(out.document, r.attached, r.named), begun = r.answer === 'rejected' || r.named.length || r.attached;
     function tick(id, text, on, off, change) {
@@ -192,23 +207,23 @@
       entered(box, id, function () { change(box.checked); });
       return label;
     }
-    var kids = [h('p', 'r-p', 'Tick each failure your notice names, or the schedule if the notice attaches it.'),
-      tick('attached', 'The notice attaches the rejection schedule from this page', attached, false, function (on) { r.attached = on ? out.document.document_digest : ''; })]
+    var kids = [h('p', 'r-p', 'Tick each failure the notice names, or the schedule if the notice attaches it.'),
+      tick('attached', 'The notice attaches the schedule from this page', attached, false, function (on) { r.attached = on ? out.document.document_digest : ''; })]
       .concat(all.map(function (f, i) {
         return tick('named-' + i, f, attached || r.named.indexOf(f) >= 0, attached, function (on) { r.named = r.named.filter(function (x) { return x !== f; }).concat(on ? f : []); });
       }));
-    if (r.attached && !attached) kids.push(h('p', 'k-warn', 'The schedule has changed since you attached it. Print it again and attach the new one.'));
-    if (begun && left.length) kids.push(h('p', 'k-warn', 'Your notice leaves out ' + plural(left.length, 'failure', 'failures') + '. ' +
-      (!s.due ? '' : now() >= s.due.epoch ? 'The time to add ' + (left.length === 1 ? 'it' : 'them') + ' ran until ' + lastMoment(s.due) + '. ' : 'Add ' + (left.length === 1 ? 'it' : 'them') + ' by ' + lastMoment(s.due) + '. ') +
+    if (r.attached && !attached) kids.push(h('p', 'k-warn', 'The schedule has changed since the notice attached it. Print it again and attach the new one.'));
+    if (begun && left.length) kids.push(h('p', 'k-warn', 'The notice leaves out ' + plural(left.length, 'failure', 'failures') + '. ' +
+      (!s.due ? '' : now() >= s.due.epoch ? 'The time to add ' + (left.length === 1 ? 'it' : 'them') + ' ran until ' + lastMoment(s.due) + '. ' : 'The buyer can add ' + (left.length === 1 ? 'it' : 'them') + ' until ' + lastMoment(s.due) + '. ') +
       'A failure the notice does not name may be lost for this rack.'));
-    return section('Your rejection notice', (all.length - left.length) + ' of ' + all.length + ' named', kids);
+    return section('The rejection notice', (all.length - left.length) + ' of ' + all.length + ' named', kids);
   }
   function countDetails(due) {
     if (!due) return null;
     return h('details', 'k-more', [h('summary', '', 'How the days are counted'), h('ul', '', due.counted.map(function (d, i) { return h('li', '', (i + 1) + '. ' + dayWords(d)); })
       .concat(due.skipped.map(function (x) { return h('li', '', dayWords(x.date) + ', ' + x.why + ', passed over'); })))]);
   }
-  function wordOf(v) { return h('span', 'k-word ' + (v.word === 'Passed' ? 'pass' : v.word === 'Failed' ? 'fail' : ''), v.word); }
+  function wordOf(v) { return h('span', 'k-word ' + (v.joint === 'Passed' ? 'pass' : v.joint === 'Failed' ? 'fail' : ''), v.joint); }
   function measured(v) {
     if (v.shown.said) return v.shown.said;
     if (v.word !== 'Passed') return v.shown.gaps.slice(0, 3).join('; ');
@@ -219,8 +234,8 @@
     return h('div', '', [h('div', 'k-lab', label), v ? h('p', 'got', measured(v).replace(/^./, function (x) { return x.toUpperCase(); })) : null,
       v && v.reading ? h('p', 'k-stand ' + (v.word === 'Failed' ? 'fail' : v.word === 'Passed' ? 'pass' : ''), v.word === 'Failed' ? 'Below the floor' : v.word === 'Passed' ? 'Meets the floor' : 'No result') : null].concat(kids || []));
   }
-  function criterion(r, v, theirs) {
-    var c = agreement[RACK.CRITERIA][v.channel], reading = theirs ? theirs.readings[v.channel] : null, other = reading ? verdict(v.channel, reading, '') : null, more = v.shown.details, opened = r.provider && r.provider.readings[v.channel], enter = null;
+  function criterion(r, v) {
+    var c = agreement[RACK.CRITERIA][v.channel], other = v.other, more = v.shown.details, opened = r.provider && r.provider.readings[v.channel], enter = null;
     if (!opened) {                      // a report may print the figure with no output file behind it
       enter = h('div', 'k-enter', [field('stated-' + v.channel, r.stated[v.channel], 'From its report', function (value) {
         try { if (value) RACK.statedReading(v.channel, c, value); if (value) r.stated[v.channel] = value; else delete r.stated[v.channel]; } catch (e) { if (!(e instanceof RACK.Refusal)) throw e; say('Enter the provider’s figure as a number, as 836.14.'); }
@@ -229,8 +244,8 @@
       enter.firstChild.setAttribute('aria-label', 'The provider’s ' + v.name + ' figure, in ' + c.unit);
     }
     return h('div', 'k-item', [h('span', 'cl', c.clause || ''),
-      h('div', '', [h('h3', '', v.name), h('p', '', RACK.required(v.channel, c) + '.'), h('div', 'k-two', [side('Your run', v), side('Provider', other, enter ? [enter] : [])]),
-        more.length ? h('details', 'k-more', [h('summary', '', 'Each of your readings below the floor'), h('ul', '', more.map(function (d) { return h('li', '', d); }))]) : null,
+      h('div', '', [h('h3', '', v.name), h('p', '', RACK.required(v.channel, c) + '.'), h('div', 'k-two', [side('Buyer', v), side('Provider', other, enter ? [enter] : [])]),
+        more.length ? h('details', 'k-more', [h('summary', '', 'Each of the buyer’s readings below the floor'), h('ul', '', more.map(function (d) { return h('li', '', d); }))]) : null,
         other && other.shown.details.length ? h('details', 'k-more', [h('summary', '', 'Each of the provider’s readings below the floor'), h('ul', '', other.shown.details.map(function (d) { return h('li', '', d); }))]) : null]),
       wordOf(v)]);
   }
@@ -245,7 +260,7 @@
     if (file) file.setAttribute('aria-label', 'The file ' + c.criterion + ' rests on');
     return h('div', 'k-item', [h('span', 'cl', c.clause),
       h('div', '', [h('h3', '', c.criterion), h('p', '', c.required.replace(/[.]+$/, '') + '.'),
-        h('div', 'k-enter', [result, f.result === 'not_met' ? field(id + '-found', f.found, 'What you found', set('found')) : null, f.result === 'not_met' ? file : null])]),
+        h('div', 'k-enter', [result, f.result === 'not_met' ? field(id + '-found', f.found, 'What was found', set('found')) : null, f.result === 'not_met' ? file : null])]),
       wordOf(v)]);
   }
   function keepSection() {
@@ -277,14 +292,14 @@
     return kids;
   }
   function statusPaper() {
-    var rows = racks.map(function (rack) { var r = round(rack), s = standing(r); return { rack: rack.rack, words: (rack.rounds.length > 1 ? 'Round ' + rack.rounds.length + '. ' : '') + s.words, r: r, s: s, seal: r.files.length ? RACK.seal(agreement.contract_ref, r) : '' }; });
+    var rows = racks.map(function (rack) { var r = round(rack), s = standing(r); return { rack: rack.rack, words: (rack.rounds.length > 1 ? 'Round ' + rack.rounds.length + '. ' : '') + s.words, r: r, s: s }; }), open = ['buyer', 'provider'].filter(function (n) { return racks.some(function (rack) { return sidesOpen(round(rack)).some(function (x) { return x[0] === n; }); }); });
     return [h('h1', '', 'Rack acceptance status'),
       h('p', '', 'Contract ' + agreement.contract_ref + '.' + parties() + ' As of ' + timeWords(RACK.stampAt(RACK.wallText(now(), zone()), zone())) + '.'),
       table(['Rack', 'Status', 'Ready for test', 'Tested', 'Answered'], rows.map(function (x) {
-        return [x.rack, x.words, x.r.ready_for_test_at ? timeWords(x.r.ready_for_test_at) : '', x.r.run.tested_to ? timeWords(x.r.run.tested_to) : '', x.s.answered];
+        return [x.rack, x.words, x.r.ready_for_test_at ? timeWords(x.r.ready_for_test_at) : '', testedWords(x.r, timeWords).join('; '), x.s.answered];
       })),
-      h('p', '', 'The buyer prepared this status from its own record. The test files stay with the buyer. Each seal below is one SHA-256 over the files in a rack’s folder.'),
-      table(['Rack', 'Seal'], rows.map(function (x) { return [x.rack, x.seal]; }))];
+      h('p', '', 'Prepared from ' + sideWords(open) + ' results. Each side keeps its own test files. Each seal below is one SHA-256 over the files in that side’s folder for the rack.'),
+      table(['Rack', 'Side', 'Seal'], rows.reduce(function (out, x) { return out.concat(sealsOf(x.r).map(function (y) { return [x.rack, y.side === 'buyer' ? 'Buyer' : 'Provider', y.seal]; })); }, []))];
   }
   function print(kids, title) {
     var before = document.title, paper = $('print');

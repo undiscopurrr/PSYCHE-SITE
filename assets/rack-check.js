@@ -568,13 +568,13 @@
     CHANNELS.filter(function (c) { return has(side.readings, c) || has(theirReadings, c); }).forEach(function (channel) {
       var none = { said: '', details: [], gaps: [], paths: [] }, r = get(side.readings, channel), theirs = get(theirReadings, channel), criterion = criteria[channel], name = NAMES[channel];
       var s = r ? shown(channel, r) : none, t = theirs ? shown(channel, theirs) : none, spared = r ? gpusIn(faults(r)) : 0;
-      if (s.gaps.length) cautions.push(name + ': ' + s.gaps.slice(0, 6).join('; ') + (s.gaps.length > 6 ? '; and ' + (s.gaps.length - 6) + ' more' : '') + '. That is a test without a result, not a failure, and it is not in the schedule. Run it again before the deadline if you rely on it.');
+      if (s.gaps.length) cautions.push(name + ': ' + s.gaps.slice(0, 6).join('; ') + (s.gaps.length > 6 ? '; and ' + (s.gaps.length - 6) + ' more' : '') + '. That is a test without a result, not a failure, and it is not in the schedule. Run it again before the deadline if the notice is to rely on it.');
       if (spared && !s.said) cautions.push(name + ': ' + spared + ' of ' + r.subjects_measured + " GPUs tested did not pass. The contract's floor leaves room for that, so it is not in the schedule.");
       (r && r.failed_tests_the_contract_does_not_name || []).forEach(function (test) { cautions.push(name + ': the test ' + test + ' also failed. The contract does not name it, so it is not in the schedule.'); });
       if (s.said && theirs && theirs.meets_floor) disputed.push(name + ' (' + theirs.reading + ' ' + theirs.unit + ')');
       if (!s.said && t.said) {
         byProvider.push(channel);
-        cautions.push(name + ': ' + (r ? 'your run shows no failure' : 'you have no reading') + ", and the provider's own figure is below the floor. The schedule relies on the provider's figures for this item.");
+        cautions.push(name + ': ' + (r ? "the buyer's run shows no failure" : 'the buyer has no reading') + ", and the provider's own figure is below the floor. The schedule relies on the provider's figures for this item.");
       }
       if (!s.said && !t.said) return;
       var from = s.said ? r : theirs, seen = s.said ? s : t;
@@ -595,21 +595,21 @@
     cautions = cautions.concat(unanswered(people, findings));
     bare = items.filter(function (i) { return !i.files.length; }).map(function (i) { return i.criterion; });
     if (bare.length) cautions.push('No result file stands behind ' + bare.join(', ') + '. Name the test results the notice relies on.');
-    Object.keys(side.unread).forEach(function (channel) { if (byProvider.indexOf(channel) < 0) cautions.push(NAMES[channel] + ': ' + side.unread[channel] + '. It has no reading, so it is not in the schedule. Run it before the deadline if you rely on it.'); });
+    Object.keys(side.unread).forEach(function (channel) { if (byProvider.indexOf(channel) < 0) cautions.push(NAMES[channel] + ': ' + side.unread[channel] + '. It has no reading, so it is not in the schedule. Run it before the deadline if the notice is to rely on it.'); });
     var others = run.files_not_read || [];
     if (others.length) cautions.push(others.length + (others.length === 1 ? ' file holds' : ' files hold') + ' no test output read here: ' + others.slice(0, 6).join(', ') + (others.length > 6 ? ' and ' + (others.length - 6) + ' more' : '') + '.');
     if (side.too_large.length) cautions.push('Too large to read here, and outside the seal: ' + side.too_large.join(', ') + '.');
     if (Object.keys(side.readings).length && !run.tested_to) cautions.push('Nobody has said when the tests ran. Enter when they began and ended, and the schedule prints it.');
-    if (disputed.length) cautions.push("The provider's own tests meet the floor on " + disputed.join(', ') + '. Expect it to dispute ' + (disputed.length === 1 ? 'this item.' : 'these items.'));
-    if (provider && provider.run && !sameRack(provider, side)) cautions.unshift("The two sides' files are not of the same rack. Settle which rack this is before you send anything.");
+    if (disputed.length) cautions.push('The two sides differ on ' + disputed.join(', ') + ". The provider's own tests meet the floor. Compare the two runs before the answer.");
+    if (provider && provider.run && !sameRack(provider, side)) cautions.unshift("The two sides' files are not of the same rack. Settle which rack this is before anything is sent.");
     var starts = terms ? startsWith(terms, deliveredAt, reportAt) : '', due = starts ? noticeDue(terms, starts) : null;
     if (!due) cautions.push(terms && terms.waits_for_validation_report ? 'No deadline is counted: the days start with the ready-for-test notice and the validation report, and the delivery of both is needed.' : "No deadline is counted: the contract's notice terms and the delivery of the ready-for-test notice are both needed.");
     else {
       var left = daysLeft(terms, due, now);
       cautions.unshift(left ? 'The notice is due ' + due.closes_local + ', ' + left + ' business ' + (left === 1 ? 'day' : 'days') + ' left.' : 'The notice was due ' + due.closes_local + '. That time has passed.');
     }
-    if (terms && terms.production_use_accepts) cautions.push('Keep production work off this rack: under the contract, using it for production accepts it.');
-    if (terms && items.length) cautions.push('Read the list against the contract before you send it. A defect left out of the notice may be lost for this rack.');
+    if (terms && terms.production_use_accepts) cautions.push('Production work on this rack accepts it under the contract.');
+    if (terms && items.length) cautions.push('Read the list against the contract before the notice goes out. A defect left out of the notice may be lost for this rack.');
     if (!items.length) return { document: null, cautions: cautions, due: due };
     var document = {
       kind: 'psyche.rack.rejection_schedule', contract_ref: agreement.contract_ref, rack: String(run.rack).trim(),
