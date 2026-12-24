@@ -244,8 +244,8 @@
 
   function ncclText(entry) {
     var body = entry.text, named = /^# Collective test (?:starting|concluded):[ \t]*(\S+)/m.exec(body), ranks = [], columns = [], rows = [], m;
-    var rank = /^#[ \t]+Rank[ \t]+(\d+)[ \t]+(?:Group[ \t]+(\d+)[ \t]+)?Pid\b/gm;
-    while ((m = rank.exec(body))) ranks.push([parseInt(m[2] || '0', 10), parseInt(m[1], 10)]);
+    var rank = /^#[ \t]+Rank[ \t]+(\d+)[ \t]+(?:Group[ \t]+(\d+)[ \t]+)?Pid\b(?:[ \t]+\d+[ \t]+on[ \t]+(\S+))?/gm;
+    while ((m = rank.exec(body))) ranks.push([parseInt(m[2] || '0', 10), parseInt(m[1], 10), m[3] || '']);
     function places(name) { return columns.reduce(function (out, c, i) { return c === name ? out.concat(i) : out; }, []); }
     lines(body).forEach(function (line) {
       var tokens = words(line.charAt(0) === '#' ? line.slice(1) : line);
@@ -261,11 +261,21 @@
     var doc = json(entry), args = empty(doc.args) ? [''] : doc.args;
     var devices = (doc.config || {}).devices || doc.devices || [];
     return [String(args[0]).split('/').filter(Boolean).pop() || '',
-      devices.map(function (d) { return [int(has(d, 'group') ? d.group : 0), int(d.rank)]; }),
+      devices.map(function (d) { return [int(has(d, 'group') ? d.group : 0), int(d.rank), '']; }),
       (doc.results || []).map(function (row) {
         var sides = [row.out_of_place, row.in_place].filter(function (s) { return isObj(s) && Object.keys(s).length; });
         return { size: int(row.size), bus_bw: sides.map(function (s) { return s.bus_bw; }), nwrong: sides.map(function (s) { return s.nwrong === undefined ? null : s.nwrong; }) };
       })];
+  }
+  /* The ranks of one server in a run that spans many, once the run is as wide as the contract asks. */
+  function thisServer(channel, entry, ranks, across) {
+    if (isJson(entry)) refuse(channel + ': the run spans many servers; file its text output, which names the host of each GPU');
+    var wide = new Set(ranks.map(String)).size, host = String(entry.host || '');
+    tooMany(channel, wide, across.most, 'GPUs');
+    if (wide < across.least) refuse(channel + ': the run covers ' + wide + ' GPUs, and the contract asks for ' + across.least + ' or more');
+    var own = ranks.filter(function (r) { return r[2].toLowerCase() === host.toLowerCase(); });
+    if (!own.length) refuse(channel + ': the run lists no GPU on ' + (host || 'a host nobody named') + ". The folder carries the server's host name");
+    return own;
   }
   function readAllReduce(entries, criterion) {
     var channel = 'nccl_all_reduce', entry = one(entries, channel), read = (isJson(entry) ? ncclJson : ncclText)(entry);
@@ -273,8 +283,10 @@
     program = program || entry.test || '';
     if (program !== test && program !== test + '_mpi') refuse(channel + ': the output is of ' + (program || 'no named test') + ', the contract names ' + test);
     if (new Set(ranks.map(function (r) { return r[0]; })).size > 1) refuse(channel + ': the run is split into groups; one covers the rack');
-    var subjects = subjectsOf(criterion, channel), measured = new Set(ranks.map(String)).size;
-    if (!measured) refuse(channel + ': the output lists no GPU');
+    var subjects = subjectsOf(criterion, channel), across = get(criterion, 'run_covers'), measured;
+    if (!ranks.length) refuse(channel + ': the output lists no GPU');
+    if (across !== undefined) ranks = thisServer(channel, entry, ranks, across);
+    measured = new Set(ranks.map(String)).size;
     tooMany(channel, measured, subjects, 'GPUs');
     if (measured < subjects && isJson(entry)) refuse(channel + ': the JSON lists ' + measured + ' of ' + subjects + " GPUs; a run launched without MPI lists only rank zero's there, so file its text output");
     var size = criterion.size_bytes, at = rows.filter(function (r) { return r.size === size; });
@@ -348,6 +360,10 @@
       if (!number(c.floor, channel + ' floor').n) refuse(channel + ': a floor is above zero and carries its unit');
       var subjects = subjectsOf(c, channel);
       if (channel === 'gpu_diagnostics' && (!Number.isInteger(c.floor) || c.floor > subjects)) refuse(channel + ': the floor is a number of its ' + subjects + ' GPUs');
+      if (has(c, 'run_covers')) {
+        var across = c.run_covers, keys = isObj(across) ? Object.keys(across).sort().join() : '';
+        if (channel !== 'nccl_all_reduce' || keys !== 'least,most' || !Number.isInteger(across.least) || !Number.isInteger(across.most) || !(subjects <= across.least && across.least <= across.most)) refuse(channel + ': run_covers states the least and the most GPUs of an all-reduce run across servers');
+      }
     });
     return criteria;
   }
@@ -376,7 +392,8 @@
     var out = {};
     Object.keys(criteria).sort(byCode).forEach(function (c) { if (CHANNELS.indexOf(c) < 0) refuse('the contract states a floor on ' + c + ', which nothing here reads'); });
     CHANNELS.filter(function (c) { return has(criteria, c); }).forEach(function (channel) {
-      var criterion = criteria[channel], floor = number(criterion.floor, channel + ' floor'), entries = document.outputs[channel] || [], read;
+      var criterion = criteria[channel], floor = number(criterion.floor, channel + ' floor'), read;
+      var entries = (document.outputs[channel] || []).map(function (e) { return Object.assign({ host: str(document.run.rack) }, e); });
       if (!floor.n || !criterion.unit) refuse(channel + ': a floor is above zero and carries its unit');
       if (!entries.length) refuse(channel + ': the run names no output');
       try { read = READERS[channel][1](entries, criterion); } catch (e) { if (e instanceof Refusal) throw e; refuse(channel + ': an output of another shape'); }
@@ -422,7 +439,7 @@
   }
 
   // ---- the deadline ------------------------------------------------------------------------------
-  var REQUIRED = ['clause', 'business_days', 'waits_for_validation_report', 'counts_delivery_day', 'time_zone', 'closes_at', 'holidays', 'silence_accepts'];
+  var LENGTH = ['business_days', 'calendar_days'], REQUIRED = ['clause', 'waits_for_validation_report', 'counts_delivery_day', 'time_zone', 'closes_at', 'holidays', 'silence_accepts'];
   var OPTIONAL = ['production_use_accepts', 'repair_business_days', 'repair_counts_notice_day'];
   var DAY = 86400;
   function dayOf(iso) {                 // a calendar date as days since 1970, or null
@@ -466,9 +483,10 @@
     if (!isObj(terms)) refuse(TERMS + ' is an object');
     var missing = REQUIRED.filter(function (k) { return !has(terms, k); });
     if (missing.length) refuse(TERMS + ' does not state ' + missing.join(', '));
-    var unknown = Object.keys(terms).filter(function (k) { return REQUIRED.concat(OPTIONAL).indexOf(k) < 0; }).sort(byCode);
+    if (LENGTH.filter(function (k) { return has(terms, k); }).length !== 1) refuse(TERMS + ' states business_days or calendar_days, one of the two');
+    var unknown = Object.keys(terms).filter(function (k) { return REQUIRED.concat(LENGTH, OPTIONAL).indexOf(k) < 0; }).sort(byCode);
     if (unknown.length) refuse(TERMS + ' states ' + unknown.join(', ') + ', which nothing reads');
-    ['business_days', 'repair_business_days'].forEach(function (k) { if (has(terms, k) && !(Number.isInteger(terms[k]) && terms[k] >= 1 && terms[k] <= 366)) refuse(TERMS + '.' + k + ' is a number of days'); });
+    LENGTH.concat('repair_business_days').forEach(function (k) { if (has(terms, k) && !(Number.isInteger(terms[k]) && terms[k] >= 1 && terms[k] <= 366)) refuse(TERMS + '.' + k + ' is a number of days'); });
     if (has(terms, 'repair_business_days') !== has(terms, 'repair_counts_notice_day')) refuse(TERMS + ' states repair_business_days and repair_counts_notice_day together');
     ['waits_for_validation_report', 'counts_delivery_day', 'silence_accepts', 'production_use_accepts', 'repair_counts_notice_day'].forEach(function (k) { if (has(terms, k) && typeof terms[k] !== 'boolean') refuse(TERMS + '.' + k + ' is true or false'); });
     if (!String(terms.clause).trim()) refuse(TERMS + ".clause names the contract's clause");
@@ -476,18 +494,22 @@
     try { local(0, String(terms.time_zone)); } catch (e) { refuse(TERMS + '.time_zone: ' + terms.time_zone + ' is not a zone of the tz database, as America/New_York'); }
     if (!Array.isArray(terms.holidays)) refuse(TERMS + '.holidays is a list of dates');
     if (terms.holidays.some(function (d) { return typeof d !== 'string' || dayOf(d) === null; })) refuse(TERMS + '.holidays is a list of dates, as 2027-05-31');
+    if (terms.holidays.length && has(terms, 'calendar_days') && !has(terms, 'repair_business_days')) refuse(TERMS + ' counts calendar days, so its holidays pass over nothing');
     return terms;
   }
-  function count(terms, start, days, countsFirst) {
+  function count(terms, start, days, countsFirst, length) {
     var zone = String(terms.time_zone), day = Math.floor(local(start, zone) / DAY) + (countsFirst ? 0 : 1), counted = [], skipped = [];
     for (; counted.length < days; day += 1) {
       var week = (day + 4) % 7;         // 1970-01-01 was a Thursday; Sunday is 0
-      if (terms.holidays.indexOf(dateOf(day)) >= 0) skipped.push({ date: dateOf(day), why: 'holiday' });
+      if (length === 'calendar_days') counted.push(dateOf(day));
+      else if (terms.holidays.indexOf(dateOf(day)) >= 0) skipped.push({ date: dateOf(day), why: 'holiday' });
       else if (week === 0 || week === 6) skipped.push({ date: dateOf(day), why: 'weekend' });
       else counted.push(dateOf(day));
     }
     var last = counted[counted.length - 1], clock = terms.closes_at.split(':'), epoch = epochAt(dayOf(last) * DAY + clock[0] * 3600 + clock[1] * 60, zone);
-    return { clause: String(terms.clause), business_days: days, counted: counted, skipped: skipped, last_day: last, closes_at: utc(epoch), closes_local: last + ' ' + terms.closes_at + ' ' + zone, epoch: epoch };
+    var due = { clause: String(terms.clause), counted: counted, skipped: skipped, last_day: last, closes_at: utc(epoch), closes_local: last + ' ' + terms.closes_at + ' ' + zone, epoch: epoch };
+    due[length] = days;
+    return due;
   }
   /* The delivery the days run from: the ready-for-test notice's or, where the contract waits for
    * the validation report too, the later of the two. '' until each is known. */
@@ -497,8 +519,13 @@
     if (!readyAt || !reportAt) return '';
     return instant(reportAt, 'a delivery') > instant(readyAt, 'a delivery') ? reportAt : readyAt;
   }
-  function noticeDue(terms, deliveredAt) { return count(checkTerms(terms), instant(deliveredAt, "the ready-for-test notice's delivery"), terms.business_days, terms.counts_delivery_day); }
-  function repairDue(terms, rejectedAt) { return has(checkTerms(terms), 'repair_business_days') ? count(terms, instant(rejectedAt, 'the rejection notice'), terms.repair_business_days, terms.repair_counts_notice_day) : null; }
+  function noticeDue(terms, deliveredAt) {
+    var length = has(checkTerms(terms), 'calendar_days') ? 'calendar_days' : 'business_days';
+    return count(terms, instant(deliveredAt, "the ready-for-test notice's delivery"), terms[length], terms.counts_delivery_day, length);
+  }
+  function repairDue(terms, rejectedAt) { return has(checkTerms(terms), 'repair_business_days') ? count(terms, instant(rejectedAt, 'the rejection notice'), terms.repair_business_days, terms.repair_counts_notice_day, 'business_days') : null; }
+  /* n days of the kind the contract counts: '2 business days', or '2 days' on the calendar. */
+  function dayWords(due, n) { return n + (has(due, 'business_days') ? ' business' : '') + (n === 1 ? ' day' : ' days'); }
   function daysLeft(terms, due, now) {
     if (now >= due.epoch) return 0;
     var today = dateOf(Math.floor(local(now, String(terms.time_zone)) / DAY));
@@ -509,7 +536,7 @@
   function required(channel, c) {
     if (channel === 'gpu_diagnostics') return (c.floor === c.subjects ? 'All ' + c.subjects + ' GPUs pass' : 'At least ' + c.floor + ' of ' + c.subjects + ' GPUs pass') + ' each of: ' + c.tests.join(', ');
     if (channel === 'nvlink_bandwidth') return 'At least ' + c.floor + ' ' + c.unit + ' between GPUs, lowest pair, ' + (c.direction === 'both' ? 'both directions together' : 'each direction') + ', in ' + c.test;
-    if (channel === 'nccl_all_reduce') return 'At least ' + c.floor + ' ' + c.unit + ' bus bandwidth across ' + c.subjects + ' GPUs at ' + commas(c.size_bytes) + ' bytes, in ' + c.test + (c.data_check ? ', with no wrong data' : '');
+    if (channel === 'nccl_all_reduce') return 'At least ' + c.floor + ' ' + c.unit + ' bus bandwidth across ' + (c.run_covers ? 'a run of ' + c.run_covers.least + ' to ' + c.run_covers.most + ' GPUs that includes these ' + c.subjects : c.subjects + ' GPUs') + ' at ' + commas(c.size_bytes) + ' bytes, in ' + c.test + (c.data_check ? ', with no wrong data' : '');
     return 'At least ' + c.floor + ' ' + c.unit + ' on every one of ' + c.subjects + ' ports at ' + commas(c.size_bytes) + ' bytes, in ' + c.test;
   }
   function faults(r) { return (r.not_passed || []).filter(function (n) { return FAULT.indexOf(n.status) >= 0; }); }
@@ -551,10 +578,10 @@
     var serials = [one, other].map(function (side) { return (side.readings.gpu_diagnostics || {}).gpu_serials_digest; });
     return !serials[0] || !serials[1] || serials[0] === serials[1];
   }
-  function unanswered(people, findings) {
+  function unanswered(people, findings, unit) {
     var open = people.filter(function (c) { return ['met', 'not_met'].indexOf((get(findings || {}, c.criterion) || {}).result) < 0; })
       .map(function (c) { return c.criterion + ' (' + c.clause + ')'; });
-    return open.length ? ['Not checked yet: ' + open.join(', ') + '. No test tool prints ' + (open.length === 1 ? 'it' : 'them') + ', so a person checks. A failure left out of the notice may be lost for this rack.'] : [];
+    return open.length ? ['Not checked yet: ' + open.join(', ') + '. No test tool prints ' + (open.length === 1 ? 'it' : 'them') + ', so a person checks. A failure left out of the notice may be lost for this ' + unit + '.'] : [];
   }
 
   /* The schedule for one rack and the cautions for the person who sends it: {document, cautions, due}.
@@ -563,7 +590,7 @@
    * null where neither side's run shows a criterion below its floor and no person found one not met. */
   function schedule(agreement, side, deliveredAt, now, more) {
     more = more || {};
-    var items = [], cautions = [], criteria = agreement[CRITERIA], people = agreement[PEOPLE], terms = agreement[TERMS] || null, run = side.run;
+    var items = [], cautions = [], criteria = agreement[CRITERIA], people = agreement[PEOPLE], terms = agreement[TERMS] || null, run = side.run, unit = agreement.unit || 'rack';
     var provider = more.provider || null, reportAt = more.report_at || '', findings = more.findings || {}, theirReadings = provider ? provider.readings : {}, disputed = [], byProvider = [], bare = [];
     CHANNELS.filter(function (c) { return has(side.readings, c) || has(theirReadings, c); }).forEach(function (channel) {
       var none = { said: '', details: [], gaps: [], paths: [] }, r = get(side.readings, channel), theirs = get(theirReadings, channel), criterion = criteria[channel], name = NAMES[channel];
@@ -592,7 +619,7 @@
         files: file ? [{ path: file.path, sha256: file.sha256 }] : []
       });
     });
-    cautions = cautions.concat(unanswered(people, findings));
+    cautions = cautions.concat(unanswered(people, findings, unit));
     bare = items.filter(function (i) { return !i.files.length; }).map(function (i) { return i.criterion; });
     if (bare.length) cautions.push('No result file stands behind ' + bare.join(', ') + '. Name the test results the notice relies on.');
     Object.keys(side.unread).forEach(function (channel) { if (byProvider.indexOf(channel) < 0) cautions.push(NAMES[channel] + ': ' + side.unread[channel] + '. It has no reading, so it is not in the schedule. Run it before the deadline if the notice is to rely on it.'); });
@@ -601,15 +628,15 @@
     if (side.too_large.length) cautions.push('Too large to read here, and outside the seal: ' + side.too_large.join(', ') + '.');
     if (Object.keys(side.readings).length && !run.tested_to) cautions.push('Nobody has said when the tests ran. Enter when they began and ended, and the schedule prints it.');
     if (disputed.length) cautions.push('The two sides differ on ' + disputed.join(', ') + ". The provider's own tests meet the floor. Compare the two runs before the answer.");
-    if (provider && provider.run && !sameRack(provider, side)) cautions.unshift("The two sides' files are not of the same rack. Settle which rack this is before anything is sent.");
+    if (provider && provider.run && !sameRack(provider, side)) cautions.unshift("The two sides' files are not of the same " + unit + '. Settle which ' + unit + ' this is before anything is sent.');
     var starts = terms ? startsWith(terms, deliveredAt, reportAt) : '', due = starts ? noticeDue(terms, starts) : null;
     if (!due) cautions.push(terms && terms.waits_for_validation_report ? 'No deadline is counted: the days start with the ready-for-test notice and the validation report, and the delivery of both is needed.' : "No deadline is counted: the contract's notice terms and the delivery of the ready-for-test notice are both needed.");
     else {
       var left = daysLeft(terms, due, now);
-      cautions.unshift(left ? 'The notice is due ' + due.closes_local + ', ' + left + ' business ' + (left === 1 ? 'day' : 'days') + ' left.' : 'The notice was due ' + due.closes_local + '. That time has passed.');
+      cautions.unshift(left ? 'The notice is due ' + due.closes_local + ', ' + dayWords(due, left) + ' left.' : 'The notice was due ' + due.closes_local + '. That time has passed.');
     }
-    if (terms && terms.production_use_accepts) cautions.push('Production work on this rack accepts it under the contract.');
-    if (terms && items.length) cautions.push('Read the list against the contract before the notice goes out. A defect left out of the notice may be lost for this rack.');
+    if (terms && terms.production_use_accepts) cautions.push('Production work on this ' + unit + ' accepts it under the contract.');
+    if (terms && items.length) cautions.push('Read the list against the contract before the notice goes out. A defect left out of the notice may be lost for this ' + unit + '.');
     if (!items.length) return { document: null, cautions: cautions, due: due };
     var document = {
       kind: 'psyche.rack.rejection_schedule', contract_ref: agreement.contract_ref, rack: String(run.rack).trim(),
@@ -617,6 +644,7 @@
       ready_for_test_at: deliveredAt || '', validation_report_at: reportAt, notice_due: due ? due.closes_local : '', tested_from: run.tested_from, tested_to: run.tested_to,
       tested_by: run.tested_by || '', items: items
     };
+    if (unit !== 'rack') document.unit = unit;
     document.document_digest = digest(document);
     return { document: document, cautions: cautions, due: due };
   }
@@ -643,6 +671,7 @@
   }
   function agreement(doc) {
     if (!isObj(doc) || doc.kind !== 'psyche.rack.agreement' || !doc.contract_ref) refuse('This is not an agreement file from PSYCHE.');
+    if (has(doc, 'unit') && ['rack', 'server'].indexOf(doc.unit) < 0) refuse('This agreement file accepts something other than a rack or a server at a time.');
     checkCriteria(doc[CRITERIA]);
     if (!has(doc, PEOPLE)) refuse('This agreement file does not list the criteria a person checks. Ask PSYCHE for a new one.');
     checkPeople(doc[PEOPLE]);
@@ -652,24 +681,37 @@
 
   /* The racks in what a person opened: one per folder that holds run.json; else, where a folder
    * holds folders that each carry outputs of more than one tool, one per such folder; else one.
-   * ``outside`` lists the files that lie in no rack's folder. */
-  function racksIn(files) {
+   * ``outside`` lists the files that lie in no rack's folder. Where a contract accepts servers
+   * that ran one all-reduce together, its output lies beside their folders, each named by its host: it is
+   * then read, and sealed, with every server it lists. */
+  function racksIn(files, agreement) {
     files = files.filter(function (f) { return f.path.split('/').pop().charAt(0) !== '.'; });
     var tops = {}, prefixes = [], manifests = files.filter(function (f) { return f.path.split('/').pop() === MANIFEST; });
+    var across = get(agreement, 'unit') === 'server' || Boolean(get(get(get(agreement, CRITERIA), 'nccl_all_reduce'), 'run_covers')), runs = [];
     function under(prefix, name) { return { rack: name, files: files.filter(function (f) { return f.path.indexOf(prefix) === 0; }).map(function (f) { return { path: f.path.slice(prefix.length), bytes: f.bytes }; }) }; }
     function last(prefix) { return prefix.split('/').filter(Boolean).pop() || 'Rack'; }
     function split() {
+      var racks = prefixes.sort(byCode).map(function (p) { return under(p, last(p)); }), read = [];
+      racks.forEach(function (rack) {
+        var held = rack.files.map(function (f) { return f.path; });
+        runs.forEach(function (run) {
+          if (run.hosts.indexOf(rack.rack.toLowerCase()) < 0 || held.indexOf(run.name) >= 0) return;
+          rack.files.push({ path: run.name, bytes: run.bytes }); read.push(run.path);
+        });
+      });
       return {
-        racks: prefixes.sort(byCode).map(function (p) { return under(p, last(p)); }),
-        outside: files.map(function (f) { return f.path; }).filter(function (path) { return !prefixes.some(function (p) { return path.indexOf(p) === 0; }); })
+        racks: racks,
+        outside: files.map(function (f) { return f.path; }).filter(function (path) { return read.indexOf(path) < 0 && !prefixes.some(function (p) { return path.indexOf(p) === 0; }); })
       };
     }
     if (manifests.length) { prefixes = manifests.map(function (f) { return f.path.slice(0, f.path.length - MANIFEST.length); }); return split(); }
     files.forEach(function (f) {
-      var parts = f.path.split('/'), key = parts.length > 2 ? parts[0] + '/' + parts[1] + '/' : '', channel = readable(f) ? sniff(DECODER.decode(f.bytes)) : '';
+      var parts = f.path.split('/'), key = parts.length > 2 ? parts[0] + '/' + parts[1] + '/' : '', body = readable(f) ? DECODER.decode(f.bytes) : '', channel = sniff(body);
       if (channel) (tops[key] = tops[key] || new Set()).add(channel);
+      if (across && !key && channel === 'nccl_all_reduce') runs.push({ path: f.path, name: parts[parts.length - 1], bytes: f.bytes, hosts: ncclText({ path: f.path, text: body })[1].map(function (r) { return r[2].toLowerCase(); }) });
     });
-    prefixes = Object.keys(tops).filter(function (key) { return key && tops[key].size > 1; });
+    var beside = Object.keys(tops).some(function (key) { return key && runs.some(function (run) { return run.hosts.indexOf(last(key).toLowerCase()) >= 0; }); });
+    prefixes = Object.keys(tops).filter(function (key) { return key && (beside || tops[key].size > 1); });
     if (prefixes.length) return split();
     var root = files.length && files.every(function (f) { return f.path.indexOf('/') > 0; }) ? files[0].path.split('/')[0] + '/' : '';
     return { racks: [under(root, last(root))], outside: [] };
@@ -678,6 +720,6 @@
   root.RACK = {
     CRITERIA: CRITERIA, PEOPLE: PEOPLE, TERMS: TERMS, MANIFEST: MANIFEST, CHANNELS: CHANNELS, NAMES: NAMES, Refusal: Refusal, agreement: agreement, racksIn: racksIn,
     readSide: readSide, statedReading: statedReading, required: required, shown: shown, schedule: schedule, failures: failures, leftOut: leftOut, seal: seal, digest: digest, startsWith: startsWith,
-    noticeDue: noticeDue, repairDue: repairDue, daysLeft: daysLeft, instant: instant, stampAt: stampAt, wallText: wallText, checkTerms: checkTerms
+    noticeDue: noticeDue, repairDue: repairDue, daysLeft: daysLeft, dayWords: dayWords, instant: instant, stampAt: stampAt, wallText: wallText, checkTerms: checkTerms
   };
 }(typeof window === 'undefined' ? globalThis : window));

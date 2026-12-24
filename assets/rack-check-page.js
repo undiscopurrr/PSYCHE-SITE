@@ -18,6 +18,8 @@
   function section(left, right, kids) { return h('section', 'r-sec', [h('div', 'sec-label', [h('span', '', left), h('span', '', right)])].concat(kids)); }
   function button(label, act) { var b = h('button', 'ghost', label); b.type = 'button'; b.addEventListener('click', act); return b; }
   function dayWords(iso) { var p = iso.split('-'); return MONTHS[+p[1] - 1] + ' ' + +p[2] + ', ' + p[0]; }
+  function unit() { return agreement && agreement.unit || 'rack'; }     // what the contract accepts one by one
+  function Unit() { return unit().charAt(0).toUpperCase() + unit().slice(1); }
   function zone() { return agreement[RACK.TERMS] ? String(agreement[RACK.TERMS].time_zone) : 'UTC'; }
   function timeWords(stamp) { var w = RACK.wallText(RACK.instant(stamp, 'the time'), zone()); return dayWords(w.slice(0, 10)) + ', ' + w.slice(11) + ' ' + zone(); }
   function dueWords(due) { var at = agreement[RACK.TERMS].closes_at; return (at === '24:00' ? 'by the end of ' + dayWords(due.last_day) + ', ' : dayWords(due.last_day) + ', ' + at + ' ') + zone(); }
@@ -121,9 +123,9 @@
       row.addEventListener('click', function () { current = rack.rack; draw(); $('rack').scrollIntoView(); });
       return row;
     }));
-    var head = h('tr', '', [h('th', '', 'Rack'), h('th', '', 'Result'), h('th', 'wide', 'Answer due'), h('th', 'wide', 'Status')]);
+    var head = h('tr', '', [h('th', '', Unit()), h('th', '', 'Result'), h('th', 'wide', 'Answer due'), h('th', 'wide', 'Status')]);
     var passed = racks.filter(function (r) { return resultWords(round(r)) === 'Passed'; }).length;
-    return section('Racks', passed + ' of ' + racks.length + ' passed', h('table', 'k-racks', [h('thead', '', head), body]));
+    return section(Unit() + 's', passed + ' of ' + racks.length + ' passed', h('table', 'k-racks', [h('thead', '', head), body]));
   }
   function figure(label, number, unit, sub) {
     return h('div', 'k-fig', [h('div', 'lab', label), h('div', 'num', [number, unit ? h('small', '', ' ' + unit) : null]), h('div', 'sub', sub)]);
@@ -153,7 +155,7 @@
   }
   function delivery(rack, label, id, key) {   // one delivery's time, and a button that gives it to the racks without one
     var r = round(rack), undated = r[key] ? racks.filter(function (x) { return !round(x)[key]; }) : [];
-    var same = h('button', 'k-same', 'Use it for the ' + plural(undated.length, 'rack', 'racks') + ' without one');
+    var same = h('button', 'k-same', 'Use it for the ' + plural(undated.length, unit(), unit() + 's') + ' without one');
     same.type = 'button';
     same.addEventListener('click', function () { undated.forEach(function (x) { round(x)[key] = r[key]; }); dirty = true; draw(); });
     return control(label, id, [clock(id, r[key], function (v) { r[key] = v; }), zone(), undated.length ? same : null]);
@@ -172,7 +174,7 @@
     var repair = terms && r.answer === 'rejected' && r.answered_at ? RACK.repairDue(terms, r.answered_at) : null;
     var days = s.left === null ? (r.answer ? figure('Answer', r.answer === 'accepted' ? 'Accepted' : 'Rejected', '', s.answered + (repair ? '. Repair due ' + dueWords(repair) : '')) :
       figure('Time to answer', '—', '', !terms ? 'The agreement file states no notice terms.' : waits ? 'Enter when the ready-for-test notice and the validation report were delivered.' : 'Enter when the ready-for-test notice was delivered.')) :
-      figure('Time to answer', String(s.left), s.left === 1 ? 'business day' : 'business days', s.left ? 'Due ' + dueWords(s.due) : s.words + '. It was due ' + dueWords(s.due) + '.');
+      figure('Time to answer', String(s.left), RACK.dayWords(s.due, s.left).replace(/^\d+ /, ''), s.left ? 'Due ' + dueWords(s.due) : s.words + '. It was due ' + dueWords(s.due) + '.');
     var answer = choice('answer', [['', 'Not answered yet'], ['accepted', 'Accepted'], ['rejected', 'Rejection notice sent']], r.answer, function (v) { r.answer = v; r.answered_at = v ? RACK.stampAt(RACK.wallText(now(), zone()), zone()) : ''; });
     var rows = delivery(rack, 'Ready-for-test notice delivered', 'ready', 'ready_for_test_at');
     if (waits) rows = rows.concat(delivery(rack, 'Validation report delivered', 'report', 'validation_report_at'));
@@ -180,7 +182,7 @@
     var form = h('div', 'k-form', rows.concat(control('Buyer’s answer', 'answer', [answer, r.answer ? clock('answered', r.answered_at, function (v) { r.answered_at = v; }) : null])));
     if (r.answer) form.querySelector('#answered').setAttribute('aria-label', 'When the buyer answered');
     var told = testedWords(r, function (at) { return 'tested ' + dayWords(RACK.wallText(RACK.instant(at, 'the time'), zone()).slice(0, 10)); }).concat(r.files.length ? [] : 'The buyer’s results are not open yet').join(' · ');
-    var top = section('Rack ' + rack.rack, [told, rack.rounds.length > 1 ? 'round ' + rack.rounds.length : ''].filter(Boolean).join(' · '), [
+    var top = section(Unit() + ' ' + rack.rack, [told, rack.rounds.length > 1 ? 'round ' + rack.rounds.length : ''].filter(Boolean).join(' · '), [
       h('div', 'r-figs', [figure('Criteria passed', t.passed + ' of ' + t.all, '', resultWords(r) === 'Passed' ? wholeWords(r) : resultWords(r) + '.'), days]), form, countDetails(s.due)]);
     top.id = 'rack';
     var parts = [top, section('Criteria', agreement.contract_ref, verdicts(r).map(function (v, i) { return v.person ? personCriterion(r, v, i) : criterion(r, v); }))];
@@ -190,11 +192,11 @@
     if (out.document) acts.push(button('Schedule of unmet criteria', function () { print(schedulePaper(out.document, out.due), 'Schedule of unmet criteria ' + rack.rack); }));
     if (!sample) seals.forEach(function (x) {
       var mail = h('a', 'ghost', 'Email the ' + x.side + '’s seal');
-      mail.href = 'mailto:purr@psyche-0.com?subject=' + encodeURIComponent('Seal · ' + agreement.contract_ref + ' · ' + rack.rack + ' · ' + x.side) + '&body=' + encodeURIComponent('Rack ' + rack.rack + ', the ' + x.side + '’s results\n' + x.seal + '\n');
+      mail.href = 'mailto:purr@psyche-0.com?subject=' + encodeURIComponent('Seal · ' + agreement.contract_ref + ' · ' + rack.rack + ' · ' + x.side) + '&body=' + encodeURIComponent(Unit() + ' ' + rack.rack + ', the ' + x.side + '’s results\n' + x.seal + '\n');
       acts.push(mail);
     });
     parts.push(section('Before the answer', '', [
-      h('ul', 'k-note', notes.map(function (n) { return h('li', '', n); }).concat(seals.length ? h('li', '', 'A seal is one SHA-256 over every file in one side’s folder for this rack. A copy of the folder gives the same seal. Either side can email its seal the day its tests run, and PSYCHE keeps it with the time it arrived.') : []))]
+      h('ul', 'k-note', notes.map(function (n) { return h('li', '', n); }).concat(seals.length ? h('li', '', 'A seal is one SHA-256 over every file in one side’s folder for this ' + unit() + '. A copy of the folder gives the same seal. Either side can email its seal the day its tests run, and PSYCHE keeps it with the time it arrived.') : []))]
       .concat(seals.map(function (x) { return h('p', 'k-seal', (x.side === 'buyer' ? 'Buyer ' : 'Provider ') + x.seal); }), h('div', 'row-cta', acts))));
     return parts;
   }
@@ -215,7 +217,7 @@
     if (r.attached && !attached) kids.push(h('p', 'k-warn', 'The schedule has changed since the notice attached it. Print it again and attach the new one.'));
     if (begun && left.length) kids.push(h('p', 'k-warn', 'The notice leaves out ' + plural(left.length, 'failure', 'failures') + '. ' +
       (!s.due ? '' : now() >= s.due.epoch ? 'The time to add ' + (left.length === 1 ? 'it' : 'them') + ' ran until ' + lastMoment(s.due) + '. ' : 'The buyer can add ' + (left.length === 1 ? 'it' : 'them') + ' until ' + lastMoment(s.due) + '. ') +
-      'A failure the notice does not name may be lost for this rack.'));
+      'A failure the notice does not name may be lost for this ' + unit() + '.'));
     return section('The rejection notice', (all.length - left.length) + ' of ' + all.length + ' named', kids);
   }
   function countDetails(due) {
@@ -264,9 +266,9 @@
       wordOf(v)]);
   }
   function keepSection() {
-    return section('Keep', plural(racks.length, 'rack', 'racks'), [
+    return section('Keep', plural(racks.length, unit(), unit() + 's'), [
       h('p', 'r-p', 'This page forgets the dates and answers when it closes. Save the record, and open it next time with the first button.'),
-      h('div', 'row-cta', [button('Save the record', save), button('Status for a lender', function () { print(statusPaper(), 'Rack status ' + agreement.contract_ref); })])]);
+      h('div', 'row-cta', [button('Save the record', save), button('Status for a lender', function () { print(statusPaper(), Unit() + ' status ' + agreement.contract_ref); })])]);
   }
 
   // ---- the papers -------------------------------------------------------------------------------
@@ -277,7 +279,7 @@
   function closed(name) { return /\.$/.test(name) ? name : name + '.'; }
   function parties() { return agreement.buyer && agreement.provider ? ' Buyer: ' + closed(agreement.buyer) + ' Provider: ' + closed(agreement.provider) : ''; }
   function schedulePaper(d, due) {
-    var kids = [h('h1', '', 'Schedule of unmet acceptance criteria · Rack ' + d.rack),
+    var kids = [h('h1', '', 'Schedule of unmet acceptance criteria · ' + Unit() + ' ' + d.rack),
       h('p', '', 'Contract ' + d.contract_ref + '.' + parties() + (d.notice_clause ? ' Notice under ' + d.notice_clause + '.' : '')),
       d.ready_for_test_at ? h('p', '', 'Ready-for-test notice delivered ' + timeWords(d.ready_for_test_at) + '.' + (d.validation_report_at ? ' Validation report delivered ' + timeWords(d.validation_report_at) + '.' : '') + (due ? ' Rejection notice due ' + dueWords(due) + '.' : '')) : null,
       d.tested_from && d.tested_to ? h('p', '', 'Tests run ' + timeWords(d.tested_from) + ' to ' + timeWords(d.tested_to) + (d.tested_by ? ' by ' + d.tested_by : '') + '.') : null];
@@ -293,13 +295,13 @@
   }
   function statusPaper() {
     var rows = racks.map(function (rack) { var r = round(rack), s = standing(r); return { rack: rack.rack, words: (rack.rounds.length > 1 ? 'Round ' + rack.rounds.length + '. ' : '') + s.words, r: r, s: s }; }), open = ['buyer', 'provider'].filter(function (n) { return racks.some(function (rack) { return sidesOpen(round(rack)).some(function (x) { return x[0] === n; }); }); });
-    return [h('h1', '', 'Rack acceptance status'),
+    return [h('h1', '', Unit() + ' acceptance status'),
       h('p', '', 'Contract ' + agreement.contract_ref + '.' + parties() + ' As of ' + timeWords(RACK.stampAt(RACK.wallText(now(), zone()), zone())) + '.'),
-      table(['Rack', 'Status', 'Ready for test', 'Tested', 'Answered'], rows.map(function (x) {
+      table([Unit(), 'Status', 'Ready for test', 'Tested', 'Answered'], rows.map(function (x) {
         return [x.rack, x.words, x.r.ready_for_test_at ? timeWords(x.r.ready_for_test_at) : '', testedWords(x.r, timeWords).join('; '), x.s.answered];
       })),
-      h('p', '', 'Prepared from ' + sideWords(open) + ' results. Each side keeps its own test files. Each seal below is one SHA-256 over the files in that side’s folder for the rack.'),
-      table(['Rack', 'Side', 'Seal'], rows.reduce(function (out, x) { return out.concat(sealsOf(x.r).map(function (y) { return [x.rack, y.side === 'buyer' ? 'Buyer' : 'Provider', y.seal]; })); }, []))];
+      h('p', '', 'Prepared from ' + sideWords(open) + ' results. Each side keeps its own test files. Each seal below is one SHA-256 over the files in that side’s folder for the ' + unit() + '.'),
+      table([Unit(), 'Side', 'Seal'], rows.reduce(function (out, x) { return out.concat(sealsOf(x.r).map(function (y) { return [x.rack, y.side === 'buyer' ? 'Buyer' : 'Provider', y.seal]; })); }, []))];
   }
   function print(kids, title) {
     var before = document.title, paper = $('print');
@@ -337,11 +339,11 @@
   }
   function named(name) { return racks.filter(function (x) { return x.rack === name; })[0]; }
   function addRacks(files, provider) {
-    var found = RACK.racksIn(files), refused = [], names = [];
+    var found = RACK.racksIn(files, agreement), refused = [], names = [];
     found.racks.forEach(function (one) {
       try {
         var read = RACK.readSide(one.files, one.rack, agreement[RACK.CRITERIA]), name = String(read.run.rack).trim(), rack = named(name), last;
-        if (names.indexOf(name) >= 0) throw new RACK.Refusal('two folders hold rack ' + name);
+        if (names.indexOf(name) >= 0) throw new RACK.Refusal('two folders hold ' + unit() + ' ' + name);
         // One rack open and one folder of the provider's: they belong together, and a name that differs is told.
         if (provider && !rack && racks.length === 1 && found.racks.length === 1) { rack = racks[0]; name = rack.rack; }
         names.push(name);
@@ -360,7 +362,7 @@
     });
     if (names.length) { current = names[0]; dirty = true; }
     racks.sort(function (a, b) { return a.rack < b.rack ? -1 : a.rack > b.rack ? 1 : 0; });
-    if (found.outside.length) refused.push(plural(found.outside.length, 'file lies', 'files lie') + ' outside a rack’s folder: ' + found.outside.slice(0, 4).join(', ') + (found.outside.length > 4 ? ' and ' + (found.outside.length - 4) + ' more' : '') + '.');
+    if (found.outside.length) refused.push(plural(found.outside.length, 'file lies', 'files lie') + ' outside a ' + unit() + '’s folder: ' + found.outside.slice(0, 4).join(', ') + (found.outside.length > 4 ? ' and ' + (found.outside.length - 4) + ' more' : '') + '.');
     say(refused.slice(0, 6).join(' ') + (refused.length > 6 ? ' And ' + (refused.length - 6) + ' more.' : ''));
     draw();
   }
