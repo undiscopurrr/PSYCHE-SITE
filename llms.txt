@@ -20,7 +20,7 @@ Under SQCD-1, each party files its own signed measurements for every window, and
 ## Delivery settlement
 
 - [The Case](https://psyche-0.com/net.html): the parties around one Case, its seven stops, and each party's job today and with PSYCHE
-- [Engage](https://psyche-0.com/engage.html): scopes and fees, including rack acceptance for provider or buyer: one fixed fee, set by the number of racks and criteria, the same for either side
+- [Engage](https://psyche-0.com/engage.html): scopes and fees, including rack acceptance for provider or buyer: one fixed fee, set by the contract amount, the same for either side
 
 ## Paper
 
